@@ -12,7 +12,7 @@ Lo escribió el orquestador de una sesión con 4 sesiones paralelas y 2 subagent
 ## 1. Estado en que queda el proyecto
 
 - El juego abre y se juega: `open -na "$HOME/Applications/Godot_4.3.app" --args --path /Users/claudio/Development/stgo`.
-- **Nada de lo de hoy está en git.** `scripts/world/`, `data/`, `respaldos/` y muchos `asset-library/…` nuevos están sin seguimiento; `screenshots/` está en `.gitignore`. Un `git checkout`, `git clean` o `git stash` destruye el trabajo del día. Lo primero que conviene hacer es pedirle al usuario permiso para un commit local de respaldo (ver 5, P0-1).
+- **Todo lo de hoy está en git y subido** (commit `4893621` en `main`, github.com/cladveloper/stgo, repositorio público). `screenshots/`, `.venv/` y `referencias/` quedan fuera por `.gitignore`: las capturas citadas en este documento existen solo en el disco local. Antes de editar: `git status` y `git pull`; commits propios y chicos; sin push salvo que el usuario lo pida.
 - Todas las sesiones quedaron detenidas, sin archivos a medio escribir y sin Godot corriendo.
 - El mundo: red vial desde OSM (215 tramos conducibles, 58 manzanas), La Moneda + Barrio Cívico, eje Alameda con bandejón, Plaza de Armas con arboleda densa, Catedral, U. de Chile, Torre Entel, 34 vehículos (20 modelos), carabineros (12 variantes + Guardia de Palacio), ranas y ratas, mobiliario urbano, barrera visible en el límite del mapa, iluminación "Santiago azul".
 
@@ -53,7 +53,7 @@ Barrera del límite: los caminantes chocan contra la barrera visible; la cara vi
 
 ### Decisiones abiertas (preguntar al usuario; no decidir solo)
 
-1. ¿Commit local de respaldo? (ofrecido dos veces, sin respuesta).
+1. (resuelta) Commit y push de la sesión: autorizados y hechos.
 2. Barrera del límite del mapa: se instaló por defecto (barrera de hormigón + cierre a franjas) porque no eligió entre barrera / mover el muro / aviso en pantalla. Falta su visto bueno.
 3. ¿El jugador debe poder empujar a los NPC? Las ratas lo rodean en las esquinas (`alley_corners`) y lo bloquean 1–2 s.
 4. Manzanas vacías del norte y franja entre el centro y el límite: ¿rellenar con edificios genéricos sobre huellas OSM?
@@ -194,7 +194,7 @@ Jerarquía de alturas (A2; no cambiar sin revisar todo): base 0,00 · asfalto 0,
 ## 5. Pendientes, por prioridad
 
 ### P0 — Imprescindible (hacer primero)
-1. **Respaldo en git.** Preguntar al usuario. Si acepta: `git status` para ver el alcance, agregar `scripts/world/`, `data/osm/santiago_centro.json`, `asset-library/`, `tools/`, `docs/`, `respaldos/`, `continue.md`, `.gitignore` (no `screenshots/`, no `.venv/`), commit local **sin push**.
+1. ~~Respaldo en git~~: hecho (commit `4893621`, con push autorizado por el usuario).
 2. **Confirmar con el usuario que ya no se queda trabado.** Su queja fue "de repente choco y no puedo seguir moviéndome". Causas tratadas: soleras (arreglado y verificado) y muros invisibles del límite (ahora con barrera visible). Causa conocida sin tratar: ratas que lo rodean (decisión abierta 3).
 3. **Caída sin protección en los pozos del CCLM (A6 en FALLA).** En `scripts/world/civic_district_builder.gd`, `_cclm_pit`, se agregaron tramos de baranda de vidrio (`PIT_RAIL_STUB = 2.0` m) en las esquinas de la entrada, y se ven en la captura, pero la auditoría sigue midiendo escalones de hasta 0,48 m en el pozo oriente (x 0..4, z 322) y en el poniente (x −78..−80, z 332). Hipótesis del verificador: la baranda no tiene colisión o no cubre ese tramo; otra posibilidad es que el sondeo (rayos cada 1 m) caiga sobre los peldaños de 0,16 × 0,377 m junto al borde. Pasos: (a) leer `_cclm_pit` y confirmar que cada tramo de baranda crea `CollisionShape3D` y qué x cubre; (b) comparar el hueco del suelo (`DEFAULT_GROUND_HOLES` en la red vial, `CCLM_PITS` en el builder) con el borde de la escalera: el cuerpo alto que se reporta es `SidewalkCollisions`, es decir, la vereda llega hasta el borde del pozo sin baranda; (c) extender la baranda con colisión a todo borde con caída > 0,17 m, dejando libre solo el ancho de la escalera; (d) `tools/qa/audit_world.sh --no-shots` hasta que A6 pase; (e) agregar una captura en (4, 1.7, 326) mirando a (0, −1, 316) y abrirla.
 4. A3: los 4 solapes de cornisa y las 4 excepciones de huella (ver tabla de la sección 1). Las excepciones de huella se documentan en `docs/WORLD_DESIGN.md` con la causa (están en el reporte de edificios); los solapes se corrigen en `split_party` / `_place_singular`.
