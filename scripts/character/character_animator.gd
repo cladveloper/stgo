@@ -17,7 +17,7 @@ const AnimationSet := preload("res://scripts/character/animation_set.gd")
 
 const LOCO_STATES := ["idle", "walk", "run", "jump", "double_jump_flip", "fall",
 		"landing_light", "landing", "landing_heavy", "crouch_idle", "crouch_walk", "slide", "dodge_roll",
-		"zombie_idle", "zombie_walk", "death", "drive_sit", "pounce"]
+		"zombie_idle", "zombie_walk", "death", "drive_sit", "pounce", "attention"]
 const ACTIONS := ["punch_right", "punch_left", "kick", "critical_strike", "hit_reaction",
 		"run_punch", "air_punch", "air_spin_kick", "slide_kick", "rising_uppercut", "claw_swipe",
 		"hook", "elbow", "knee", "backfist", "roundhouse", "hammer", "sweep", "shoulder_charge", "dive_kick",

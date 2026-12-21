@@ -22,7 +22,12 @@ Hecho con el kit de personajes: para cambiarlo se edita su ficha ([docs/CHARACTE
 
 ![preview](preview.png)
 
+## Variantes en la biblioteca
+
+Cada variante tiene su nombre y su descripción en `manifest.json` (`variants`) y su render en `renders/vNN-<nombre>.png`. La hoja con todas es `renders/variants.png`, que también es el preview. Los objetos que llevan en la mano están registrados en `prop-hand-objects-01`.
+
 ## Historial
 
+- 2026-12-21: variantes nombradas en el manifiesto y visibles una por una en la biblioteca. Geometría sin cambios.
 - 1.0.0 (2026-12-21): rehecho con el kit de personajes (antes: primitivas apiladas y versiones experimentales).
 - 0.1.0 (2026-12-20): creado.

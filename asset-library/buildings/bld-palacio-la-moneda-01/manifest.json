@@ -1,0 +1,29 @@
+{
+	"schema": 1,
+	"id": "bld-palacio-la-moneda-01",
+	"name": "Palacio de La Moneda",
+	"category": "buildings",
+	"description": "Palacio de La Moneda (Toesca, 1805) con planta y cuatro patios de OSM (relation 394238): neoclásico de 2 pisos, cuerpos centrales norte (3 pisos) y sur, columnas toscanas pareadas, balaustrada con remates, portón de Morandé 80.",
+	"status": "review",
+	"version": "0.2.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01",
+		"arch-arched-opening-01"
+	],
+	"systems": [],
+	"tags": []
+}

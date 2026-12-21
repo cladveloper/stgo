@@ -42,5 +42,67 @@
 		"rana",
 		"oficinista",
 		"familia"
+	],
+	"variants": [
+		{
+			"index": 0,
+			"name": "RanaJefeSeccion",
+			"title": "El jefe de sección",
+			"description": "Rechoncho, camisa celeste arremangada, carpeta naranja."
+		},
+		{
+			"index": 1,
+			"name": "RanaTrasnochado",
+			"title": "El trasnochado",
+			"description": "Verde oliva, camisa arrugada afuera, corbata suelta, café."
+		},
+		{
+			"index": 2,
+			"name": "RanaPracticante",
+			"title": "El practicante",
+			"description": "Chico, manga corta, mochila y portapapeles."
+		},
+		{
+			"index": 3,
+			"name": "RanaGerente",
+			"title": "El gerente",
+			"description": "Alto, terno azul marino, lentes y maletín."
+		},
+		{
+			"index": 4,
+			"name": "RanaAbuelo",
+			"title": "El abuelo",
+			"description": "Gris verdoso con manchas, chaleco de rombos, papeles."
+		},
+		{
+			"index": 5,
+			"name": "RanaEjecutiva",
+			"title": "La ejecutiva",
+			"description": "Chaqueta y falda oscuras, lentes, portapapeles y reloj."
+		},
+		{
+			"index": 6,
+			"name": "RanaProfe",
+			"title": "La profe",
+			"description": "Cárdigan rojo, blusa estampada, credencial y aros."
+		},
+		{
+			"index": 7,
+			"name": "RanaDelCafe",
+			"title": "La del café",
+			"description": "Verde oliva, chaleco beige grande, moño, ojos casi cerrados."
+		},
+		{
+			"index": 8,
+			"name": "RanaNueva",
+			"title": "La nueva",
+			"description": "Camisa a rayas abierta, bolso cruzado, zapatillas de colores."
+		},
+		{
+			"index": 9,
+			"name": "RanaJefa",
+			"title": "La jefa",
+			"description": "Verde oscuro, traje burdeo, lentes ojo de gato, cartera."
+		}
 	]
 }

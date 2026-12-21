@@ -149,7 +149,35 @@ func _export_asset(dir: String, manifest: Dictionary) -> void:
 		var img := await _render(aabb, VIEWS[view])
 		img.save_png(abs_dir.path_join("renders/%s.png" % view))
 		renders.append("renders/%s.png" % view)
-	if _has_static(gen, "preview_poses"):
+	# Familias (VARIANT_COUNT > 1): un render por variante, con su nombre, y una
+	# hoja con todas que pasa a ser el preview (las variantes quedan a la vista).
+	var n_var: int = int(gen.get_script_constant_map().get("VARIANT_COUNT", 1))
+	var family: Image = null
+	if n_var > 1:
+		for f in DirAccess.get_files_at(abs_dir.path_join("renders")):
+			if f.begins_with("v") and f.length() > 4 and f.substr(1, 2).is_valid_int() and f.ends_with(".png"):
+				DirAccess.remove_absolute(abs_dir.path_join("renders").path_join(f))
+		var names: Array = manifest.get("variants", [])
+		var shots := []
+		_stage.visible = false
+		for i in n_var:
+			var node: Node3D = gen.build(params.merged({"variant": i}, true))
+			_viewport.add_child(node)
+			await get_tree().process_frame
+			var img := await _render(_world_aabb(node), VIEWS["three-quarter"])
+			var nm: String = String(names[i].get("name", node.name)) if i < names.size() else String(node.name)
+			var rel := "renders/v%02d-%s.png" % [i, nm.to_snake_case().replace("_", "-")]
+			img.save_png(abs_dir.path_join(rel))
+			renders.append(rel)
+			shots.append(img)
+			node.queue_free()
+		_stage.visible = true
+		family = _grid_sheet(shots)
+		family.save_png(abs_dir.path_join("renders/variants.png"))
+		renders.append("renders/variants.png")
+	if family != null:
+		family.save_png(abs_dir.path_join("preview.png"))
+	elif _has_static(gen, "preview_poses"):
 		var sheet := await _pose_sheet(_stage, gen.preview_poses(), aabb)
 		sheet.save_png(abs_dir.path_join("renders/poses.png"))
 		renders.append("renders/poses.png")
@@ -348,6 +376,22 @@ func _pose_sheet(root: Node3D, poses: Array, aabb: AABB) -> Image:
 		player.seek(poses[i][1], true)
 		player.pause()
 		var img := await _render(framed, VIEWS["three-quarter"])
+		img.convert(Image.FORMAT_RGBA8)
+		img.resize(cell, cell, Image.INTERPOLATE_LANCZOS)
+		sheet.blit_rect(img, Rect2i(0, 0, cell, cell), Vector2i((i % cols) * cell, y_off + (i / cols) * cell))
+	return sheet
+
+
+## Hoja en grilla de imágenes (una celda por variante de una familia).
+func _grid_sheet(imgs: Array) -> Image:
+	var cols := ceili(sqrt(imgs.size()))
+	var rows := ceili(imgs.size() / float(cols))
+	var cell := PREVIEW_SIZE / cols
+	var sheet := Image.create(PREVIEW_SIZE, PREVIEW_SIZE, false, Image.FORMAT_RGBA8)
+	sheet.fill(Color("15181d"))
+	var y_off := (PREVIEW_SIZE - rows * cell) / 2
+	for i in imgs.size():
+		var img: Image = (imgs[i] as Image).duplicate()
 		img.convert(Image.FORMAT_RGBA8)
 		img.resize(cell, cell, Image.INTERPOLATE_LANCZOS)
 		sheet.blit_rect(img, Rect2i(0, 0, cell, cell), Vector2i((i % cols) * cell, y_off + (i / cols) * cell))

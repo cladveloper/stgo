@@ -1,0 +1,36 @@
+{
+	"schema": 1,
+	"id": "fur-rubbish-bin-01",
+	"name": "Basurero de vereda",
+	"category": "street-furniture",
+	"description": "Basurero verde de vereda. En el juego street_sign_system.gd los funde todos en una malla.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/furniture_kit.gd",
+			"res://scripts/lowpoly.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [
+		"street-furniture"
+	],
+	"tags": [
+		"basurero",
+		"papelero",
+		"vereda"
+	]
+}

@@ -1,0 +1,31 @@
+{
+	"schema": 1,
+	"id": "arch-torreon-cupula-01",
+	"name": "Torreón esquinero con cúpula y linterna",
+	"category": "architecture-details",
+	"description": "Torreón cilíndrico de esquina con ventanas, tambor, cúpula gris pizarra y linterna (Intendencia de Santiago). Muestra: torreón de 4 m de radio y 20 m.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [],
+	"tags": [
+		"kit-edificios",
+		"neoclasico"
+	]
+}

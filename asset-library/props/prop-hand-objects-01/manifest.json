@@ -1,0 +1,113 @@
+{
+	"schema": 1,
+	"id": "prop-hand-objects-01",
+	"name": "Objetos de mano",
+	"category": "props",
+	"description": "Objetos que los personajes llevan en la mano (props de la ficha): maletín, cartera, lonchera, café, carpeta, cuaderno, planilla, papeles, bastón, radio, luma y carabina. Se dibujan como se ven en la mano; la pose de agarre y de uso está en HOLDS de character_props.gd.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/character_props.gd",
+			"res://scripts/kit/kit_common.gd",
+			"res://scripts/mesh/loft_mesh.gd",
+			"res://scripts/mesh/mesh_kit.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [
+		"prop-carry"
+	],
+	"tags": [
+		"prop",
+		"objeto-de-mano",
+		"personajes",
+		"props-de-ficha"
+	],
+	"variants": [
+		{
+			"index": 0,
+			"name": "briefcase",
+			"title": "Maletín",
+			"description": "Maletín de cuero con asa y cierre dorado. Lo usa: rana Gerente."
+		},
+		{
+			"index": 1,
+			"name": "handbag",
+			"title": "Cartera",
+			"description": "Cartera oscura con asa. Lo usa: rana Jefa."
+		},
+		{
+			"index": 2,
+			"name": "lunchbox",
+			"title": "Lonchera",
+			"description": "Lonchera roja con asa. Sin uso actual en las fichas."
+		},
+		{
+			"index": 3,
+			"name": "coffee",
+			"title": "Café",
+			"description": "Vaso de cartón con funda y tapa; da un sorbo cada tanto. Lo usan: ranas Trasnochado y Del Café."
+		},
+		{
+			"index": 4,
+			"name": "folder",
+			"title": "Carpeta",
+			"description": "Carpeta naranja contra el pecho; la lee cada tanto. Lo usa: rana Jefe de sección."
+		},
+		{
+			"index": 5,
+			"name": "notebook",
+			"title": "Cuaderno",
+			"description": "Cuaderno o libreta de partes. Lo usan: rana Profe; carabineros Sargento gordo y Carabinera de tránsito."
+		},
+		{
+			"index": 6,
+			"name": "clipboard",
+			"title": "Planilla",
+			"description": "Portapapeles con hoja y pinza. Lo usan: ranas Practicante y Ejecutiva."
+		},
+		{
+			"index": 7,
+			"name": "papers",
+			"title": "Papeles",
+			"description": "Pila de hojas sueltas. Lo usa: rana Abuelo."
+		},
+		{
+			"index": 8,
+			"name": "cane",
+			"title": "Bastón",
+			"description": "Bastón de madera. Lo usa: rata Tata (como arma)."
+		},
+		{
+			"index": 9,
+			"name": "radio",
+			"title": "Radio",
+			"description": "Radio portátil con antena; se la acerca a la boca. Lo usan: carabineros Flaco larguirucho y Flaco con lentes."
+		},
+		{
+			"index": 10,
+			"name": "baton",
+			"title": "Luma",
+			"description": "Luma: bastón policial negro con empuñadura lateral. Lo usa: carabinero Grandote de patrulla."
+		},
+		{
+			"index": 11,
+			"name": "rifle",
+			"title": "Carabina",
+			"description": "Carabina con bayoneta en descanso, culata en el suelo. Lo usa: Carabinero de guardia (chr-carabinero-guard-01)."
+		}
+	]
+}

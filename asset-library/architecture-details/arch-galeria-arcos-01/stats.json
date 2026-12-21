@@ -1,0 +1,49 @@
+{
+	"triangles": 142,
+	"surfaces": 5,
+	"mesh_instances": 1,
+	"dimensions": [
+		15,
+		6,
+		5.14
+	],
+	"aabb_min": [
+		-7.5,
+		0,
+		-2.5
+	],
+	"aabb_max": [
+		7.5,
+		6,
+		2.64
+	],
+	"colors": [
+		"#ddd4c3",
+		"#646b66",
+		"#2b3640",
+		"#96928a",
+		"#ede7da"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "arch-galeria-arcos-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T18:58:14Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 5,
+		"dimensions": [
+			15,
+			6,
+			5.14
+		],
+		"bytes": 24320
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

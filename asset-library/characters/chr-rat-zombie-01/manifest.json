@@ -42,5 +42,85 @@
 		"rata",
 		"enemigo",
 		"familia"
+	],
+	"variants": [
+		{
+			"index": 0,
+			"name": "RataCuero",
+			"title": "La Cuero",
+			"description": "Gris, chaqueta de cuero, botas con hebillas.",
+			"weapon": "knife",
+			"ai": "balanced"
+		},
+		{
+			"index": 1,
+			"name": "RataChica",
+			"title": "La Chica",
+			"description": "Café, polerón burdeo, jeans rotos, encorvada y sonriente.",
+			"ai": "runner"
+		},
+		{
+			"index": 2,
+			"name": "RataPalida",
+			"title": "La Pálida",
+			"description": "Blanca, pelo negro largo, abrigo largo y un fierro.",
+			"weapon": "pipe",
+			"ai": "leaper"
+		},
+		{
+			"index": 3,
+			"name": "RataPunk",
+			"title": "La Punk",
+			"description": "Rojiza, mezclilla corta, mini, medias rotas, piercings y puntas.",
+			"weapon": "bat",
+			"ai": "balanced"
+		},
+		{
+			"index": 4,
+			"name": "RataVieja",
+			"title": "La Vieja",
+			"description": "Gris clara, cárdigan mostaza, bolso y cigarro en la oreja.",
+			"weapon": "stones",
+			"ai": "thrower"
+		},
+		{
+			"index": 5,
+			"name": "RataCapucha",
+			"title": "El Capucha",
+			"description": "Gris, cuero sobre polerón, zapatillas.",
+			"weapon": "knife",
+			"ai": "balanced"
+		},
+		{
+			"index": 6,
+			"name": "RataChascon",
+			"title": "El Chascón",
+			"description": "Café, chaqueta gastada, jeans rotos.",
+			"weapon": "stones",
+			"ai": "runner"
+		},
+		{
+			"index": 7,
+			"name": "RataLargo",
+			"title": "El Largo",
+			"description": "Blanco, alto y flaco, abrigo negro largo.",
+			"ai": "leaper"
+		},
+		{
+			"index": 8,
+			"name": "RataChoro",
+			"title": "El Choro",
+			"description": "Rojizo, chaleco de mezclilla sin mangas, brazos gruesos.",
+			"weapon": "bat",
+			"ai": "brute"
+		},
+		{
+			"index": 9,
+			"name": "RataTata",
+			"title": "El Tata",
+			"description": "Gris claro, abrigo café, camisa a cuadros, boina y bastón.",
+			"weapon": "cane",
+			"ai": "elder"
+		}
 	]
 }

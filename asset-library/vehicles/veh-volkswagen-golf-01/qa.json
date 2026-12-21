@@ -1,0 +1,31 @@
+{
+	"checked_at": "2026-12-21T17:02:08Z",
+	"errors": [],
+	"id": "veh-volkswagen-golf-01",
+	"metrics": {
+		"collision_size": [
+			1.79,
+			1.22,
+			4.12
+		],
+		"degenerate_triangles": 0,
+		"dimensions": [
+			2.09,
+			1.55,
+			4.29
+		],
+		"flipped_triangles": 0,
+		"labels": 2,
+		"materials": 4,
+		"max_texture": 0,
+		"mesh_nodes": 7,
+		"seat_headroom": 1.46,
+		"surfaces": 8,
+		"track": 1.55,
+		"triangles": 3724,
+		"wheelbase": 2.64
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": []
+}

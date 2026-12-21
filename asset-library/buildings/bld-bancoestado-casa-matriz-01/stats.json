@@ -1,0 +1,50 @@
+{
+	"triangles": 4591,
+	"surfaces": 6,
+	"mesh_instances": 1,
+	"dimensions": [
+		107.12,
+		45.2,
+		65.96
+	],
+	"aabb_min": [
+		-54.66,
+		0,
+		-32.99
+	],
+	"aabb_max": [
+		52.46,
+		45.2,
+		32.97
+	],
+	"colors": [
+		"#2b3b49",
+		"#4a4844",
+		"#cdc4b3",
+		"#e4ddcf",
+		"#d9d1c1",
+		"#79726a"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "bld-bancoestado-casa-matriz-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T18:57:42Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 6,
+		"dimensions": [
+			107.12,
+			45.2,
+			65.96
+		],
+		"bytes": 586580
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

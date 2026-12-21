@@ -43,6 +43,28 @@ const BASE := {
 		"ws_base_z": 0.5, "roof_front_z": -0.2, "roof_rear_z": -0.95, "rw_base_z": -1.85, "roof_width": 0.74, "boxy": 4.5, "rim": "alloy", "rim_color": "#8f939a",
 		"tire_width": 0.3, "doors": 2, "seat": [0.42, 0.12, -0.55], "features": ["spoiler", "hood_scoop"], "headlight": [0.66, 0.74, 0.3, 0.08],
 		"taillight": [0.62, 0.84, 0.36, 0.09]},
+	# Superdeportivo de motor central: cabina adelantada, capó corto en cuña y cubierta
+	# del motor larga. Techo a 1,40 m (real ~1,17) y asiento bajo por el contrato de altura.
+	"supercar": {"name": "Superdeportivo", "width": 1.94, "wheel_radius": 0.34, "wheelbase": 2.62, "track": 1.66, "front_overhang": 1.02, "rear_overhang": 0.88,
+		"clearance": 0.13, "bumper_y": 0.36, "hood_front_y": 0.5, "hood_rear_y": 0.82, "belt_y": 0.92, "deck_y": 0.92, "roof_y": 1.4,
+		"ws_base_z": 0.72, "roof_front_z": -0.08, "roof_rear_z": -0.62, "rw_base_z": -1.35, "roof_width": 0.7, "boxy": 6.0, "rim": "alloy", "rim_color": "#2a2c30",
+		"tire_width": 0.3, "doors": 2, "dirt": 0.0, "grille": "intake", "exhausts": [-0.12, 0.12], "seat": [0.4, 0.08, -0.35],
+		"features": ["splitter", "diffuser", "side_intakes"], "headlight": [0.66, 0.4, 0.34, 0.05], "taillight": [0.66, 0.72, 0.3, 0.05]},
+	# Hatchback (tipo Golf): trasera corta y luneta casi vertical.
+	"hatchback": {"name": "Hatchback", "width": 1.79, "wheel_radius": 0.32, "wheelbase": 2.64, "track": 1.55, "front_overhang": 0.88, "rear_overhang": 0.7,
+		"bumper_y": 0.55, "hood_front_y": 0.8, "hood_rear_y": 0.95, "belt_y": 0.98, "deck_y": 0.98, "roof_y": 1.52,
+		"ws_base_z": 0.82, "roof_front_z": 0.1, "roof_rear_z": -1.52, "rw_base_z": -1.68, "roof_width": 0.8, "boxy": 5.0, "rim": "alloy",
+		"seat": [0.37, 0.2, -0.2], "headlight": [0.64, 0.78, 0.34, 0.08], "taillight": [0.7, 0.9, 0.26, 0.1]},
+	# Fastback (sedán de techo largo que cae hasta la cola): Mazda 3, Tesla, BYD.
+	"fastback": {"name": "Fastback", "width": 1.8, "wheel_radius": 0.33, "wheelbase": 2.73, "track": 1.57, "front_overhang": 0.95, "rear_overhang": 0.99,
+		"bumper_y": 0.53, "hood_front_y": 0.74, "hood_rear_y": 0.92, "belt_y": 0.97, "deck_y": 0.98, "roof_y": 1.52,
+		"ws_base_z": 0.95, "roof_front_z": 0.12, "roof_rear_z": -0.75, "rw_base_z": -1.85, "roof_width": 0.74, "boxy": 4.0, "rim": "alloy", "rim_color": "#2c2e33",
+		"seat": [0.38, 0.2, -0.25], "headlight": [0.64, 0.7, 0.34, 0.06], "taillight": [0.64, 0.84, 0.3, 0.07]},
+	# Crossover / SUV urbano: más compacto y bajo que el SUV de Carabineros.
+	"crossover": {"name": "Crossover", "width": 1.865, "wheel_radius": 0.39, "wheelbase": 2.68, "track": 1.6, "front_overhang": 0.9, "rear_overhang": 0.92, "clearance": 0.22,
+		"bumper_y": 0.72, "hood_front_y": 1.04, "hood_rear_y": 1.14, "belt_y": 1.18, "deck_y": 1.18, "roof_y": 1.8,
+		"ws_base_z": 0.8, "roof_front_z": 0.26, "roof_rear_z": -1.62, "rw_base_z": -1.98, "roof_width": 0.8, "boxy": 5.0, "rim": "alloy", "rim_color": "#3a3d42",
+		"tire_width": 0.27, "seat": [0.4, 0.44, -0.1], "features": ["flares"], "headlight": [0.66, 0.96, 0.36, 0.05], "taillight": [0.7, 1.08, 0.26, 0.06]},
 	"bus": {"name": "Bus", "kind": "bus", "width": 2.55, "wheel_radius": 0.5, "wheelbase": 6.0, "track": 2.26, "front_overhang": 2.7, "rear_overhang": 3.3, "clearance": 0.3,
 		"belt_y": 1.42, "roof_y": 3.05, "bumper_y": 0.75, "rim": "bus", "rim_color": "#b6bac0", "tire_width": 0.34, "seat": [0.72, 0.75, 4.6],
 		"dirt": 0.35, "paint": {"body": RED, "roof": WHITE}, "door_z": [4.6, 0.5, -4.2], "roof_pods": [[-1.0, 3.2, 0.22]], "plate": "LZ·RB·86", "plate_y": 0.55, "plate_rear_y": 0.95,
@@ -52,7 +74,8 @@ const BASE := {
 
 static func keys() -> Array:
 	return ["sedan", "taxi_compact", "taxi_midsize", "taxi_old", "police_suv", "police_sedan", "police_pickup", "police_camaro",
-			"bus_rigid", "bus_electric", "bus_articulated"]
+			"bus_rigid", "bus_electric", "bus_articulated", "super_lambo", "super_ferrari", "super_audi", "car_vw_golf", "car_mazda3",
+			"car_hyundai_tucson", "car_chevrolet_onix", "ev_tesla_model3", "ev_byd_seal"]
 
 
 static func spec(key: String, params := {}) -> Dictionary:
@@ -86,6 +109,45 @@ static func spec(key: String, params := {}) -> Dictionary:
 			var art := KC.merge(BASE.bus, {"rear_overhang": 9.4, "sections": [[-12.4, -5.0], [-4.1, 5.7]], "extra_axles": [-9.6], "door_z": [4.6, 0.3, -6.6, -10.6],
 					"roof_pods": [[-0.5, 3.2, 0.22], [-8.6, 2.8, 0.22]], "plate": "LZ·RB·15"})
 			s = _bus(art, "BusRedArticulado", int(params.get("route", 1)))
+		# Superdeportivos (Huracán, F8, R8): medidas reales de planta; ver BASE.supercar.
+		"super_lambo":
+			s = KC.merge(BASE.supercar, {"name": "LamborghiniHuracan", "plate": "SV·LP·26", "paint": {"body": "#63c728", "roof": "#16171a", "mirror": "#16171a"}})
+		"super_ferrari":
+			s = KC.merge(BASE.supercar, {"name": "FerrariF8", "plate": "FR·RS·88", "width": 1.98, "wheelbase": 2.65, "track": 1.68, "front_overhang": 1.06, "rear_overhang": 0.9,
+					"bumper_y": 0.38, "hood_front_y": 0.52, "hood_rear_y": 0.8, "belt_y": 0.92, "deck_y": 0.94, "ws_base_z": 0.78, "roof_front_z": -0.1, "roof_rear_z": -0.7, "rw_base_z": -1.3,
+					"roof_width": 0.72, "boxy": 3.0, "rim_color": "#a9adb3", "exhausts": [-0.09, 0.09], "headlight": [0.68, 0.43, 0.28, 0.06], "taillight": [0.62, 0.76, 0.16, 0.1],
+					"paint": {"body": "#c91822", "mirror": "#c91822"}})
+		"super_audi":
+			s = KC.merge(BASE.supercar, {"name": "AudiR8", "plate": "RT·DZ·08", "width": 1.94, "wheelbase": 2.65, "track": 1.64, "front_overhang": 0.98, "rear_overhang": 0.8,
+					"bumper_y": 0.42, "hood_front_y": 0.58, "hood_rear_y": 0.84, "belt_y": 0.94, "deck_y": 0.96, "roof_y": 1.42, "ws_base_z": 0.8, "roof_front_z": -0.1,
+					"roof_rear_z": -0.85, "rw_base_z": -1.45, "roof_width": 0.7, "boxy": 4.8, "rim_color": "#8f939a", "exhausts": [-0.72, 0.72],
+					"headlight": [0.66, 0.5, 0.34, 0.06], "taillight": [0.66, 0.8, 0.32, 0.04], "paint": {"body": "#eceee8", "blade": "#2a2d33", "mirror": "#2a2d33"}})
+		# Autos normales de las calles de Santiago.
+		"car_vw_golf":
+			s = KC.merge(BASE.hatchback, {"name": "VolkswagenGolf", "plate": "GL·WX·47", "paint": {"body": "#9aa2ab"}})
+		"car_mazda3":
+			s = KC.merge(BASE.fastback, {"name": "Mazda3", "plate": "PZ·MK·31", "ws_base_z": 1.0, "roof_rear_z": -0.8, "rw_base_z": -1.62, "deck_y": 1.0,
+					"paint": {"body": "#a81c28"}})
+		"car_hyundai_tucson":
+			s = KC.merge(BASE.crossover, {"name": "HyundaiTucson", "plate": "TC·HY·64", "paint": {"body": "#4f555e"}})
+		"car_chevrolet_onix":
+			s = KC.merge(BASE.sedan_compact, {"name": "ChevroletOnix", "plate": "JB·CX·52", "width": 1.73, "wheelbase": 2.6, "track": 1.49, "front_overhang": 0.87,
+					"rear_overhang": 1.0, "belt_y": 1.0, "deck_y": 1.03, "roof_y": 1.57, "ws_base_z": 0.8, "roof_front_z": 0.12, "roof_rear_z": -0.9, "rw_base_z": -1.55,
+					"seat": [0.36, 0.25, -0.2], "rim": "alloy", "headlight": [0.64, 0.76, 0.34, 0.08], "taillight": [0.64, 0.86, 0.3, 0.08], "paint": {"body": "#e8eae6"}})
+		# Eléctricos: frente cerrado y sin escape ("ev_grille").
+		"ev_tesla_model3":
+			s = KC.merge(BASE.fastback, {"name": "TeslaModel3", "plate": "KT·SL·33", "width": 1.85, "wheelbase": 2.875, "track": 1.58, "front_overhang": 0.86,
+					"rear_overhang": 0.96, "bumper_y": 0.54, "hood_front_y": 0.76, "hood_rear_y": 0.9, "belt_y": 0.96, "roof_y": 1.53, "ws_base_z": 1.0, "roof_front_z": 0.4,
+					"roof_rear_z": -1.0, "rw_base_z": -1.95, "roof_width": 0.8, "boxy": 3.0, "rim_color": "#3a3d42", "dirt": 0.05, "seat": [0.38, 0.21, -0.2],
+					"headlight": [0.66, 0.7, 0.3, 0.06], "taillight": [0.66, 0.86, 0.3, 0.07], "features": ["ev_grille"],
+					"paint": {"body": "#f0f2f0", "roof": "#1a1d22"}})
+		"ev_byd_seal":
+			s = KC.merge(BASE.fastback, {"name": "BydSeal", "plate": "BY·DS·19", "width": 1.875, "wheelbase": 2.92, "track": 1.6, "front_overhang": 0.92,
+					"rear_overhang": 0.96, "bumper_y": 0.5, "hood_front_y": 0.66, "hood_rear_y": 0.88, "belt_y": 0.95, "deck_y": 0.96, "roof_y": 1.47, "ws_base_z": 1.0,
+					"roof_front_z": 0.15, "roof_rear_z": -0.62, "rw_base_z": -2.08, "boxy": 4.2, "rim_color": "#3a3d42", "dirt": 0.05, "seat": [0.38, 0.16, -0.25],
+					"headlight": [0.68, 0.62, 0.28, 0.05], "taillight": [0.7, 0.86, 0.24, 0.06], "features": ["ev_grille", "rear_lightbar"],
+					"paint": {"body": "#4d88a8"}})
+			s["labels"] = [["BYD", "back", [0, 0.74, VK.z_rear(VK.spec_of(s)) + 0.03], 0.07, "#e4e8ec"]]
 		_:
 			s = BASE.sedan_compact.duplicate(true)
 	for k in ["body_color", "roof_color"]:

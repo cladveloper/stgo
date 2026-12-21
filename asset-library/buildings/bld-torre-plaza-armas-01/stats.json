@@ -1,0 +1,48 @@
+{
+	"triangles": 2078,
+	"surfaces": 4,
+	"mesh_instances": 1,
+	"dimensions": [
+		28.49,
+		61.8,
+		31.58
+	],
+	"aabb_min": [
+		-14.31,
+		0,
+		-15.79
+	],
+	"aabb_max": [
+		14.18,
+		61.8,
+		15.79
+	],
+	"colors": [
+		"#34444f",
+		"#b9b3a7",
+		"#c9c6bf",
+		"#6f6963"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "bld-torre-plaza-armas-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T18:57:47Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 4,
+		"dimensions": [
+			28.49,
+			61.8,
+			31.58
+		],
+		"bytes": 267464
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

@@ -1,0 +1,53 @@
+{
+	"triangles": 6654,
+	"surfaces": 15,
+	"mesh_instances": 7,
+	"dimensions": [
+		104.52,
+		18.4,
+		117.88
+	],
+	"aabb_min": [
+		-52.26,
+		0,
+		-58.94
+	],
+	"aabb_max": [
+		52.26,
+		18.4,
+		58.94
+	],
+	"colors": [
+		"#1e2126",
+		"#e2d8c4",
+		"#6a665f",
+		"#bdb6a8",
+		"#e9e1d1",
+		"#2b3640",
+		"#afa89a",
+		"#4f8796",
+		"#5d8a47"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 9,
+	"id": "bld-palacio-la-moneda-01",
+	"version": "0.2.0",
+	"exported_at": "2026-12-21T18:57:46Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 7,
+		"materials": 8,
+		"dimensions": [
+			104.52,
+			18.4,
+			117.88
+		],
+		"bytes": 849992
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

@@ -24,6 +24,9 @@ for v in veh-bus-red-01 veh-bus-red-electric-01 veh-bus-red-articulated-01; do
 done
 $S "$OUT/carabineros-atras.png" --asset=veh-carabineros-suv-01,veh-carabineros-camaro-01 --yaw=140 --cam=34 --bg=light --size=1800x800 --spacing=1.6
 $S "$OUT/personajes-santiago.png" --asset=chr-player-01,chr-gabriel-01,chr-sebastian-01,chr-michelle-01,chr-salvador-01 --yaw=16 --size=2400x1000
+$S "$OUT/carabineros-familia.png" --asset=chr-carabinero-01 --variants=0-11 --yaw=14 --bg=light --size=3000x1100
+$S "$OUT/carabineros-caras.png" --asset=chr-carabinero-01 --variants=0-11 --yaw=12 --view=head --size=3600x800
+$S "$OUT/carabinero-guardia.png" --asset=chr-carabinero-guard-01 --anim=attention --t=1 --yaw=16 --size=900x1100
 $S "$OUT/ranas-objetos.png" --asset=chr-frog-office-01 --variants=1,7,0,5,6 --yaw=30 --view=torso --size=2400x900
 $S "$OUT/ratas-armas.png" --asset=chr-rat-zombie-01 --variants=0,3,2,4,8,9 --yaw=25 --size=2600x1000
 $S "$OUT/pose-golpes-fuertes.png" --asset=chr-bernardo-01,chr-eloisa-01 --yaw=-40 --anim=roundhouse --t=0.29 --size=1400x1000

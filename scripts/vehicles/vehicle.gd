@@ -36,6 +36,14 @@ var handbrake := true
 var turbo_active := false
 var turbo_charge := 0.0
 
+## Control opcional de tráfico IA (solo activo cuando driver == null).
+var ai_enabled := false
+var ai_throttle := 0.0
+var ai_brake := 0.0
+var ai_steer := 0.0
+var ai_handbrake := false
+var ai_reverse := false
+
 var _prev_velocity := Vector3.ZERO
 var _flipped_time := 0.0
 
@@ -122,6 +130,12 @@ func _physics_process(delta: float) -> void:
 				throttle = accel
 				reverse = false
 		turbo_active = Input.is_action_pressed("run") and throttle > 0.0 and not reverse and turbo_charge > 0.0
+	elif ai_enabled:
+		throttle = ai_throttle
+		brake = ai_brake
+		steer_in = ai_steer
+		handbrake = ai_handbrake
+		reverse = ai_reverse
 	else:
 		handbrake = true
 		brake = 1.0
@@ -197,6 +211,8 @@ func seat_global() -> Transform3D:
 
 func set_driver(node: Node3D) -> void:
 	driver = node
+	if driver != null:
+		ai_enabled = false
 	# Un vehículo estacionado se duerme (física en reposo) y dormido ignora las
 	# fuerzas del motor: con conductor no se duerme, y al subir se despierta.
 	can_sleep = driver == null

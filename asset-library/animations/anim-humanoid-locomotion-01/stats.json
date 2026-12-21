@@ -46,6 +46,7 @@
 	"animations": [
 		"air_punch",
 		"air_spin_kick",
+		"attention",
 		"backfist",
 		"claw_swipe",
 		"critical_strike",
@@ -92,7 +93,7 @@
 	],
 	"id": "anim-humanoid-locomotion-01",
 	"version": "0.2.0",
-	"exported_at": "2026-12-21T10:35:37Z",
+	"exported_at": "2026-12-21T15:28:43Z",
 	"exporter": "Godot 4.3-stable (official)",
 	"resources": [
 		"animations.tres"

@@ -1,0 +1,23 @@
+{
+	"checked_at": "2026-12-21T18:57:53Z",
+	"errors": [],
+	"id": "bld-ministerio-hacienda-01",
+	"metrics": {
+		"degenerate_triangles": 0,
+		"dimensions": [
+			62.13,
+			48.8,
+			54.9
+		],
+		"flipped_triangles": 0,
+		"labels": 0,
+		"materials": 6,
+		"max_texture": 0,
+		"mesh_nodes": 1,
+		"surfaces": 6,
+		"triangles": 2458
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": []
+}

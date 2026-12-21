@@ -52,6 +52,10 @@ Los assets procedurales no necesitan `model.blend`: la fuente es el generador. U
 
 - `source.files`: rutas relativas al asset o `res://…` (por ejemplo, el shader compartido).
 - `export.params`: parámetros con los que se genera el preview y el GLB. `export.model: ""` significa sin GLB (materiales, animaciones).
+- `variants` (familias): si el generador declara `VARIANT_COUNT > 1`, el manifiesto nombra cada variante en orden: `[{"index", "name", "title", "description"}]`, más claves propias de la familia (por ejemplo `weapon` y `ai` en las ratas). `validate` da error si la cantidad no coincide.
+  - El exportador dibuja `renders/vNN-<nombre>.png` por variante y la hoja `renders/variants.png`, que pasa a ser el preview.
+  - `assetctl.py search` y la galería encuentran las variantes por nombre, título y descripción.
+  - Familias actuales: `chr-frog-office-01`, `chr-rat-zombie-01`, `chr-carabinero-01`, `prop-hand-objects-01` y `prop-rat-weapons-01`.
 - **Sin metadatos duplicados**:
   - Polígonos, dimensiones, materiales, huesos y animaciones viven solo en `stats.json` (generado).
   - Las referencias en escenas, "usado por", las versiones y los problemas se calculan al armar el registro.

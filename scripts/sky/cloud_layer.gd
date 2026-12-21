@@ -4,9 +4,9 @@ extends Node3D
 
 const LP := preload("res://scripts/lowpoly.gd")
 
-@export var cloud_count := 7
-@export var ring_radius := 190.0
-@export var drift_speed := 0.004 # rad/s
+@export var cloud_count := 16
+@export var ring_radius := 680.0
+@export var drift_speed := 0.0025 # rad/s
 
 var _color: Color
 
@@ -26,10 +26,10 @@ func _ready() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in cloud_count:
-		var angle := TAU * i / cloud_count + rng.randf_range(-0.25, 0.25)
-		var radius := ring_radius + rng.randf_range(-30.0, 40.0)
-		var height := rng.randf_range(45.0, 85.0)
-		var size := rng.randf_range(20.0, 32.0)
+		var angle := TAU * i / cloud_count + rng.randf_range(-0.2, 0.2)
+		var radius := ring_radius + rng.randf_range(-110.0, 140.0)
+		var height := rng.randf_range(175.0, 265.0)
+		var size := rng.randf_range(46.0, 78.0)
 		# El eje X local de cada nube queda tangente al anillo.
 		var cloud := Transform3D(Basis(Vector3.UP, -angle - PI * 0.5),
 				Vector3(cos(angle) * radius, height, sin(angle) * radius))

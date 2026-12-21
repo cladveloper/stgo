@@ -163,6 +163,10 @@ func _ready() -> void:
 	add_child(_body_col)
 	_set_body_height(1.8)
 	floor_snap_length = 0.3
+	# Las veredas y plataformas son láminas de colisión a 0.14–0.145 m: contra el
+	# borde, la cápsula (r = 0.35) toca con una normal a ~54° de la vertical, y con
+	# los 45° por defecto eso cuenta como pared y el personaje queda trabado.
+	floor_max_angle = deg_to_rad(60.0)
 	_build_model()
 	_build_camera()
 	_combat = CombatController.new()

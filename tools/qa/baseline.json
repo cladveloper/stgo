@@ -221,6 +221,175 @@
 			}
 		]
 	},
+	"chr-carabinero-01": {
+		"version": "0.1.0",
+		"triangles": 3318,
+		"surfaces": 2,
+		"dimensions": [
+			0.56,
+			1.69,
+			0.6
+		],
+		"bones": 18,
+		"variants": [
+			{
+				"triangles": 3318,
+				"surfaces": 2,
+				"dimensions": [
+					0.56,
+					1.69,
+					0.6
+				],
+				"height": 1.69,
+				"seated_height": 1.33
+			},
+			{
+				"triangles": 3478,
+				"surfaces": 2,
+				"dimensions": [
+					0.65,
+					1.94,
+					0.69
+				],
+				"height": 1.94,
+				"seated_height": 1.53
+			},
+			{
+				"triangles": 3066,
+				"surfaces": 2,
+				"dimensions": [
+					0.62,
+					1.87,
+					0.67
+				],
+				"height": 1.87,
+				"seated_height": 1.47
+			},
+			{
+				"triangles": 3442,
+				"surfaces": 2,
+				"dimensions": [
+					0.5,
+					1.51,
+					0.54
+				],
+				"height": 1.51,
+				"seated_height": 1.19
+			},
+			{
+				"triangles": 3318,
+				"surfaces": 2,
+				"dimensions": [
+					0.51,
+					1.53,
+					0.55
+				],
+				"height": 1.53,
+				"seated_height": 1.21
+			},
+			{
+				"triangles": 3594,
+				"surfaces": 2,
+				"dimensions": [
+					0.59,
+					1.78,
+					0.63
+				],
+				"height": 1.78,
+				"seated_height": 1.4
+			},
+			{
+				"triangles": 3226,
+				"surfaces": 2,
+				"dimensions": [
+					0.5,
+					1.49,
+					0.53
+				],
+				"height": 1.49,
+				"seated_height": 1.17
+			},
+			{
+				"triangles": 3374,
+				"surfaces": 2,
+				"dimensions": [
+					0.54,
+					1.62,
+					0.58
+				],
+				"height": 1.62,
+				"seated_height": 1.28
+			},
+			{
+				"triangles": 3346,
+				"surfaces": 2,
+				"dimensions": [
+					0.65,
+					1.73,
+					0.66
+				],
+				"height": 1.73,
+				"seated_height": 1.37
+			},
+			{
+				"triangles": 3282,
+				"surfaces": 2,
+				"dimensions": [
+					0.66,
+					1.98,
+					0.71
+				],
+				"height": 1.98,
+				"seated_height": 1.56
+			},
+			{
+				"triangles": 3402,
+				"surfaces": 2,
+				"dimensions": [
+					0.53,
+					1.6,
+					0.57
+				],
+				"height": 1.6,
+				"seated_height": 1.26
+			},
+			{
+				"triangles": 3478,
+				"surfaces": 2,
+				"dimensions": [
+					0.57,
+					1.71,
+					0.61
+				],
+				"height": 1.71,
+				"seated_height": 1.35
+			}
+		]
+	},
+	"chr-carabinero-guard-01": {
+		"version": "0.1.0",
+		"triangles": 3566,
+		"surfaces": 2,
+		"dimensions": [
+			0.57,
+			1.71,
+			0.61
+		],
+		"bones": 18,
+		"variants": [
+			{
+				"triangles": 3566,
+				"surfaces": 2,
+				"dimensions": [
+					0.57,
+					1.71,
+					0.61
+				],
+				"height": 1.71,
+				"seated_height": 1.35
+			}
+		]
+	},
 	"chr-eloisa-01": {
 		"version": "1.1.0",
 		"triangles": 3746,
@@ -633,6 +802,138 @@
 			}
 		]
 	},
+	"fur-bus-stop-red-01": {
+		"version": "0.1.0",
+		"triangles": 168,
+		"surfaces": 14,
+		"dimensions": [
+			3.71,
+			2.7,
+			1.63
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 168,
+				"surfaces": 4,
+				"dimensions": [
+					3.71,
+					2.7,
+					1.63
+				]
+			}
+		]
+	},
+	"fur-flagpole-chile-01": {
+		"version": "0.1.0",
+		"triangles": 244,
+		"surfaces": 4,
+		"dimensions": [
+			2.55,
+			6.66,
+			0.2
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 244,
+				"surfaces": 3,
+				"dimensions": [
+					2.55,
+					6.66,
+					0.2
+				]
+			}
+		]
+	},
+	"fur-rubbish-bin-01": {
+		"version": "0.1.0",
+		"triangles": 12,
+		"surfaces": 1,
+		"dimensions": [
+			0.42,
+			0.85,
+			0.42
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 12,
+				"surfaces": 1,
+				"dimensions": [
+					0.42,
+					0.85,
+					0.42
+				]
+			}
+		]
+	},
+	"fur-street-lamp-01": {
+		"version": "0.1.0",
+		"triangles": 24,
+		"surfaces": 2,
+		"dimensions": [
+			0.25,
+			5.6,
+			1.17
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 24,
+				"surfaces": 1,
+				"dimensions": [
+					0.25,
+					5.6,
+					1.17
+				]
+			}
+		]
+	},
+	"fur-street-sign-01": {
+		"version": "0.1.0",
+		"triangles": 96,
+		"surfaces": 7,
+		"dimensions": [
+			2.1,
+			3.1,
+			2.1
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 96,
+				"surfaces": 3,
+				"dimensions": [
+					2.1,
+					3.1,
+					2.1
+				]
+			}
+		]
+	},
+	"fur-traffic-light-01": {
+		"version": "0.1.0",
+		"triangles": 276,
+		"surfaces": 16,
+		"dimensions": [
+			3.64,
+			5.48,
+			0.63
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 276,
+				"surfaces": 4,
+				"dimensions": [
+					3.64,
+					5.48,
+					0.63
+				]
+			}
+		]
+	},
 	"mat-lowpoly-faceted-01": {
 		"version": "1.0.1",
 		"triangles": 116,
@@ -643,6 +944,194 @@
 			1.5
 		],
 		"bones": null
+	},
+	"prop-hand-objects-01": {
+		"version": "0.1.0",
+		"triangles": 64,
+		"surfaces": 1,
+		"dimensions": [
+			0.11,
+			0.35,
+			0.38
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 64,
+				"surfaces": 1,
+				"dimensions": [
+					0.11,
+					0.35,
+					0.38
+				]
+			},
+			{
+				"triangles": 72,
+				"surfaces": 1,
+				"dimensions": [
+					0.13,
+					0.33,
+					0.28
+				]
+			},
+			{
+				"triangles": 56,
+				"surfaces": 1,
+				"dimensions": [
+					0.13,
+					0.22,
+					0.23
+				]
+			},
+			{
+				"triangles": 96,
+				"surfaces": 1,
+				"dimensions": [
+					0.13,
+					0.21,
+					0.13
+				]
+			},
+			{
+				"triangles": 32,
+				"surfaces": 1,
+				"dimensions": [
+					0.27,
+					0.34,
+					0.03
+				]
+			},
+			{
+				"triangles": 32,
+				"surfaces": 1,
+				"dimensions": [
+					0.19,
+					0.25,
+					0.04
+				]
+			},
+			{
+				"triangles": 112,
+				"surfaces": 1,
+				"dimensions": [
+					0.24,
+					0.32,
+					0.03
+				]
+			},
+			{
+				"triangles": 48,
+				"surfaces": 1,
+				"dimensions": [
+					0.26,
+					0.33,
+					0.04
+				]
+			},
+			{
+				"triangles": 40,
+				"surfaces": 1,
+				"dimensions": [
+					0.03,
+					0.83,
+					0.16
+				]
+			},
+			{
+				"triangles": 64,
+				"surfaces": 1,
+				"dimensions": [
+					0.05,
+					0.22,
+					0.04
+				]
+			},
+			{
+				"triangles": 44,
+				"surfaces": 1,
+				"dimensions": [
+					0.04,
+					0.57,
+					0.11
+				]
+			},
+			{
+				"triangles": 176,
+				"surfaces": 1,
+				"dimensions": [
+					0.08,
+					1.34,
+					0.11
+				]
+			}
+		]
+	},
+	"prop-rat-weapons-01": {
+		"version": "0.1.0",
+		"triangles": 158,
+		"surfaces": 1,
+		"dimensions": [
+			0.17,
+			0.59,
+			0.57
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 158,
+				"surfaces": 1,
+				"dimensions": [
+					0.17,
+					0.59,
+					0.57
+				]
+			},
+			{
+				"triangles": 60,
+				"surfaces": 1,
+				"dimensions": [
+					0.06,
+					0.06,
+					0.35
+				]
+			},
+			{
+				"triangles": 60,
+				"surfaces": 1,
+				"dimensions": [
+					0.07,
+					0.43,
+					0.52
+				]
+			},
+			{
+				"triangles": 36,
+				"surfaces": 1,
+				"dimensions": [
+					0.11,
+					0.08,
+					0.09
+				]
+			},
+			{
+				"triangles": 70,
+				"surfaces": 1,
+				"dimensions": [
+					0.07,
+					0.27,
+					0.07
+				]
+			},
+			{
+				"triangles": 36,
+				"surfaces": 1,
+				"dimensions": [
+					0.15,
+					0.12,
+					0.13
+				]
+			}
+		]
 	},
 	"prop-training-dummy-01": {
 		"version": "0.1.0",
@@ -677,6 +1166,28 @@
 		],
 		"bones": 18
 	},
+	"veg-flower-bed-01": {
+		"version": "0.1.0",
+		"triangles": 132,
+		"surfaces": 1,
+		"dimensions": [
+			1.5,
+			0.49,
+			0.85
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 132,
+				"surfaces": 1,
+				"dimensions": [
+					1.5,
+					0.49,
+					0.85
+				]
+			}
+		]
+	},
 	"veg-grass-patch-01": {
 		"version": "1.0.0",
 		"triangles": 12,
@@ -695,6 +1206,28 @@
 					9,
 					0.12,
 					6
+				]
+			}
+		]
+	},
+	"veg-jacaranda-01": {
+		"version": "0.1.0",
+		"triangles": 284,
+		"surfaces": 1,
+		"dimensions": [
+			4.16,
+			6.85,
+			4.47
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 284,
+				"surfaces": 1,
+				"dimensions": [
+					4.16,
+					6.85,
+					4.47
 				]
 			}
 		]
@@ -721,6 +1254,160 @@
 			}
 		]
 	},
+	"veg-palm-02": {
+		"version": "0.1.0",
+		"triangles": 384,
+		"surfaces": 1,
+		"dimensions": [
+			5.79,
+			9.9,
+			6.42
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 384,
+				"surfaces": 1,
+				"dimensions": [
+					5.79,
+					9.9,
+					6.42
+				]
+			}
+		]
+	},
+	"veg-plane-tree-01": {
+		"version": "0.1.0",
+		"triangles": 372,
+		"surfaces": 1,
+		"dimensions": [
+			5.34,
+			9.25,
+			5.29
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 372,
+				"surfaces": 1,
+				"dimensions": [
+					5.34,
+					9.25,
+					5.29
+				]
+			}
+		]
+	},
+	"veg-purple-plum-01": {
+		"version": "0.1.0",
+		"triangles": 284,
+		"surfaces": 1,
+		"dimensions": [
+			2.82,
+			5.05,
+			3.24
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 284,
+				"surfaces": 1,
+				"dimensions": [
+					2.82,
+					5.05,
+					3.24
+				]
+			}
+		]
+	},
+	"veg-quillay-01": {
+		"version": "0.1.0",
+		"triangles": 284,
+		"surfaces": 1,
+		"dimensions": [
+			4.28,
+			6.3,
+			3.62
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 284,
+				"surfaces": 1,
+				"dimensions": [
+					4.28,
+					6.3,
+					3.62
+				]
+			}
+		]
+	},
+	"veg-shrub-01": {
+		"version": "0.1.0",
+		"triangles": 120,
+		"surfaces": 1,
+		"dimensions": [
+			1.77,
+			1.44,
+			1.5
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 120,
+				"surfaces": 1,
+				"dimensions": [
+					1.77,
+					1.44,
+					1.5
+				]
+			}
+		]
+	},
+	"veg-sweetgum-01": {
+		"version": "0.1.0",
+		"triangles": 312,
+		"surfaces": 1,
+		"dimensions": [
+			3.41,
+			7.9,
+			3.33
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 312,
+				"surfaces": 1,
+				"dimensions": [
+					3.41,
+					7.9,
+					3.33
+				]
+			}
+		]
+	},
+	"veg-tree-pit-01": {
+		"version": "0.1.0",
+		"triangles": 12,
+		"surfaces": 1,
+		"dimensions": [
+			1.45,
+			0.04,
+			1.45
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 12,
+				"surfaces": 1,
+				"dimensions": [
+					1.45,
+					0.04,
+					1.45
+				]
+			}
+		]
+	},
 	"veg-tree-round-01": {
 		"version": "1.0.0",
 		"triangles": 138,
@@ -740,6 +1427,30 @@
 					6.8,
 					3.98
 				]
+			}
+		]
+	},
+	"veh-audi-r8-01": {
+		"version": "0.1.0",
+		"triangles": 3844,
+		"surfaces": 8,
+		"dimensions": [
+			2.24,
+			1.45,
+			4.54
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 3844,
+				"surfaces": 8,
+				"dimensions": [
+					2.24,
+					1.45,
+					4.54
+				],
+				"track": 1.64,
+				"wheelbase": 2.65
 			}
 		]
 	},
@@ -812,6 +1523,30 @@
 				],
 				"track": 2.26,
 				"wheelbase": 6
+			}
+		]
+	},
+	"veh-byd-seal-01": {
+		"version": "0.1.0",
+		"triangles": 3636,
+		"surfaces": 8,
+		"dimensions": [
+			2.17,
+			1.5,
+			4.86
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 3636,
+				"surfaces": 8,
+				"dimensions": [
+					2.17,
+					1.5,
+					4.86
+				],
+				"track": 1.6,
+				"wheelbase": 2.92
 			}
 		]
 	},
@@ -911,6 +1646,126 @@
 			}
 		]
 	},
+	"veh-chevrolet-onix-01": {
+		"version": "0.1.0",
+		"triangles": 3724,
+		"surfaces": 8,
+		"dimensions": [
+			2.03,
+			1.6,
+			4.54
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 3724,
+				"surfaces": 8,
+				"dimensions": [
+					2.03,
+					1.6,
+					4.54
+				],
+				"track": 1.49,
+				"wheelbase": 2.6
+			}
+		]
+	},
+	"veh-ferrari-f8-01": {
+		"version": "0.1.0",
+		"triangles": 3812,
+		"surfaces": 8,
+		"dimensions": [
+			2.28,
+			1.43,
+			4.72
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 3812,
+				"surfaces": 8,
+				"dimensions": [
+					2.28,
+					1.43,
+					4.72
+				],
+				"track": 1.68,
+				"wheelbase": 2.65
+			}
+		]
+	},
+	"veh-hyundai-tucson-01": {
+		"version": "0.1.0",
+		"triangles": 3724,
+		"surfaces": 8,
+		"dimensions": [
+			2.16,
+			1.83,
+			4.57
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 3724,
+				"surfaces": 8,
+				"dimensions": [
+					2.16,
+					1.83,
+					4.57
+				],
+				"track": 1.6,
+				"wheelbase": 2.68
+			}
+		]
+	},
+	"veh-lamborghini-huracan-01": {
+		"version": "0.1.0",
+		"triangles": 3812,
+		"surfaces": 8,
+		"dimensions": [
+			2.24,
+			1.43,
+			4.63
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 3812,
+				"surfaces": 8,
+				"dimensions": [
+					2.24,
+					1.43,
+					4.63
+				],
+				"track": 1.66,
+				"wheelbase": 2.62
+			}
+		]
+	},
+	"veh-mazda-3-01": {
+		"version": "0.1.0",
+		"triangles": 3724,
+		"surfaces": 8,
+		"dimensions": [
+			2.1,
+			1.55,
+			4.74
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 3724,
+				"surfaces": 8,
+				"dimensions": [
+					2.1,
+					1.55,
+					4.74
+				],
+				"track": 1.57,
+				"wheelbase": 2.73
+			}
+		]
+	},
 	"veh-sedan-01": {
 		"version": "1.0.0",
 		"triangles": 3916,
@@ -1004,6 +1859,54 @@
 				],
 				"track": 1.42,
 				"wheelbase": 2.43
+			}
+		]
+	},
+	"veh-tesla-model3-01": {
+		"version": "0.1.0",
+		"triangles": 3604,
+		"surfaces": 8,
+		"dimensions": [
+			2.15,
+			1.56,
+			4.75
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 3604,
+				"surfaces": 8,
+				"dimensions": [
+					2.15,
+					1.56,
+					4.75
+				],
+				"track": 1.58,
+				"wheelbase": 2.875
+			}
+		]
+	},
+	"veh-volkswagen-golf-01": {
+		"version": "0.1.0",
+		"triangles": 3724,
+		"surfaces": 8,
+		"dimensions": [
+			2.09,
+			1.55,
+			4.29
+		],
+		"bones": null,
+		"variants": [
+			{
+				"triangles": 3724,
+				"surfaces": 8,
+				"dimensions": [
+					2.09,
+					1.55,
+					4.29
+				],
+				"track": 1.55,
+				"wheelbase": 2.64
 			}
 		]
 	}

@@ -288,6 +288,14 @@ def validate(assets, refs, only=None):
         if src.get("type") == "procedural-gdscript" and not entry.is_file():
             err.append(f"entry '{src.get('entry')}' no existe")
 
+        # Variantes: familias con VARIANT_COUNT en el generador deben nombrar
+        # cada variante en manifest.variants (índice, nombre, título, descripción).
+        if entry.is_file():
+            vc = re.search(r"^const VARIANT_COUNT\s*:?=\s*(\d+)", entry.read_text(encoding="utf-8"), re.M)
+            n_named = len(m.get("variants", []))
+            if vc and int(vc.group(1)) > 1 and n_named != int(vc.group(1)):
+                err.append(f"VARIANT_COUNT = {vc.group(1)} pero manifest.variants nombra {n_named}")
+
         # Documentación.
         if not (d / "asset.md").exists():
             (err if m.get("status") == "approved" else warn).append("falta asset.md")
@@ -460,6 +468,11 @@ def cmd_search(args):
         hay = " ".join([m.get("id", ""), m.get("name", ""), m.get("description", ""), " ".join(m.get("tags", []))]).lower()
         if q in hay:
             print(f"{m['id']:32} {m.get('status', ''):10} v{m.get('version', ''):8} {m.get('name', '')}")
+        # Variantes de una familia: se encuentran por nombre, título o descripción.
+        for v in m.get("variants", []):
+            vh = " ".join(str(v.get(k, "")) for k in ("name", "title", "description")).lower()
+            if q in vh and q not in hay:
+                print(f"{m['id'] + ' #' + str(v.get('index')):32} {'variante':10} {'':9} {v.get('title', '')} ({v.get('name', '')})")
 
 
 def cmd_show(args):
@@ -623,18 +636,32 @@ def run_godot(godot_args, done_marker, timeout=600):
     (Godot a veces no sale solo tras renderizar). Devuelve las líneas de salida."""
     import subprocess, tempfile, time
     # Candado compartido con tools/qa/godot_lock.sh: una sola instancia de Godot a la vez.
+    # La espera es por orden de llegada (turnos en stgo-godot.queue, igual que godot_lock.sh).
     lock = Path(os.environ.get("TMPDIR", "/tmp")) / "stgo-godot.lock"
-    while True:
-        try:
-            lock.mkdir()
-            break
-        except FileExistsError:
-            if time.time() - lock.stat().st_mtime > 1200:
+    queue = Path(os.environ.get("TMPDIR", "/tmp")) / "stgo-godot.queue"
+    queue.mkdir(exist_ok=True)
+    ticket = queue / f"{int(time.time())}-{os.getpid():07d}"
+    try:
+        while True:
+            for t in queue.iterdir():
                 try:
-                    lock.rmdir()
-                except OSError:
-                    pass
+                    os.kill(int(t.name.rsplit("-", 1)[1]), 0)
+                except (OSError, ValueError, IndexError):
+                    t.unlink(missing_ok=True)
+            ticket.touch()
+            if min(t.name for t in queue.iterdir()) == ticket.name:
+                try:
+                    lock.mkdir()
+                    break
+                except FileExistsError:
+                    try:
+                        if time.time() - lock.stat().st_mtime > 1200:
+                            lock.rmdir()
+                    except OSError:
+                        pass
             time.sleep(2)
+    finally:
+        ticket.unlink(missing_ok=True)
     try:
         return _run_godot_locked(godot_args, done_marker, timeout)
     finally:

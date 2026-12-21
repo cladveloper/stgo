@@ -18,9 +18,9 @@ const CENTER_W := 11.0
 const PROJ := 0.8
 
 const DEFAULTS := {
-	"width": 72.0,
-	"depth": 56.0,
-	"wall_color": "#dcbc5c",
+	"width": 84.0,
+	"depth": 50.0,
+	"wall_color": "#cdb682",
 	"trim_color": "#ece6d4",
 	"roof_color": "#b39080",
 	"door_color": "#7a4a2c",

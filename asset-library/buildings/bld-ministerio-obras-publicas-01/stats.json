@@ -1,0 +1,50 @@
+{
+	"triangles": 3595,
+	"surfaces": 6,
+	"mesh_instances": 1,
+	"dimensions": [
+		34.54,
+		50.6,
+		92.6
+	],
+	"aabb_min": [
+		-17.42,
+		0,
+		-46.3
+	],
+	"aabb_max": [
+		17.12,
+		50.6,
+		46.3
+	],
+	"colors": [
+		"#2b3b49",
+		"#8f8a82",
+		"#ccc5b8",
+		"#ddd7cb",
+		"#d6d0c4",
+		"#79726a"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "bld-ministerio-obras-publicas-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T18:57:45Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 6,
+		"dimensions": [
+			34.54,
+			50.6,
+			92.6
+		],
+		"bytes": 460788
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

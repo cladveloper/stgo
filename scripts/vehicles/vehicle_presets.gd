@@ -134,3 +134,57 @@ static func bus(kind := "rigid", route := 0) -> Resource:
 	c.drag = 2.4
 	c.rolling_resistance = 120.0
 	return c
+
+
+## Superdeportivos: lambo | ferrari | audi. Livianos, mucho torque, tope alto,
+## neumáticos anchos, carga aerodinámica y centro de masa bajo.
+static func supercar(brand := "lambo") -> Resource:
+	var d: Array = {"lambo": ["super_lambo", "Lamborghini Huracán", 1420.0, 600.0, 285.0, 8500.0],
+			"ferrari": ["super_ferrari", "Ferrari F8", 1435.0, 630.0, 295.0, 8200.0],
+			"audi": ["super_audi", "Audi R8", 1500.0, 580.0, 260.0, 8400.0]}.get(brand, ["super_lambo", "Lamborghini Huracán", 1420.0, 600.0, 285.0, 8500.0])
+	var c := from_catalog(d[0], d[1], d[2])
+	c.engine_torque = d[3]
+	c.max_speed_kmh = d[4]
+	c.redline_rpm = d[5]
+	c.shift_up_rpm = d[5] - 600.0
+	c.shift_time = 0.12
+	# Relación final larga: con 600+ N·m una corta patina y sale demasiado brusca.
+	c.final_drive = 3.0
+	c.tire_friction = 1.55
+	c.downforce = 3.2
+	c.center_of_mass_y = -0.18
+	c.suspension_stiffness *= 1.25
+	c.suspension_damping *= 1.2
+	c.anti_roll *= 1.4
+	c.braking = 15000.0
+	c.max_steer_deg = 32.0
+	c.turbo_multiplier = 1.5
+	return c
+
+
+## Autos normales de Santiago: car_vw_golf | car_mazda3 | car_hyundai_tucson | car_chevrolet_onix.
+## Manejo ágil y equilibrado.
+static func civilian(key := "car_vw_golf") -> Resource:
+	var d: Array = {"car_vw_golf": ["Volkswagen Golf", 1300.0, 300.0, 180.0], "car_mazda3": ["Mazda 3", 1350.0, 280.0, 185.0],
+			"car_hyundai_tucson": ["Hyundai Tucson", 1550.0, 340.0, 170.0], "car_chevrolet_onix": ["Chevrolet Onix", 1200.0, 250.0, 155.0]}.get(key, ["Volkswagen Golf", 1300.0, 300.0, 180.0])
+	var c := from_catalog(key, d[0], d[1])
+	c.engine_torque = d[2]
+	c.max_speed_kmh = d[3]
+	if key == "car_hyundai_tucson":
+		c.max_steer_deg = 32.0
+		c.center_of_mass_y = -0.2
+	return c
+
+
+## Eléctricos: tesla | byd. Pesados por la batería (centro de masa muy bajo),
+## torque inmediato y sin cambios perceptibles.
+static func electric(brand := "tesla") -> Resource:
+	var d: Array = {"tesla": ["ev_tesla_model3", "Tesla Model 3", 1850.0, 540.0, 225.0], "byd": ["ev_byd_seal", "BYD Seal", 1950.0, 500.0, 210.0]}.get(brand,
+			["ev_tesla_model3", "Tesla Model 3", 1850.0, 540.0, 225.0])
+	var c := from_catalog(d[0], d[1], d[2])
+	c.engine_torque = d[3]
+	c.max_speed_kmh = d[4]
+	c.shift_time = 0.08
+	c.center_of_mass_y = -0.24
+	c.tire_friction = 1.35
+	return c

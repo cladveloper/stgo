@@ -38,3 +38,10 @@ No aplica.
 
 ## Documentación
 `docs/WORLD_DESIGN.md` (mapa y lista de instancias).
+
+## Aprendizajes de Santiago Centro y Barrio Cívico
+- **Mallas hijas con `LP.bake()`**: nunca anidar un `MeshInstance3D` como hijo directo de otro `MeshInstance3D` si el nodo padre pasa por `LP.bake()`; `LP.bake()` libera los `MeshInstance3D` en recorrido y falla al visitar hijos ya liberados. Usar un `Node3D` contenedor con hermanos (p. ej. `ChileanFlag` con paño y estrella como hermanos).
+- **Banderas con viento**: usar `shaders/flag_wind.gdshader` + `scripts/world/chilean_flag.gd` (UV.x = 0 fijo al mástil, UV.x = 1 máximo movimiento; estrella blanca de 5 puntas con UV reales para acompañar la onda). Banderas gigantes (Bicentenario) usan `wind_speed` más lento (`1.55` vs `3.4`).
+- **Edificios históricos de Santiago**: comparar siempre con fotos reales antes de modelar (p. ej. La Moneda tiene techos planos tras balaustrada con remates, cuerpo central de 3 pisos sin frontón gigante y ventanas con relieve real de marco, reja y balcón).
+- **Entorno cívico**: usar pavimento de piedra/concreto (nunca arena), prados verdes geométricos, espejos de agua, luminarias y bloques ministeriales del Barrio Cívico para enmarcar la escala real del sector.
+- **Red vial única y cero invasiones**: `RoadSystem` es la fuente única para calzadas, conectividad (`analyze_connectivity()`) y despeje (`is_on_road()`, `push_off_road()`). Ningún edificio, poste, señal o árbol puede invadir la calzada. Validar siempre con `tools/godot/validate_road_network.gd`.

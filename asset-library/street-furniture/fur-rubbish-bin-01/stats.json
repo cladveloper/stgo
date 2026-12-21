@@ -1,0 +1,45 @@
+{
+	"triangles": 12,
+	"surfaces": 1,
+	"mesh_instances": 1,
+	"dimensions": [
+		0.42,
+		0.85,
+		0.42
+	],
+	"aabb_min": [
+		-0.21,
+		-0.01,
+		-0.21
+	],
+	"aabb_max": [
+		0.21,
+		0.85,
+		0.21
+	],
+	"colors": [
+		"#2d6a4f"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "fur-rubbish-bin-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T17:01:16Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 1,
+		"dimensions": [
+			0.42,
+			0.85,
+			0.42
+		],
+		"bytes": 3092
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

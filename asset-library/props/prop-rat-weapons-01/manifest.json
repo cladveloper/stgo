@@ -1,0 +1,78 @@
+{
+	"schema": 1,
+	"id": "prop-rat-weapons-01",
+	"name": "Armas de las ratas",
+	"category": "props",
+	"description": "Armas de los enemigos ratas (clave weapon de su ficha) y la piedra que lanzan. Daño, alcance y ritmo de cada arma en scripts/npc/rat_profiles.gd. El bastón está en prop-hand-objects-01.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/character_props.gd",
+			"res://scripts/kit/kit_common.gd",
+			"res://scripts/mesh/loft_mesh.gd",
+			"res://scripts/mesh/mesh_kit.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [
+		"prop-carry",
+		"combat"
+	],
+	"tags": [
+		"prop",
+		"arma",
+		"enemigos",
+		"ratas"
+	],
+	"variants": [
+		{
+			"index": 0,
+			"name": "bat",
+			"title": "Bate con clavos",
+			"description": "Bate de madera apoyado en el hombro, con clavos en la punta. Lo usan: ratas Punk y Choro."
+		},
+		{
+			"index": 1,
+			"name": "knife",
+			"title": "Cuchillo",
+			"description": "Cuchillo de hoja corta. Lo usan: ratas Cuero y Capucha."
+		},
+		{
+			"index": 2,
+			"name": "pipe",
+			"title": "Fierro",
+			"description": "Fierro: tubo oxidado doblado en la punta. Lo usa: rata Pálida."
+		},
+		{
+			"index": 3,
+			"name": "stones",
+			"title": "Piedras",
+			"description": "Piedra en la mano para lanzar. Lo usan: ratas Vieja y Chascón."
+		},
+		{
+			"index": 4,
+			"name": "bottle",
+			"title": "Botella",
+			"description": "Botella de vidrio verde tomada del cuello. Sin uso actual en las fichas."
+		},
+		{
+			"index": 5,
+			"name": "thrown_stone",
+			"title": "Piedra arrojadiza",
+			"description": "Proyectil que lanzan las ratas con piedras (scripts/npc/thrown_stone.gd)."
+		}
+	]
+}

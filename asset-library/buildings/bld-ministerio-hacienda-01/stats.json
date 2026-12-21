@@ -1,0 +1,50 @@
+{
+	"triangles": 2458,
+	"surfaces": 6,
+	"mesh_instances": 1,
+	"dimensions": [
+		62.13,
+		48.8,
+		54.9
+	],
+	"aabb_min": [
+		-31.1,
+		0,
+		-27.45
+	],
+	"aabb_max": [
+		31.03,
+		48.8,
+		27.45
+	],
+	"colors": [
+		"#2b3b49",
+		"#8a857c",
+		"#c2bbae",
+		"#d9d3c7",
+		"#ccc5b8",
+		"#79726a"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "bld-ministerio-hacienda-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T18:57:45Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 6,
+		"dimensions": [
+			62.13,
+			48.8,
+			54.9
+		],
+		"bytes": 317684
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

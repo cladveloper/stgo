@@ -44,7 +44,7 @@
 	],
 	"id": "chr-frog-office-01",
 	"version": "1.0.0",
-	"exported_at": "2026-12-21T10:35:42Z",
+	"exported_at": "2026-12-21T16:53:39Z",
 	"exporter": "Godot 4.3-stable (official)",
 	"godot_import": {
 		"ok": true,
@@ -62,6 +62,17 @@
 		"renders/front.png",
 		"renders/side.png",
 		"renders/back.png",
-		"renders/three-quarter.png"
+		"renders/three-quarter.png",
+		"renders/v00-rana-jefe-seccion.png",
+		"renders/v01-rana-trasnochado.png",
+		"renders/v02-rana-practicante.png",
+		"renders/v03-rana-gerente.png",
+		"renders/v04-rana-abuelo.png",
+		"renders/v05-rana-ejecutiva.png",
+		"renders/v06-rana-profe.png",
+		"renders/v07-rana-del-cafe.png",
+		"renders/v08-rana-nueva.png",
+		"renders/v09-rana-jefa.png",
+		"renders/variants.png"
 	]
 }

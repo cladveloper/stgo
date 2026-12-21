@@ -1,0 +1,48 @@
+{
+	"triangles": 168,
+	"surfaces": 14,
+	"mesh_instances": 14,
+	"dimensions": [
+		3.71,
+		2.7,
+		1.63
+	],
+	"aabb_min": [
+		-1.6,
+		0,
+		-0.8
+	],
+	"aabb_max": [
+		2.11,
+		2.7,
+		0.83
+	],
+	"colors": [
+		"#8a9096",
+		"#f4f4f0",
+		"#d62828",
+		"#9fb8c4"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "fur-bus-stop-red-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T17:07:18Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 14,
+		"materials": 4,
+		"dimensions": [
+			3.71,
+			2.7,
+			1.63
+		],
+		"bytes": 37628
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

@@ -1,0 +1,51 @@
+{
+	"triangles": 5502,
+	"surfaces": 66,
+	"mesh_instances": 61,
+	"dimensions": [
+		107.48,
+		46.16,
+		62.64
+	],
+	"aabb_min": [
+		-52.88,
+		0,
+		-31.32
+	],
+	"aabb_max": [
+		54.6,
+		46.16,
+		31.32
+	],
+	"colors": [
+		"#2f3b42",
+		"#3a3632",
+		"#d8cebc",
+		"#96928a",
+		"#ede6d8",
+		"#6f6963",
+		"#6c837c"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 3,
+	"id": "bld-catedral-santiago-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T23:07:35Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 61,
+		"materials": 7,
+		"dimensions": [
+			107.48,
+			46.16,
+			62.64
+		],
+		"bytes": 706248
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

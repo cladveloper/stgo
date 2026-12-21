@@ -1,0 +1,36 @@
+{
+	"schema": 1,
+	"id": "veg-flower-bed-01",
+	"name": "Macizo de flores",
+	"category": "vegetation",
+	"description": "Macizo de flores: cama verde baja con cuatro matas roja, amarilla, rosada y roja.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/vegetation_kit.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [],
+	"systems": [
+		"static-world",
+		"vegetation-system"
+	],
+	"tags": [
+		"flores",
+		"macizo",
+		"jardinera",
+		"cardenales",
+		"multimesh"
+	]
+}

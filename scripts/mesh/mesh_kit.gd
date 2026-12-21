@@ -175,6 +175,7 @@ static func facet(rings: Array, segments: int, tones: Array, opts := {}) -> Prim
 	m.inner_shade = opts.get("inner_shade", 0.25)
 	m.grime = opts.get("grime", 0.0)
 	m.grime_height = opts.get("grime_height", 0.9)
+	m.smooth = opts.get("smooth", false)
 	return m
 
 

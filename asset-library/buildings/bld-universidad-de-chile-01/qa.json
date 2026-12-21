@@ -1,13 +1,13 @@
 {
-	"checked_at": "2026-12-21T10:36:07Z",
+	"checked_at": "2026-12-21T18:57:54Z",
 	"errors": [],
 	"id": "bld-universidad-de-chile-01",
 	"metrics": {
 		"degenerate_triangles": 64,
 		"dimensions": [
-			76.55,
+			88.55,
 			26.6,
-			66.93
+			60.93
 		],
 		"flipped_triangles": 0,
 		"labels": 0,
@@ -15,7 +15,7 @@
 		"max_texture": 0,
 		"mesh_nodes": 1,
 		"surfaces": 10,
-		"triangles": 7272
+		"triangles": 7768
 	},
 	"result": "pass",
 	"version": "0.1.0",

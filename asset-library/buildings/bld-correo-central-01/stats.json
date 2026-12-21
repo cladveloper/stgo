@@ -1,0 +1,50 @@
+{
+	"triangles": 3749,
+	"surfaces": 6,
+	"mesh_instances": 1,
+	"dimensions": [
+		33.68,
+		16.72,
+		58.99
+	],
+	"aabb_min": [
+		-16.91,
+		0,
+		-29.44
+	],
+	"aabb_max": [
+		16.77,
+		16.72,
+		29.55
+	],
+	"colors": [
+		"#e0d8c8",
+		"#96928a",
+		"#ebe4d6",
+		"#2b3640",
+		"#1e2126",
+		"#454c54"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "bld-correo-central-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T18:57:43Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 6,
+		"dimensions": [
+			33.68,
+			16.72,
+			58.99
+		],
+		"bytes": 480496
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

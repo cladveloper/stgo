@@ -1,0 +1,23 @@
+{
+	"checked_at": "2026-12-21T18:57:53Z",
+	"errors": [],
+	"id": "arch-ventana-clasica-01",
+	"metrics": {
+		"degenerate_triangles": 0,
+		"dimensions": [
+			4,
+			9,
+			1.02
+		],
+		"flipped_triangles": 0,
+		"labels": 0,
+		"materials": 4,
+		"max_texture": 0,
+		"mesh_nodes": 1,
+		"surfaces": 4,
+		"triangles": 46
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": []
+}

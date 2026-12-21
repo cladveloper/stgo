@@ -1,0 +1,25 @@
+{
+	"checked_at": "2026-12-21T17:01:18Z",
+	"errors": [],
+	"id": "fur-street-lamp-01",
+	"metrics": {
+		"degenerate_triangles": 0,
+		"dimensions": [
+			0.25,
+			5.6,
+			1.17
+		],
+		"flipped_triangles": 0,
+		"labels": 0,
+		"materials": 1,
+		"max_texture": 0,
+		"mesh_nodes": 1,
+		"surfaces": 1,
+		"triangles": 24
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": [
+		"pivote desplazado del centro (0.00, 0.52)"
+	]
+}

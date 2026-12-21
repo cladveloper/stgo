@@ -1,0 +1,102 @@
+{
+	"checked_at": "2026-12-21T16:53:22Z",
+	"errors": [],
+	"id": "prop-rat-weapons-01",
+	"metrics": {
+		"variants": [
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.17,
+					0.59,
+					0.57
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 158
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.06,
+					0.06,
+					0.35
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 60
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.07,
+					0.43,
+					0.52
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 60
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.11,
+					0.08,
+					0.09
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 36
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.07,
+					0.27,
+					0.07
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 70
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.15,
+					0.12,
+					0.13
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 36
+			}
+		]
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": []
+}

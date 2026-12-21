@@ -56,4 +56,6 @@ En el mundo: `scripts/main.gd::_build_surroundings`, nodo `TorreEntel` en (-95, 
 
 ## Historial
 
+- 0.1.0 (2026-12-21, stgo-a1): **ancho ajustado a la huella OSM** `way/462866500` (Ø 16,6 m; antes 26 % más ancha): parámetro `radius_scale` = 0,78 que escala X/Z de mallas y colisiones sin tocar alturas. El mundo la ubica en el centro OSM (−257,963; 438,192) y su edificio base (`way/819990863`) ahora existe como edificio del Barrio Cívico.
+
 - 0.1.0 (2026-12-21): creado (review).

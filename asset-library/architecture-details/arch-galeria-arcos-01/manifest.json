@@ -1,0 +1,31 @@
+{
+	"schema": 1,
+	"id": "arch-galeria-arcos-01",
+	"name": "Galería de arcos (portal) de piso 1",
+	"category": "architecture-details",
+	"description": "Galería (portal) de piso 1: pilares con basa, arcos con enjuta y clave, fondo de vitrinas retranqueado y cielo. Muestra de 15 m, 5 m de fondo, 3,6 m de alto.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [],
+	"tags": [
+		"kit-edificios",
+		"neoclasico"
+	]
+}

@@ -1,0 +1,122 @@
+{
+	"schema": 1,
+	"id": "chr-carabinero-01",
+	"name": "Carabineros de Chile",
+	"category": "characters",
+	"description": "Familia de 12 Carabineros de Chile (NPC: patrulla, tránsito y guardia): hombres y mujeres gordos, altos, flacos y chicos con quepí verde y uniforme de calle (guerrera, chaqueta institucional, camisa verde oliva, chaleco reflectante de tránsito o chaleco táctico), cinturón táctico y bototos. Comportamiento en scripts/npc/carabinero_npc.gd. Hecho con el kit de personajes.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/character_kit.gd",
+			"res://scripts/kit/character_heads.gd",
+			"res://scripts/kit/character_props.gd",
+			"res://scripts/kit/character_catalog.gd",
+			"res://scripts/kit/kit_common.gd",
+			"res://scripts/mesh/loft_mesh.gd",
+			"res://scripts/mesh/mesh_kit.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"rig-humanoid-01",
+		"anim-humanoid-locomotion-01"
+	],
+	"systems": [
+		"character-animator",
+		"skeleton",
+		"npc"
+	],
+	"tags": [
+		"npc",
+		"humano",
+		"carabinero",
+		"familia",
+		"variantes",
+		"uniforme",
+		"policia"
+	],
+	"variants": [
+		{
+			"index": 0,
+			"name": "SargentoGordo",
+			"title": "El sargento gordo y bonachón",
+			"description": "Veterano, bigote entrecano, sonrisa tranquila; camisa de manga corta y cinturón táctico."
+		},
+		{
+			"index": 1,
+			"name": "CaboAlto",
+			"title": "El cabo alto y fornido",
+			"description": "Imponente, lentes de sol, ceño serio; guerrera."
+		},
+		{
+			"index": 2,
+			"name": "FlacoLarguirucho",
+			"title": "El flaco larguirucho",
+			"description": "Joven, cuello largo, atento; camisa con corbata y radio."
+		},
+		{
+			"index": 3,
+			"name": "SuboficialMacizo",
+			"title": "El suboficial chico y macizo",
+			"description": "Bigote tupido, mirada dura; chaleco de tránsito."
+		},
+		{
+			"index": 4,
+			"name": "RecienEgresado",
+			"title": "El paco recién egresado",
+			"description": "Chico y flaco, cara de niño, sonrisa tímida; guerrera."
+		},
+		{
+			"index": 5,
+			"name": "CarabineraAtletica",
+			"title": "La carabinera alta y atlética",
+			"description": "Pelo corto bajo el quepí, delineado, lentes de sol; chaleco táctico."
+		},
+		{
+			"index": 6,
+			"name": "CarabineraBajita",
+			"title": "La carabinera bajita y firme",
+			"description": "Pelo oscuro, concentrada; chaleco de tránsito."
+		},
+		{
+			"index": 7,
+			"name": "SuboficialCorpulenta",
+			"title": "La suboficial corpulenta",
+			"description": "Edad media, lentes finos, sonrisa amable; chaqueta institucional cerrada con corbata."
+		},
+		{
+			"index": 8,
+			"name": "TenienteMayor",
+			"title": "El teniente mayor",
+			"description": "Canas en las sienes, bigote fino, arrugas; gorra de plato y guerrera con botones dorados."
+		},
+		{
+			"index": 9,
+			"name": "GrandotePatrulla",
+			"title": "El grandote de patrulla",
+			"description": "El más grande del grupo; chaleco táctico negro sobre camisa verde, bototos pesados y luma."
+		},
+		{
+			"index": 10,
+			"name": "CarabineraTransito",
+			"title": "La carabinera joven de tránsito",
+			"description": "Chaleco lima, guantes blancos y libreta de partes."
+		},
+		{
+			"index": 11,
+			"name": "FlacoLentes",
+			"title": "El flaco de mediana edad con lentes",
+			"description": "Gafas rectangulares, bigote corto; camisa verde claro arremangada."
+		}
+	]
+}

@@ -1,0 +1,192 @@
+{
+	"checked_at": "2026-12-21T16:53:22Z",
+	"errors": [],
+	"id": "prop-hand-objects-01",
+	"metrics": {
+		"variants": [
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.11,
+					0.35,
+					0.38
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 64
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.13,
+					0.33,
+					0.28
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 72
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.13,
+					0.22,
+					0.23
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 56
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.13,
+					0.21,
+					0.13
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 96
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.27,
+					0.34,
+					0.03
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 32
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.19,
+					0.25,
+					0.04
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 32
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.24,
+					0.32,
+					0.03
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 112
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.26,
+					0.33,
+					0.04
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 48
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.03,
+					0.83,
+					0.16
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 40
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.05,
+					0.22,
+					0.04
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 64
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.04,
+					0.57,
+					0.11
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 44
+			},
+			{
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.08,
+					1.34,
+					0.11
+				],
+				"flipped_triangles": 0,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 1,
+				"surfaces": 1,
+				"triangles": 176
+			}
+		]
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": []
+}

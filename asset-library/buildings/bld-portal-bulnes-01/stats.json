@@ -1,0 +1,50 @@
+{
+	"triangles": 4922,
+	"surfaces": 6,
+	"mesh_instances": 1,
+	"dimensions": [
+		32.08,
+		17,
+		55.22
+	],
+	"aabb_min": [
+		-16.04,
+		0,
+		-27.61
+	],
+	"aabb_max": [
+		16.04,
+		17,
+		27.61
+	],
+	"colors": [
+		"#d6c7ad",
+		"#8f8a80",
+		"#e7dcc6",
+		"#2b3640",
+		"#1e2126",
+		"#646b66"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "bld-portal-bulnes-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T18:57:47Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 6,
+		"dimensions": [
+			32.08,
+			17,
+			55.22
+		],
+		"bytes": 628028
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

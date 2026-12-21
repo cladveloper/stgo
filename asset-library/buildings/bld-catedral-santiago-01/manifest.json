@@ -1,0 +1,35 @@
+{
+	"schema": 1,
+	"id": "bld-catedral-santiago-01",
+	"name": "Catedral Metropolitana de Santiago",
+	"category": "buildings",
+	"description": "Catedral Metropolitana de Santiago (Toesca): nave neoclásica de 2 órdenes, fachada oriente con torres gemelas, frontón y 3 portales, cúpula trasera; huella OSM relation 17172819.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01",
+		"arch-arched-opening-01",
+		"arch-bell-tower-01",
+		"arch-cross-01"
+	],
+	"systems": [],
+	"tags": [
+		"plaza-de-armas",
+		"osm",
+		"santiago"
+	]
+}

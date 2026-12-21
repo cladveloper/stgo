@@ -28,7 +28,7 @@ Nunca a mano: `registry.json`, `stats.json`, `qa.json`, `model.glb`, previews, `
 1. `python3 tools/asset_pipeline/assetctl.py where <id>` para saber qué usa el asset; si está `approved`: `python3 tools/asset_pipeline/assetctl.py bump <id> --minor`.
 2. Agregar o editar fichas. Cada variante lleva un comentario con **quién es**.
 3. Regla de diferencia: cada variante cambia al menos tres de silueta (`scale`, `build`), piel, prenda superior, accesorio, expresión (`lid`, `brow`, `mouth`).
-4. Subir `VARIANT_COUNT` si creció la familia.
+4. Subir `VARIANT_COUNT` si creció la familia y nombrar la variante nueva al final de `variants` en `manifest.json` (`index`, `name`, `title`, `description`); `validate` da error si no coinciden.
 5. Render de la familia completa (`--variants=0-N`) y de cada cara (`--view=head`). Mirar que ninguna se confunda con otra.
 6. `python3 tools/asset_pipeline/assetctl.py export <id>`, `qa <id>`, `regress` (revisar que solo cambió lo esperado), `baseline <id>`.
 7. Actualizar `asset.md`, `CHANGELOG.md`, `catalog` y `tools/qa/contact_sheets.sh` si cambió el rango de variantes.

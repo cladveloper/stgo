@@ -1,0 +1,52 @@
+{
+	"triangles": 158,
+	"surfaces": 1,
+	"mesh_instances": 1,
+	"dimensions": [
+		0.17,
+		0.59,
+		0.57
+	],
+	"aabb_min": [
+		-0.09,
+		0,
+		-0.28
+	],
+	"aabb_max": [
+		0.09,
+		0.59,
+		0.28
+	],
+	"colors": [
+		"#ffffff"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "prop-rat-weapons-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T16:52:00Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 1,
+		"dimensions": [
+			0.17,
+			0.59,
+			0.57
+		],
+		"bytes": 29612
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png",
+		"renders/v00-bat.png",
+		"renders/v01-knife.png",
+		"renders/v02-pipe.png",
+		"renders/v03-stones.png",
+		"renders/v04-bottle.png",
+		"renders/v05-thrown-stone.png",
+		"renders/variants.png"
+	]
+}

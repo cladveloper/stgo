@@ -1,0 +1,50 @@
+{
+	"triangles": 7804,
+	"surfaces": 6,
+	"mesh_instances": 1,
+	"dimensions": [
+		117.56,
+		19,
+		64.64
+	],
+	"aabb_min": [
+		-58.78,
+		0,
+		-31.64
+	],
+	"aabb_max": [
+		58.78,
+		19,
+		33
+	],
+	"colors": [
+		"#d4c3a3",
+		"#8f8a80",
+		"#e6dac4",
+		"#2b3640",
+		"#1e2126",
+		"#646b66"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "bld-portal-fernandez-concha-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T18:57:47Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 6,
+		"dimensions": [
+			117.56,
+			19,
+			64.64
+		],
+		"bytes": 991196
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

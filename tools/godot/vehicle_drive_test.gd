@@ -30,13 +30,34 @@ const TARGETS := {
 }
 
 var _failed := 0
+## Acciones mantenidas: se vuelven a presionar en cada paso de física porque Godot
+## suelta todas las teclas cuando la ventana pierde el foco (otra ventana de Godot
+## o del usuario), y eso dejaba autos sin acelerar o sin doblar a mitad de prueba.
+var _held := {}
 
 
 func _initialize() -> void:
 	for action in ["move_forward", "move_back", "move_left", "move_right", "jump", "run"]:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
+	physics_frame.connect(_reassert)
 	_run.call_deferred()
+
+
+func _press(action: String) -> void:
+	_held[action] = true
+	Input.action_press(action)
+
+
+func _release(action: String) -> void:
+	_held.erase(action)
+	Input.action_release(action)
+
+
+func _reassert() -> void:
+	for action in _held:
+		if not Input.is_action_pressed(action):
+			Input.action_press(action)
 
 
 func _cases() -> Array:
@@ -45,7 +66,12 @@ func _cases() -> Array:
 			["police_sedan", "car", Presets.police("sedan")], ["police_suv", "truck", Presets.police("suv")],
 			["police_pickup", "truck", Presets.police("pickup")], ["police_camaro", "sport", Presets.police("camaro")],
 			["bus_rigid", "bus", Presets.bus("rigid", 0)], ["bus_electric", "bus", Presets.bus("electric", 3)],
-			["bus_articulated", "bus_long", Presets.bus("articulated", 1)]]
+			["bus_articulated", "bus_long", Presets.bus("articulated", 1)],
+			["super_lambo", "sport", Presets.supercar("lambo")], ["super_ferrari", "sport", Presets.supercar("ferrari")],
+			["super_audi", "sport", Presets.supercar("audi")], ["car_vw_golf", "car", Presets.civilian("car_vw_golf")],
+			["car_mazda3", "car", Presets.civilian("car_mazda3")], ["car_hyundai_tucson", "car", Presets.civilian("car_hyundai_tucson")],
+			["car_chevrolet_onix", "car", Presets.civilian("car_chevrolet_onix")], ["ev_tesla_model3", "sport", Presets.electric("tesla")],
+			["ev_byd_seal", "sport", Presets.electric("byd")]]
 
 
 func _wait(seconds: float) -> void:
@@ -98,7 +124,7 @@ func _drive(key: String, klass: String, config: Resource) -> void:
 	v.set_driver(driver)
 
 	# 0 → 50 km/h.
-	Input.action_press("move_forward")
+	_press("move_forward")
 	var t50 := 0.0
 	while v.speed_kmh() < 50.0 and t50 < 25.0:
 		await physics_frame
@@ -108,8 +134,8 @@ func _drive(key: String, klass: String, config: Resource) -> void:
 	else:
 		_check(problems, target, "t50", t50, "0→50 km/h en s")
 	# Frenado desde 50 km/h.
-	Input.action_release("move_forward")
-	Input.action_press("move_back")
+	_release("move_forward")
+	_press("move_back")
 	var from: Vector3 = v.global_position
 	var bt := 0.0
 	while v.forward_speed() > 0.3 and bt < 15.0:
@@ -125,12 +151,12 @@ func _drive(key: String, klass: String, config: Resource) -> void:
 	var back: float = v.forward_speed()
 	if back > -0.5:
 		problems.append("no da reversa (%.1f m/s)" % back)
-	Input.action_release("move_back")
-	Input.action_press("move_forward")
+	_release("move_back")
+	_press("move_forward")
 	await _wait(1.5)
 
 	# Radio de giro: volante a tope a ~15 km/h (acelerador a pulsos).
-	Input.action_press("move_left")
+	_press("move_left")
 	var sum_v := 0.0
 	var sum_w := 0.0
 	var samples := 0
@@ -138,9 +164,9 @@ func _drive(key: String, klass: String, config: Resource) -> void:
 	var bend := 0.0
 	for i in 60 * 9:
 		if v.speed_kmh() < 15.0:
-			Input.action_press("move_forward")
+			_press("move_forward")
 		else:
-			Input.action_release("move_forward")
+			_release("move_forward")
 		await physics_frame
 		if i > 60 * 3:
 			sum_v += absf(v.forward_speed())
@@ -149,8 +175,8 @@ func _drive(key: String, klass: String, config: Resource) -> void:
 			roll = maxf(roll, rad_to_deg(absf(asin(clampf(v.global_transform.basis.x.y, -1.0, 1.0)))))
 			if v.model.get_node_or_null("Trailer"):
 				bend = maxf(bend, rad_to_deg(absf(v.effects.trailer_angle())))
-	Input.action_release("move_left")
-	Input.action_release("move_forward")
+	_release("move_left")
+	_release("move_forward")
 	var radius: float = sum_v / maxf(sum_w, 0.0001) if samples > 0 else INF
 	_check(problems, target, "radius", radius, "radio de giro en m")
 	_check(problems, target, "roll", roll, "inclinación en el giro en °")

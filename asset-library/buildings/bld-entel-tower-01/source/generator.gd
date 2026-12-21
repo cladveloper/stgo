@@ -12,6 +12,7 @@ const SEG := 16
 const SEG_SMALL := 6
 
 const DEFAULTS := {
+	"radius_scale": 0.78,
 	"concrete_color": "#a8a194",
 	"trim_color": "#d8d4c8",
 	"rail_color": "#ecebe6",
@@ -27,6 +28,36 @@ const DEFAULTS := {
 
 static func build(params := {}) -> Node3D:
 	var p := DEFAULTS.merged(params, true)
+	var root := _build(p)
+	_scale_radial(root, float(p.radius_scale))
+	return root
+
+
+## Ajusta el ancho de toda la torre a su huella OSM (way 462866500: Ø 16,6 m)
+## sin tocar las alturas: escala X/Z de posiciones, mallas y colisiones.
+static func _scale_radial(root: Node3D, s: float) -> void:
+	if is_equal_approx(s, 1.0):
+		return
+	for c in root.get_children():
+		var n3 := c as Node3D
+		if n3 == null:
+			continue
+		n3.position = Vector3(n3.position.x * s, n3.position.y, n3.position.z * s)
+		if c is StaticBody3D:
+			# La torre es cilíndrica: cada caja de colisión pasa a un cilindro
+			# inscrito, para no sobresalir de la malla visible en las esquinas.
+			for cs in c.get_children():
+				if cs is CollisionShape3D and cs.shape is BoxShape3D:
+					var bs: BoxShape3D = cs.shape
+					var cyl := CylinderShape3D.new()
+					cyl.radius = minf(bs.size.x, bs.size.z) * 0.5 * s
+					cyl.height = bs.size.y
+					cs.shape = cyl
+		elif c is MeshInstance3D:
+			n3.transform = Transform3D(Basis.from_scale(Vector3(s, 1.0, s)) * n3.transform.basis, n3.position)
+
+
+static func _build(p: Dictionary) -> Node3D:
 	var root := Node3D.new()
 	root.name = "EntelTower"
 

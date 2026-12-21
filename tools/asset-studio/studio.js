@@ -59,7 +59,8 @@
 
 	function matches(a) {
 		const q = state.q.trim().toLowerCase();
-		if (q && !(a.id.includes(q) || a.name.toLowerCase().includes(q) || (a.tags || []).some((t) => t.toLowerCase().includes(q)))) return false;
+		const inVariants = (a.variants || []).some((v) => [v.name, v.title, v.description].join(" ").toLowerCase().includes(q));
+		if (q && !(a.id.includes(q) || a.name.toLowerCase().includes(q) || (a.tags || []).some((t) => t.toLowerCase().includes(q)) || inVariants)) return false;
 		if (state.category && a.category !== state.category) return false;
 		if (state.status && a.status !== state.status) return false;
 		if (state.onlyIssues && !a.issues.errors.length && !a.issues.warnings.length) return false;
@@ -129,6 +130,11 @@
 					<div class="panel" style="margin-top:16px">
 						<h2>Descripción</h2><p style="margin:0">${esc(a.description) || '<span class="muted">—</span>'}</p>
 					</div>
+					${(a.variants || []).length ? `<div class="panel" style="margin-top:16px"><h2>Variantes (${a.variants.length})</h2>${kv(a.variants.map((x) => {
+						const shot = a.files.renders.find((r) => r.split("/").pop().startsWith(`v${String(x.index).padStart(2, "0")}-`));
+						return [`${x.index} · ${x.title || x.name}`, `${shot ? `<a href="${esc(url(shot))}">${esc(x.name)}</a>` : `<code>${esc(x.name)}</code>`}
+							<span class="muted">${esc(x.description || "")}${x.weapon ? ` · arma: ${esc(x.weapon)}` : ""}${x.ai ? ` · tipo: ${esc(x.ai)}` : ""}</span>`];
+					}))}</div>` : ""}
 				</div>
 				<div>
 					<div class="panel"><h2>Estado de validación</h2>

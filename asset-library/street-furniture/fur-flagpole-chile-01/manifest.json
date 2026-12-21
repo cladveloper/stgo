@@ -1,0 +1,38 @@
+{
+	"schema": 1,
+	"id": "fur-flagpole-chile-01",
+	"name": "Mástil con bandera chilena",
+	"category": "street-furniture",
+	"description": "Bandera chilena con mástil: cuartel azul con estrella blanca de 5 puntas, franjas blanca y roja y shader de viento (el GLB lleva solo los colores). Parámetros pole_height, flag_w, flag_h, giant (Bandera Bicentenario) y phase. La usan civic_district_builder.gd y plaza_de_armas_builder.gd.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/world/chilean_flag.gd",
+			"res://shaders/flag_wind.gdshader",
+			"res://scripts/lowpoly.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [
+		"flags"
+	],
+	"tags": [
+		"bandera",
+		"chile",
+		"mastil",
+		"civico"
+	]
+}

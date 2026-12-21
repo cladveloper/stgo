@@ -1,0 +1,25 @@
+{
+	"checked_at": "2026-12-21T23:08:52Z",
+	"errors": [],
+	"id": "bld-catedral-santiago-01",
+	"metrics": {
+		"degenerate_triangles": 56,
+		"dimensions": [
+			107.48,
+			46.16,
+			62.64
+		],
+		"flipped_triangles": 0,
+		"labels": 0,
+		"materials": 7,
+		"max_texture": 0,
+		"mesh_nodes": 1,
+		"surfaces": 7,
+		"triangles": 1596
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": [
+		"56 triángulos degenerados"
+	]
+}

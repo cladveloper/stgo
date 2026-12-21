@@ -5,7 +5,8 @@ extends RefCounted
 ##             landing_light, landing, landing_heavy (aterrizajes según impacto),
 ##             crouch_idle, crouch_walk, slide, dodge_roll,
 ##             zombie_idle, zombie_walk, death (mobs), drive_sit (conducir),
-##             interact, wave, turn_180 (gestos e interacción).
+##             interact, wave, turn_180 (gestos e interacción),
+##             attention (firme: guardia de pie, inmóvil).
 ## Golpes fuertes y remates: hook, elbow, knee, backfist, roundhouse, hammer,
 ##             sweep, shoulder_charge, dive_kick.
 ## Ratas:     swing (arma larga), stab (cuchillo), throw (piedra), howl (grito),
@@ -83,6 +84,7 @@ const CLIPS := [
 	["throw", 0.6, false, 11],
 	["howl", 1.0, false, 13],
 	["pounce", 0.5, true, 5],
+	["attention", 4.0, true, 9],
 ]
 
 const BONES := [
@@ -622,6 +624,16 @@ static func _pose(clip: String, u: float) -> Dictionary:
 				"LeftUpperArm": Vector3(-20, 0, 80), "RightUpperArm": Vector3(-30, 0, -70),
 				"LeftUpperLeg": Vector3(-30, 0, 10), "RightUpperLeg": Vector3(-5, 0, -8), "LeftLowerLeg": Vector3(40, 0, 0),
 				"hips_offset": Vector3(0, -0.72, -0.3)}, t)
+		"attention":
+			# Firme (guardia de palacio): talones juntos, pecho afuera, mentón alto y
+			# brazos pegados al cuerpo; solo respira.
+			var b := sin(ph)
+			return {"Spine": Vector3(-2.0 + 0.6 * b, 0, 0), "Chest": Vector3(-3.0 + 0.8 * b, 0, 0), "Head": Vector3(-4.0 - 0.4 * b, 0, 0),
+				"LeftUpperArm": Vector3(0, 0, 3), "RightUpperArm": Vector3(0, 0, -3),
+				"LeftLowerArm": Vector3(-4, 0, 0), "RightLowerArm": Vector3(-4, 0, 0),
+				"LeftUpperLeg": Vector3(0, 0, -2.5), "RightUpperLeg": Vector3(0, 0, 2.5),
+				"LeftFoot": Vector3(0, 10, 0), "RightFoot": Vector3(0, -10, 0),
+				"hips_offset": Vector3(0, -0.002 * (1.0 - b), 0)}
 		"drive_sit":
 			# Sentado al volante, algo reclinado; respiración mínima.
 			var b := sin(ph)

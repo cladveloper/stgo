@@ -1,0 +1,250 @@
+{
+	"checked_at": "2026-12-21T16:53:19Z",
+	"errors": [],
+	"id": "chr-carabinero-01",
+	"metrics": {
+		"variants": [
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.56,
+					1.69,
+					0.6
+				],
+				"flipped_triangles": 0,
+				"height": 1.69,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.33,
+				"surfaces": 2,
+				"triangles": 3318
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.07,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.65,
+					1.94,
+					0.69
+				],
+				"flipped_triangles": 0,
+				"height": 1.94,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.53,
+				"surfaces": 2,
+				"triangles": 3478
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.07,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.62,
+					1.87,
+					0.67
+				],
+				"flipped_triangles": 0,
+				"height": 1.87,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.47,
+				"surfaces": 2,
+				"triangles": 3066
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.05,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.5,
+					1.51,
+					0.54
+				],
+				"flipped_triangles": 0,
+				"height": 1.51,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.19,
+				"surfaces": 2,
+				"triangles": 3442
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.05,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.51,
+					1.53,
+					0.55
+				],
+				"flipped_triangles": 0,
+				"height": 1.53,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.21,
+				"surfaces": 2,
+				"triangles": 3318
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.59,
+					1.78,
+					0.63
+				],
+				"flipped_triangles": 0,
+				"height": 1.78,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.4,
+				"surfaces": 2,
+				"triangles": 3594
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.05,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.5,
+					1.49,
+					0.53
+				],
+				"flipped_triangles": 0,
+				"height": 1.49,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.17,
+				"surfaces": 2,
+				"triangles": 3226
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.54,
+					1.62,
+					0.58
+				],
+				"flipped_triangles": 0,
+				"height": 1.62,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.28,
+				"surfaces": 2,
+				"triangles": 3374
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.65,
+					1.73,
+					0.66
+				],
+				"flipped_triangles": 0,
+				"height": 1.73,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.37,
+				"surfaces": 2,
+				"triangles": 3346
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.07,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.66,
+					1.98,
+					0.71
+				],
+				"flipped_triangles": 0,
+				"height": 1.98,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.56,
+				"surfaces": 2,
+				"triangles": 3282
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.53,
+					1.6,
+					0.57
+				],
+				"flipped_triangles": 0,
+				"height": 1.6,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.26,
+				"surfaces": 2,
+				"triangles": 3402
+			},
+			{
+				"clips_tested": 50,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.57,
+					1.71,
+					0.61
+				],
+				"flipped_triangles": 0,
+				"height": 1.71,
+				"labels": 0,
+				"materials": 1,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.35,
+				"surfaces": 2,
+				"triangles": 3478
+			}
+		]
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": [
+		"variante 1: en run el cuerpo baja 0.07 m bajo el suelo",
+		"variante 1: sentado mide 1.53 m: no cabe en un vehículo (máx. 1.45)",
+		"variante 2: en run el cuerpo baja 0.07 m bajo el suelo",
+		"variante 2: sentado mide 1.47 m: no cabe en un vehículo (máx. 1.45)",
+		"variante 5: en run el cuerpo baja 0.06 m bajo el suelo",
+		"variante 8: en run el cuerpo baja 0.06 m bajo el suelo",
+		"variante 9: en run el cuerpo baja 0.07 m bajo el suelo",
+		"variante 9: sentado mide 1.56 m: no cabe en un vehículo (máx. 1.45)",
+		"variante 11: en run el cuerpo baja 0.06 m bajo el suelo"
+	]
+}

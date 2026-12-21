@@ -1,0 +1,31 @@
+{
+	"schema": 1,
+	"id": "arch-mansarda-lucarnas-01",
+	"name": "Mansarda con lucarnas",
+	"category": "architecture-details",
+	"description": "Mansarda: faldones inclinados desde la cornisa con lucarnas (ventana + frontón) cada dos vanos y tapa superior. Muestra sobre un bloque de 16 × 10 m.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [],
+	"tags": [
+		"kit-edificios",
+		"neoclasico"
+	]
+}

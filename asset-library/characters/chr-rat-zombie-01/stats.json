@@ -45,7 +45,7 @@
 	],
 	"id": "chr-rat-zombie-01",
 	"version": "1.0.0",
-	"exported_at": "2026-12-21T10:35:43Z",
+	"exported_at": "2026-12-21T16:53:40Z",
 	"exporter": "Godot 4.3-stable (official)",
 	"godot_import": {
 		"ok": true,
@@ -63,6 +63,17 @@
 		"renders/front.png",
 		"renders/side.png",
 		"renders/back.png",
-		"renders/three-quarter.png"
+		"renders/three-quarter.png",
+		"renders/v00-rata-cuero.png",
+		"renders/v01-rata-chica.png",
+		"renders/v02-rata-palida.png",
+		"renders/v03-rata-punk.png",
+		"renders/v04-rata-vieja.png",
+		"renders/v05-rata-capucha.png",
+		"renders/v06-rata-chascon.png",
+		"renders/v07-rata-largo.png",
+		"renders/v08-rata-choro.png",
+		"renders/v09-rata-tata.png",
+		"renders/variants.png"
 	]
 }

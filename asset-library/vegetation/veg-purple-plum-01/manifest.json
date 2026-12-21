@@ -1,0 +1,36 @@
+{
+	"schema": 1,
+	"id": "veg-purple-plum-01",
+	"name": "Ciruelo de flor",
+	"category": "vegetation",
+	"description": "Ciruelo de flor: tronco delgado oscuro, 3 ramas en vaso y copa compacta de follaje púrpura-burdeo.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/vegetation_kit.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [],
+	"systems": [
+		"static-world",
+		"vegetation-system"
+	],
+	"tags": [
+		"árbol",
+		"ciruelo de flor",
+		"prunus",
+		"arbolado urbano",
+		"multimesh"
+	]
+}

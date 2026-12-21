@@ -38,3 +38,12 @@ No aplica; la evidencia son las capturas en `screenshots/`.
 
 ## Documentación
 `docs/LIGHTING.md`.
+
+## Look Santiago Centro (Día Claro): "Santiago azul sin quemar"
+- **Criterio del usuario**: la luz de Santiago es azul a propósito (cielo azul profundo, luz dura de valle, sombras claramente azules). **No neutralizar el azul**; corregir solo el quemado: fachada crema al sol ≈ `#d4ccc3` (no casi blanca), vereda gris piedra ≈ `#cec6c2` (no blanca), sombra azul ≈ `#a4adb9`.
+- `cinematic` (por defecto, juego y exportador): sol `#ffe2b4` a 40°, energía 1.38; ambiente cielo `#5c88d8`, energía 0.5, aporte del cielo 0.65; ACES, exposición 0.95, contraste 1.05, saturación 1.05 (más satura la ropa); contraluz 0.22; cielo cenit (0.06, 0.34, 0.78), horizonte (0.46, 0.74, 0.95); niebla `#7fb0eb` 0.00075.
+- `cinematic_anterior`: el día quemado previo (sol 1.48, exposición 1.06, contraste 1.12, saturación 1.15), para volver o comparar.
+- Momentos: `golden_hour` (sol 12° OSO `#ffa955`) y `atardecer_rosado` (arrebol, sol 4°, horizonte rosado). Elegir con `--lighting=<preset>`.
+- Medir antes de aprobar un cambio de look: `tools/qa/audit_world.sh --no-shots --lighting-list=defecto,<preset>` saca las vistas `luz_*` de varios presets en una sola corrida; medir los mismos píxeles (fachada al sol, fachada en sombra, vereda) y comparar contra los valores de arriba.
+- Ventanales de edificios modernos: `metallic = 0.88`, `roughness = 0.07` para reflejar el cielo y las nubes (con sol bajo producen un reflejo radial azul fuerte; revisar si molesta).
+- Pendiente (continue.md): abanico del cenit en `shaders/sky.gdshader` y uniforms del cielo no expuestos en el perfil.

@@ -1,0 +1,48 @@
+{
+	"triangles": 276,
+	"surfaces": 16,
+	"mesh_instances": 16,
+	"dimensions": [
+		3.64,
+		5.48,
+		0.63
+	],
+	"aabb_min": [
+		-3.4,
+		0,
+		-0.39
+	],
+	"aabb_max": [
+		0.24,
+		5.48,
+		0.24
+	],
+	"colors": [
+		"#22252a",
+		"#ff2e2e",
+		"#4a3510",
+		"#0f3a1e"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "fur-traffic-light-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T17:12:31Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 16,
+		"materials": 4,
+		"dimensions": [
+			3.64,
+			5.48,
+			0.63
+		],
+		"bytes": 46428
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

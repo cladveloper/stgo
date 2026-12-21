@@ -9,7 +9,8 @@ extends RefCounted
 ##            mouth, glasses (rect|round|cateye|thick|sun), glasses_color, earrings, piercings,
 ##            hair {style (none|messy|bob|bun|long|spiky|shaggy|quiff|flow|afro|slick|side),
 ##            color, streak, low (altura de los costados), open (apertura al frente),
-##            temples (color de las patillas: canas)}
+##            temples (color de las patillas: canas)},
+##            hat {style (kepi|peaked), color, band, visor, badge, strap} (gorra con visera, sobre el pelo)
 ##   human:   eyes (color), iris (escala), age (0–1: arrugas), liner, blush, nose (true/false o tamaño),
 ##            beard {style (full|mustache|stubble), color}
 ##   frog:    eyes, pupil (wide|round), cute, lashes, spots
@@ -62,6 +63,7 @@ static func build(c: Dictionary) -> void:
 		_:
 			_human(c, h)
 	_hair(c, h, table)
+	_hat(c, h, table)
 	_glasses(c, h)
 	_lids(c, h, sp, table)
 	var k: float = h.scale
@@ -540,6 +542,9 @@ static func _hair(c: Dictionary, h: Dictionary, t: Array) -> void:
 	elif style == "long":
 		for sd in [1.0, -1.0]:
 			locks.append([Vector3(0.07 * sd, fr_y + 0.04, fz(t, 0.07, fr_y, 0.0)), Vector3(0.2 * sd, line - 0.22, fz(t, 0.18, line - 0.15, 0.03)), 0.06])
+	if String(h.get("hat", {}).get("style", "")) != "":
+		# Con gorra: los mechones que nacen bajo la copa no se dibujan (atravesarían la gorra).
+		locks = locks.filter(func(l): return (l[0] as Vector3).y < top_y - 0.23)
 	var k := 0
 	for l in locks:
 		var lc := col
@@ -550,6 +555,64 @@ static func _hair(c: Dictionary, h: Dictionary, t: Array) -> void:
 	if String(h.hair.streak) != "" and style == "bob":
 		KC.seg(c, "Head", Vector3(-0.2, line + 0.06, 0.15), Vector3(-0.235, lo - 0.02, 0.13), [[0.0, 0.035], [0.8, 0.03], [1.0, 0.008]], 5, 0.5,
 				KC.col(h.hair.streak), {"cap_shade": 0.6})
+
+
+## Gorra con visera sobre el pelo (uniformes). `kepi`: quepí de copa recta que
+## se angosta y se inclina hacia adelante (carabinero de 1927); `peaked`: gorra
+## de plato, copa que se abre arriba. Banda, visera de charol, barboquejo sobre
+## la visera e insignia al frente. Sigue el cráneo de la especie.
+static func _hat(c: Dictionary, h: Dictionary, t: Array) -> void:
+	var hat: Dictionary = h.get("hat", {})
+	var style := String(hat.get("style", ""))
+	if style == "":
+		return
+	var col := KC.col(hat.get("color"), Color("34452f"))
+	var band := KC.col(hat.get("band"), col.darkened(0.3))
+	var visor := KC.col(hat.get("visor"), Color("141416"))
+	var top_y: float = t[t.size() - 1][0]
+	var y0 := top_y - 0.225 # borde inferior: sobre las cejas, tapa la línea del pelo
+	# Sección del cráneo a la altura del borde, agrandada para cubrir el pelo.
+	var sec := [0.2, 0.2, 0.2, 0.0]
+	for i in t.size() - 1:
+		if y0 >= t[i][0] and y0 <= t[i + 1][0]:
+			var q: float = (y0 - float(t[i][0])) / (float(t[i + 1][0]) - float(t[i][0]))
+			sec = [lerpf(t[i][2], t[i + 1][2], q), lerpf(t[i][3], t[i + 1][3], q), lerpf(t[i][4], t[i + 1][4], q), lerpf(t[i][1], t[i + 1][1], q)]
+	var w: float = sec[0] * 1.14
+	var f: float = sec[1] * 1.22
+	var b: float = sec[2] * 1.17
+	var z0: float = sec[3]
+	var hgt := 0.27
+	var crown := []
+	if style == "peaked":
+		crown = [KC.r(Vector3(0, y0, z0), w, f, b, 0.75), KC.r(Vector3(0, y0 + hgt * 0.45, z0 - 0.01), w * 1.04, f * 1.04, b * 1.04, 0.95),
+				KC.r(Vector3(0, y0 + hgt * 0.8, z0 + 0.0), w * 1.22, f * 1.24, b * 1.18, 1.1, {"e": 2.2}),
+				KC.r(Vector3(0, y0 + hgt * 0.86, z0 + 0.0), w * 1.16, f * 1.18, b * 1.12, 1.15, {"e": 2.2})]
+	else:
+		crown = [KC.r(Vector3(0, y0, z0), w, f, b, 0.75), KC.r(Vector3(0, y0 + hgt * 0.5, z0 + 0.0), w * 0.93, f * 0.9, b * 0.94, 0.95),
+				KC.r(Vector3(0, y0 + hgt - 0.05, z0 - 0.01), w * 0.8, f * 0.76, b * 0.84, 1.05),
+				KC.r(Vector3(0, y0 + hgt - 0.03, z0 - 0.01), w * 0.74, f * 0.7, b * 0.78, 1.15)]
+	KC.loft(c, "Head", crown, 9, col, {"cap_shade": 1.2})
+	# Banda (de otro tono) por fuera de la copa.
+	KC.loft(c, "Head", [KC.r(Vector3(0, y0 - 0.004, z0), w + 0.008, f + 0.008, b + 0.008, 0.8),
+			KC.r(Vector3(0, y0 + 0.07, z0 + 0.002), w * 0.995 + 0.008, f * 0.99 + 0.008, b * 0.995 + 0.008, 1.0)], 9, band)
+	# Visera de charol inclinada hacia abajo.
+	var fz0: float = z0 + f
+	KC.loft(c, "Head", [KC.r(Vector3(0, y0 + 0.004, fz0 - 0.03), w * 0.8, 0.01, 0.01, 0.9, {"e": 3.0}),
+			KC.r(Vector3(0, y0 - 0.02, fz0 + 0.05), w * 0.72, 0.008, 0.008, 1.0, {"e": 3.0}),
+			KC.r(Vector3(0, y0 - 0.045, fz0 + 0.1), w * 0.55, 0.008, 0.008, 1.1, {"e": 3.0})], 6, visor, {"axis": "z", "paint": 0.0})
+	# Barboquejo sobre la banda, de sien a sien por el frente.
+	var strap := String(hat.get("strap", "#141416"))
+	if strap != "":
+		var pts := []
+		for k in 6:
+			var a := lerpf(0.2, PI - 0.2, k / 5.0)
+			pts.append(Vector3(cos(a) * (w + 0.014), y0 + 0.03, z0 + sin(a) * (f + 0.014)))
+		KC.sweep(c, "Head", pts, 0.008, 4, KC.col(strap), KC.FLAT)
+	# Insignia al frente de la copa.
+	var badge := String(hat.get("badge", "#d2a63c"))
+	if badge != "":
+		var by := y0 + 0.13
+		KC.disc(c, "Head", Vector3(0, by, z0 + f * 0.95 + 0.018), Vector3(0, 0.1, 1), 0.034, 1.0, KC.col(badge), 6, 0.012)
 
 
 ## Afro grande: un volumen casi esférico, más ancho que los hombros, que deja la
@@ -694,6 +757,7 @@ static func hand(c: Dictionary, side: String, sd: float) -> void:
 	var bone := side + "Hand"
 	var x: float = 0.287 * sd
 	var col: Color = Color("d79c9a") if sp == "rat" else c.skin
+	col = KC.col(c.spec.get("gloves", ""), col) # guantes (uniformes): la mano entera del color del guante
 	var k := 1.05 if sp == "rat" else 1.2
 	KC.loft(c, bone, [KC.r(Vector3(x, 0.895, 0.004), 0.03 * k, 0.042 * k, 0.04 * k, 0.8), KC.r(Vector3(x, 0.83, 0.008), 0.036 * k, 0.058 * k, 0.05 * k, 1.0),
 			KC.r(Vector3(x, 0.76, 0.012), 0.032 * k, 0.052 * k, 0.044 * k, 1.0), KC.r(Vector3(x, 0.715, 0.014), 0.018, 0.028, 0.024, 0.9)], 7, col,

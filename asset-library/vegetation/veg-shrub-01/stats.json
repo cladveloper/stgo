@@ -1,0 +1,45 @@
+{
+	"triangles": 120,
+	"surfaces": 1,
+	"mesh_instances": 1,
+	"dimensions": [
+		1.77,
+		1.44,
+		1.5
+	],
+	"aabb_min": [
+		-0.85,
+		-0.24,
+		-0.72
+	],
+	"aabb_max": [
+		0.92,
+		1.2,
+		0.78
+	],
+	"colors": [
+		"#ffffff"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "veg-shrub-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T16:59:18Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 1,
+		"dimensions": [
+			1.77,
+			1.44,
+			1.5
+		],
+		"bytes": 22888
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

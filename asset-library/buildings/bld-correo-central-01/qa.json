@@ -1,0 +1,23 @@
+{
+	"checked_at": "2026-12-21T18:57:53Z",
+	"errors": [],
+	"id": "bld-correo-central-01",
+	"metrics": {
+		"degenerate_triangles": 0,
+		"dimensions": [
+			33.68,
+			16.72,
+			58.99
+		],
+		"flipped_triangles": 0,
+		"labels": 0,
+		"materials": 6,
+		"max_texture": 0,
+		"mesh_nodes": 1,
+		"surfaces": 6,
+		"triangles": 3749
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": []
+}

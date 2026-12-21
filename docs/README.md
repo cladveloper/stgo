@@ -10,6 +10,7 @@ Punto de entrada: [AGENT_ONBOARDING.md](AGENT_ONBOARDING.md) (agentes) o [PROJEC
 | [MODELING_GUIDELINES.md](MODELING_GUIDELINES.md) | Cómo se construye la geometría: fichas, kits, lofts, uniones |
 | [CHARACTER_PIPELINE.md](CHARACTER_PIPELINE.md) | Personajes: ficha, recetas, rig, integración |
 | [VEHICLE_PIPELINE.md](VEHICLE_PIPELINE.md) | Vehículos: ficha, contrato de conducción, recetas |
+| [BUILDING_PIPELINE.md](BUILDING_PIPELINE.md) | Edificios: huellas OSM, kit de edificios, rasgos singulares, z-fighting |
 | [ANIMATION_PIPELINE.md](ANIMATION_PIPELINE.md) | Clips procedurales, lenguaje de movimiento, recetas |
 | [MATERIALS_AND_TEXTURES.md](MATERIALS_AND_TEXTURES.md) | Materiales, pintura por vértice, política de texturas |
 | [ASSET_PIPELINE.md](ASSET_PIPELINE.md) | Biblioteca, manifiestos, versiones, exportación, validación, galería |

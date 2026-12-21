@@ -10,14 +10,15 @@ extends RefCounted
 ## brazo, quede derecha. Las poses las aplica scripts/character/prop_carry.gd.
 ##
 ## props:  "briefcase", "handbag", "lunchbox", "coffee", "folder", "notebook",
-##         "clipboard", "papers", "cane"       (texto = mano derecha; o
+##         "clipboard", "papers", "cane", "rifle", "radio", "baton" (texto = mano derecha; o
 ##         {"type": "coffee", "hand": "L"})
 ## weapon: "bat", "knife", "pipe", "stones", "cane", "bottle" (mano derecha)
 ## extras: "backpack", "messenger", "lanyard", "chain", "choker", "watch", "studs",
 ##         "sash" (banda terciada; colors = franjas de arriba abajo), "pearls",
 ##         "tattoo" (brazalete en el antebrazo derecho), "wallet_chain" (cadena de
 ##         billetera en la cadera izquierda), "ring_belt" (cinturón con argolla y
-##         correa colgante con hueso dinámico; "y" = altura)
+##         correa colgante con hueso dinámico; "y" = altura), "belt" (cinturón por
+##         fuera de la prenda con hebilla; "y", "color", "buckle")
 ##
 ## Para agregar un objeto: una entrada en HOLDS (pose) y una rama en `_shape`.
 
@@ -45,6 +46,13 @@ const HOLDS := {
 	"handbag": {"arm": [Vector3(-4, 0, -8), Vector3(-34, 0, 0)]},
 	"lunchbox": {"arm": [Vector3(2, 0, -5), Vector3(-6, 0, 0)]},
 	"cane": {"arm": [Vector3(-22, 0, -8), Vector3(-26, 0, 0)]},
+	# Radio portátil a la altura del pecho; cada tanto se la acerca a la boca.
+	"radio": {"arm": [Vector3(-14, 0, -6), Vector3(-92, 0, 0)],
+		"use": {"arm": [Vector3(-60, 0, -14), Vector3(-122, 0, 0)], "Head": Vector3(6, -10, 0)}, "use_time": 1.8, "every": [6.0, 14.0]},
+	# Luma (bastón policial) colgando de la mano, a lo largo de la pierna.
+	"baton": {"arm": [Vector3(-4, 0, -6), Vector3(-10, 0, 0)]},
+	# Carabina con bayoneta en posición de descanso: vertical junto al pie, culata en el suelo.
+	"rifle": {"arm": [Vector3(-8, 0, -6), Vector3(-14, 0, 0)]},
 	# Armas (las ratas sueltan el agarre al atacar: el arma sigue a la mano).
 	"bat": {"arm": [Vector3(-36, 0, -12), Vector3(-132, 0, 0)]},
 	"pipe": {"arm": [Vector3(-12, 0, -14), Vector3(-52, 0, 0)]},
@@ -162,6 +170,35 @@ static func _shape(c: Dictionary, bone: String, kind: String, d: Dictionary, g: 
 		"cane":
 			var wood := Color("5a3e26")
 			KC.sweep(c, bone, [g + Vector3(0, 0.0, -0.07), g + Vector3(0, 0.03, 0.0), g + Vector3(0, 0.0, 0.05), g + Vector3(0, -g.y + 0.02, 0.07)], 0.017, 5, wood)
+		"radio":
+			# Radio portátil negra con antena corta y pantalla.
+			var p := g + Vector3(-0.012 * sd, 0.04, 0.02)
+			KC.box(c, bone, p, Vector3(0.05, 0.14, 0.036), Color("1c1d20"), {"e": 5.0})
+			KC.seg(c, bone, p + Vector3(0.012, 0.07, 0), p + Vector3(0.012, 0.15, 0), [[0.0, 0.008], [1.0, 0.005]], 4, 1.0, Color("2a2b2f"), KC.FLAT)
+			KC.box(c, bone, p + Vector3(0, 0.03, 0.019), Vector3(0.036, 0.03, 0.004), Color("6f8f6a"), {"paint": 0.0})
+		"baton":
+			# Luma negra con empuñadura lateral, apuntando al suelo.
+			var dark := Color("17171a")
+			KC.seg(c, bone, g + Vector3(0, 0.07, 0), g + Vector3(0, -0.5, 0.02), [[0.0, 0.019], [1.0, 0.017]], 6, 1.0, dark)
+			KC.seg(c, bone, g + Vector3(0, -0.02, 0), g + Vector3(0, -0.02, 0.09), [[0.0, 0.014], [1.0, 0.013]], 5, 1.0, dark)
+		"rifle":
+			# Carabina de cerrojo con bayoneta calada, parada junto al pie: culata de
+			# madera en el suelo, guardamano bajo la mano, cañón y hoja hacia arriba.
+			var wood := KC.col(d.get("color"), Color("6b4428"))
+			var steel := Color("2a2b2f")
+			var p := Vector3(g.x, 0.0, g.z + 0.03)
+			var yb := 0.02
+			KC.loft(c, bone, [KC.r(p + Vector3(0, yb, 0), 0.024, 0.07, 0.06, 0.8), KC.r(p + Vector3(0, yb + 0.22, -0.005), 0.022, 0.052, 0.045, 1.0),
+					KC.r(p + Vector3(0, yb + 0.42, -0.01), 0.02, 0.028, 0.026, 1.05)], 6, wood)
+			KC.seg(c, bone, p + Vector3(0, yb + 0.41, -0.01), p + Vector3(0, yb + 1.0, -0.006), [[0.0, 0.022], [1.0, 0.019]], 6, 1.0, wood)
+			KC.seg(c, bone, p + Vector3(0, yb + 0.44, -0.03), p + Vector3(0, yb + 1.1, -0.026), [[0.0, 0.014], [1.0, 0.011]], 5, 1.0, steel, {"paint": 0.0})
+			KC.seg(c, bone, p + Vector3(0, yb + 0.5, -0.03), p + Vector3(0.05 * sd, yb + 0.48, -0.04), [[0.0, 0.008], [0.8, 0.008], [1.0, 0.014]], 4, 1.0,
+					steel, KC.FLAT)
+			for k in 2:
+				KC.seg(c, bone, p + Vector3(0, yb + 0.62 + k * 0.34, -0.02), p + Vector3(0, yb + 0.65 + k * 0.34, -0.02), [[0.0, 0.026], [1.0, 0.026]], 6,
+						1.0, steel, {"paint": 0.0})
+			KC.seg(c, bone, p + Vector3(0, yb + 1.08, -0.03), p + Vector3(0, yb + 1.34, -0.03), [[0.0, 0.016, 1.0], [0.8, 0.013, 1.1], [1.0, 0.002, 1.2]],
+					4, 0.3, Color("c9ccd2"), {"paint": 0.0})
 		"bat":
 			# Bate apoyado en el hombro, con clavos en la punta.
 			var dir := Vector3(0.05 * sd, 0.72, -0.69).normalized()
@@ -189,6 +226,26 @@ static func _shape(c: Dictionary, bone: String, kind: String, d: Dictionary, g: 
 			var glass := Color("3f6a3a")
 			var dir := Vector3(0, -1, 0)
 			KC.seg(c, bone, g - dir * 0.07, g + dir * 0.2, [[0.0, 0.016, 1.1], [0.3, 0.018, 1.05], [0.42, 0.038, 1.0], [0.95, 0.038, 0.9], [1.0, 0.03, 0.8]], 7, 1.0, glass)
+
+
+## Un objeto de mano o arma suelto, como se ve en la mano (pose de agarre), para
+## la biblioteca (prop-hand-objects-01, prop-rat-weapons-01). Misma geometría que
+## `_shape`; "thrown_stone" es el proyectil de las ratas. Pivote al centro de la
+## base, frente hacia +Z.
+static func standalone(kind: String, d := {}) -> Node3D:
+	var c := KC.ctx({})
+	if kind == "thrown_stone":
+		stone(c, "", Vector3.ZERO, 0.075)
+	else:
+		# Agarre a la altura real de la mano (el bastón y la carabina llegan al suelo).
+		_shape(c, "", kind, d, Vector3(0, 0.8, 0), -1.0)
+	var mi := KC.static_mesh(c.parts, "Mesh")
+	var root := Node3D.new()
+	root.name = kind.to_pascal_case()
+	var box := mi.get_aabb()
+	mi.position = Vector3(-box.get_center().x, -box.position.y, -box.get_center().z)
+	root.add_child(mi)
+	return root
 
 
 ## Piedra facetada (también la usa el proyectil que lanzan las ratas).
@@ -262,6 +319,17 @@ static func _extra(c: Dictionary, d: Dictionary) -> void:
 				pts.append(Vector3(0.1 + cos(a) * rad, 0.97 - 0.2 * sag, sin(a) * rad))
 				bones.append(["Hips", "LeftUpperLeg", 0.6 * sag])
 			KC.sweep(c, "Hips", pts, 0.0065, 4, KC.col(d.get("color"), silver), {"paint": 0.0}, bones)
+		"belt":
+			# Cinturón por fuera de la prenda (guerrera de uniforme) con hebilla al frente.
+			var leather := KC.col(d.get("color"), Color("17161a"))
+			var by: float = d.get("y", 1.0)
+			var t: Array = c.torso_at.call(by)
+			var hp: float = c.spec.build.hips
+			t = [maxf(float(t[0]), 0.2 * hp) + 0.014, maxf(float(t[1]), 0.14) + 0.014, maxf(float(t[2]), 0.135) + 0.014]
+			KC.loft(c, "Hips" if by < 1.04 else "Spine", [KC.r(Vector3(0, by - 0.03, 0.004), t[0], t[1], t[2], 0.9),
+					KC.r(Vector3(0, by + 0.03, 0.004), t[0], t[1], t[2], 1.05)], 9, leather)
+			KC.box(c, "Hips" if by < 1.04 else "Spine", Vector3(0, by, 0.004 + float(t[1]) + 0.004), Vector3(0.07, 0.06, 0.012),
+					KC.col(d.get("buckle"), Color("c9a640")), {"paint": 0.0})
 		"ring_belt":
 			# Cinturón con una argolla grande al frente y una correa que cuelga
 			# por el muslo y se mueve (hueso dinámico).

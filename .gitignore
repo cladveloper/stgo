@@ -10,3 +10,7 @@ art-direction/exploration-01/references/
 *.swp
 art-direction/exploration-01/gallery/img/refs/
 .claude/settings.local.json
+# Entorno de Python para tools/osm (shapely); se recrea con el comando de docs/WORLD_DESIGN.md
+.venv/
+__pycache__/
+*.pyc

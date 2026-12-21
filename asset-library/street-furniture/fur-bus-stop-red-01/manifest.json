@@ -1,0 +1,38 @@
+{
+	"schema": 1,
+	"id": "fur-bus-stop-red-01",
+	"name": "Paradero RED",
+	"category": "street-furniture",
+	"description": "Paradero RED Metropolitana: tótem blanco con cabezal rojo (#d62828) y recorridos; parámetro roof agrega el techo. En el juego lo pone street_sign_system.gd sobre los paraderos OSM.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/furniture_kit.gd",
+			"res://scripts/lowpoly.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [
+		"street-furniture"
+	],
+	"tags": [
+		"paradero",
+		"red",
+		"bus",
+		"transporte",
+		"santiago"
+	]
+}

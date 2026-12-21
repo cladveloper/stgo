@@ -3,19 +3,19 @@
 	"surfaces": 94,
 	"mesh_instances": 94,
 	"dimensions": [
-		21.2,
+		16.54,
 		127.8,
-		21.2
+		16.54
 	],
 	"aabb_min": [
-		-10.6,
+		-8.27,
 		0,
-		-10.6
+		-8.27
 	],
 	"aabb_max": [
-		10.6,
+		8.27,
 		127.8,
-		10.6
+		8.27
 	],
 	"colors": [
 		"#d8d4c8",
@@ -33,7 +33,7 @@
 	"collision_bodies": 2,
 	"id": "bld-entel-tower-01",
 	"version": "0.1.0",
-	"exported_at": "2026-12-21T10:35:40Z",
+	"exported_at": "2026-12-21T19:04:37Z",
 	"exporter": "Godot 4.3-stable (official)",
 	"godot_import": {
 		"ok": true,
@@ -41,11 +41,11 @@
 		"meshes": 94,
 		"materials": 9,
 		"dimensions": [
-			21.2,
+			16.54,
 			127.8,
-			21.2
+			16.54
 		],
-		"bytes": 303164
+		"bytes": 307972
 	},
 	"renders": [
 		"renders/three-quarter.png",

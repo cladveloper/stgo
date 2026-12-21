@@ -1,0 +1,45 @@
+{
+	"triangles": 284,
+	"surfaces": 1,
+	"mesh_instances": 1,
+	"dimensions": [
+		2.82,
+		5.05,
+		3.24
+	],
+	"aabb_min": [
+		-1.58,
+		0,
+		-1.61
+	],
+	"aabb_max": [
+		1.24,
+		5.05,
+		1.63
+	],
+	"colors": [
+		"#ffffff"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "veg-purple-plum-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T16:59:17Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 1,
+		"dimensions": [
+			2.82,
+			5.05,
+			3.24
+		],
+		"bytes": 51464
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

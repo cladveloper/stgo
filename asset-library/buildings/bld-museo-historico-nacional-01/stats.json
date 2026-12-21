@@ -1,0 +1,52 @@
+{
+	"triangles": 3425,
+	"surfaces": 8,
+	"mesh_instances": 1,
+	"dimensions": [
+		41.31,
+		26.6,
+		43.2
+	],
+	"aabb_min": [
+		-20.43,
+		0,
+		-22.24
+	],
+	"aabb_max": [
+		20.88,
+		26.6,
+		20.96
+	],
+	"colors": [
+		"#e2dccf",
+		"#96928a",
+		"#ece6da",
+		"#2b3640",
+		"#1e2126",
+		"#646b66",
+		"#f3efe4",
+		"#73857d"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "bld-museo-historico-nacional-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T18:57:46Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 8,
+		"dimensions": [
+			41.31,
+			26.6,
+			43.2
+		],
+		"bytes": 441988
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

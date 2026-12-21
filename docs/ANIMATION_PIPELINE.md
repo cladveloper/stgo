@@ -42,7 +42,7 @@ static func _pose(clip, u) -> Dictionary:            # u = 0…1
 | Combate | `punch_right`, `punch_left`, `kick`, `critical_strike`, `run_punch`, `air_punch`, `air_spin_kick`, `slide_kick`, `rising_uppercut`, `hit_reaction` |
 | Golpes fuertes y remates | `hook`, `elbow`, `knee`, `backfist`, `roundhouse`, `hammer`, `sweep`, `shoulder_charge`, `dive_kick` |
 | Ratas | `zombie_idle`, `zombie_walk`, `claw_swipe`, `swing`, `stab`, `throw`, `howl`, `pounce`, `death` |
-| Contexto | `drive_sit`, `interact`, `turn_180` |
+| Contexto | `drive_sit`, `interact`, `turn_180`, `attention` (firme de guardia, en bucle) |
 | Gestos | `wave` |
 | Retargeteados de KayKit | `kk_cheer`, `kk_pickup`, `kk_use_item`, `kk_sit_chair` |
 
@@ -51,8 +51,11 @@ Quién dispara cada gesto:
 | Clip | Disparador |
 |---|---|
 | `wave` | Las ranas, cuando el jugador pasa a menos de 3,2 m (`office_worker.gd`) |
+| `run` (NPC) | Ranas que huyen al ser golpeadas (`office_worker.gd`); carabineros que persiguen tras un golpe (`carabinero_npc.gd`) |
+| `punch_right` (NPC) | Contraataque de un carabinero golpeado por el jugador (`carabinero_npc.gd`) |
 | `interact` | El jugador al subir a un vehículo (`vehicle_interaction.gd` → `player.play_gesture`) |
 | `turn_180` | El jugador al invertir la marcha corriendo (`player.gd`) |
+| `attention` | NPC de guardia (`chr-carabinero-guard-01`): `animator.set_locomotion("attention", 1.0)` |
 | `kk_cheer` | El jugador un momento después de derrotar a un enemigo, si quedó quieto |
 | `kk_pickup`, `kk_use_item`, `kk_sit_chair` | Disponibles como acciones; **ningún sistema los dispara todavía** |
 

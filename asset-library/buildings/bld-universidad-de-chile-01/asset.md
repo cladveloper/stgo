@@ -47,4 +47,6 @@ En el mundo: `scripts/main.gd::_build_surroundings`, nodo `UniversidadDeChile` e
 
 ## Historial
 
+- 0.1.0 (2026-12-21, stgo-a1): **corrección de ubicación y color** pedida por el usuario tras la auditoría (estaba 9,3 m corrida y 6° girada respecto de OSM, en mostaza saturado). Ahora el mundo la ubica en el rectángulo mínimo de OSM `way/25018684` (centro 213,768 / 427,963, rot 17,29°); planta por defecto 84 × 50 m; muros ocre apagado `#cdb682`. La reja frontal se apaga en el mundo (caía sobre la vereda) y la estatua solo aparece si su punto queda fuera de la calzada.
+
 - 0.1.0 (2026-12-21): creado (review).

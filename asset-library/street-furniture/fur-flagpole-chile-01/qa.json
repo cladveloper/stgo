@@ -1,0 +1,26 @@
+{
+	"checked_at": "2026-12-21T17:00:56Z",
+	"errors": [],
+	"id": "fur-flagpole-chile-01",
+	"metrics": {
+		"degenerate_triangles": 12,
+		"dimensions": [
+			2.55,
+			6.66,
+			0.2
+		],
+		"flipped_triangles": 0,
+		"labels": 0,
+		"materials": 3,
+		"max_texture": 0,
+		"mesh_nodes": 1,
+		"surfaces": 3,
+		"triangles": 244
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": [
+		"12 triángulos degenerados",
+		"pivote desplazado del centro (1.19, 0.00)"
+	]
+}

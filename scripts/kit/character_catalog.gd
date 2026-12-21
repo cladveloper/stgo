@@ -70,6 +70,127 @@ const SALVADOR := {"name": "Salvador", "scale": 0.74, "skin": "#d9a684", "build"
 	"bottom": {"type": "pants", "color": "#262a33"},
 	"shoes": {"type": "dress", "color": "#141416", "sole": "#0c0c0e"}, "extras": ["sash"]}
 
+# Carabinero de la Guardia de Palacio: firme en la puerta de La Moneda, serio,
+# mentón alto. Uniforme de invierno: quepí verde de 1927, guerrera verde oliva
+# de cuello alto, terciado y cinturón blancos, pantalón de montar verde, botas
+# negras de montar y carabina con bayoneta. 1,70 m.
+const CARABINERO := {"name": "Carabinero", "scale": 0.76, "skin": "#d8a885", "build": {"girth": 0.98, "shoulders": 1.06},
+	"head": {"lid": 0.28, "brow": 12.0, "mouth": "flat", "eyes": "#2a1c14",
+		"hair": {"style": "side", "color": "#1a1614"}, "hat": {"style": "kepi", "color": "#3e4a30", "band": "#2c3622"}},
+	"top": {"type": "tunic", "color": "#3e4a30", "buttons": "#c9a640"},
+	"bottom": {"type": "pants", "color": "#3e4a30", "fit": "regular"},
+	"shoes": {"type": "riding", "color": "#121214", "sole": "#0a0a0c"},
+	"props": ["rifle"],
+	"extras": [{"type": "sash", "colors": ["#efeee8"]}, {"type": "belt", "color": "#efeee8", "y": 0.98}]}
+
+# --- Carabineros de Chile: 0–4 y 8, 9, 11 hombres; 5–7 y 10 mujeres -------------------
+# Uniforme de calle: quepí verde (#2e4228), guerrera o chaqueta verde, camisa verde
+# oliva claro (#6d805c), pantalón verde (#384d30), cinturón táctico negro y bototos.
+# Tránsito: chaleco reflectante lima con franjas plata; patrulla: chaleco táctico oscuro.
+
+const CARABINEROS := [
+	# 0 · El sargento gordo y bonachón: veterano, bigote entrecano, sonrisa tranquila;
+	#     camisa de manga corta y cinturón táctico.
+	{"name": "SargentoGordo", "scale": 0.75, "skin": "#d4a07c", "build": {"girth": 1.26, "belly": 0.22, "shoulders": 1.12, "legs": 1.08},
+		"head": {"lid": 0.35, "brow": -6.0, "mouth": "smile", "age": 0.75, "hair": {"style": "side", "color": "#3a3430", "temples": "#9a958e"},
+			"beard": {"style": "mustache", "color": "#7a746c"}, "hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "shirt", "color": "#6d805c", "sleeve": "short"},
+		"bottom": {"type": "pants", "color": "#384d30", "belt": "#17161a"},
+		"shoes": {"type": "combat", "color": "#141416", "sole": "#0c0c0e"}, "props": [{"type": "notebook", "color": "#1e2230"}]},
+	# 1 · El cabo alto y fornido: imponente, lentes de sol, ceño serio; guerrera.
+	{"name": "CaboAlto", "scale": 0.86, "skin": "#c8946e", "build": {"girth": 1.1, "shoulders": 1.18, "arms": 1.14, "legs": 1.06},
+		"head": {"lid": 0.3, "brow": 6.0, "mouth": "flat", "glasses": "sun", "glasses_color": "#141416",
+			"hair": {"style": "side", "color": "#16120f"}, "hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "tunic", "color": "#2e4228", "buttons": "#c9a640"},
+		"bottom": {"type": "pants", "color": "#384d30"},
+		"shoes": {"type": "combat", "color": "#141416", "sole": "#0c0c0e"},
+		"extras": [{"type": "belt", "color": "#17161a", "buckle": "#c9ccd2", "y": 0.98}]},
+	# 2 · El flaco larguirucho: joven, cuello largo, atento; camisa con corbata y radio.
+	{"name": "FlacoLarguirucho", "scale": 0.83, "skin": "#e0b493", "build": {"girth": 0.8, "legs": 0.96, "arms": 0.84, "shoulders": 0.88},
+		"head": {"lid": 0.05, "brow": -4.0, "mouth": "flat", "iris": 1.1, "hair": {"style": "side", "color": "#2a1d14"},
+			"hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "shirt", "color": "#6d805c", "tie": "#22311e"},
+		"bottom": {"type": "pants", "color": "#384d30", "fit": "slim", "belt": "#17161a"},
+		"shoes": {"type": "combat", "color": "#141416", "sole": "#0c0c0e"}, "props": ["radio"]},
+	# 3 · El suboficial chico y macizo: bigote tupido, mirada dura; chaleco de tránsito.
+	{"name": "SuboficialMacizo", "scale": 0.67, "skin": "#b98560", "build": {"girth": 1.16, "belly": 0.1, "shoulders": 1.08, "legs": 0.88},
+		"head": {"lid": 0.4, "brow": 14.0, "mouth": "frown", "age": 0.4, "hair": {"style": "side", "color": "#141110"},
+			"beard": {"style": "mustache", "color": "#141110"}, "hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "vest", "color": "#d7e830", "hoops": "#e6eae8", "inner": "#6d805c", "arm_color": "#6d805c", "collar": true},
+		"bottom": {"type": "pants", "color": "#384d30"},
+		"shoes": {"type": "combat", "color": "#141416", "sole": "#0c0c0e"},
+		"extras": [{"type": "belt", "color": "#17161a", "buckle": "#c9ccd2", "y": 0.98}]},
+	# 4 · El paco recién egresado: chico y flaco, cara de niño, sonrisa tímida; guerrera.
+	{"name": "RecienEgresado", "scale": 0.68, "skin": "#ecc6a6", "build": {"girth": 0.84, "legs": 0.86, "arms": 0.86, "shoulders": 0.9},
+		"head": {"lid": 0.1, "brow": -10.0, "mouth": "smirk", "blush": "#e89a8a", "hair": {"style": "side", "color": "#3a2618"},
+			"hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "tunic", "color": "#2e4228", "buttons": "#c9a640"},
+		"bottom": {"type": "pants", "color": "#384d30", "fit": "slim"},
+		"shoes": {"type": "combat", "color": "#141416", "sole": "#0c0c0e"},
+		"extras": [{"type": "belt", "color": "#17161a", "buckle": "#c9ccd2", "y": 0.98}]},
+	# 5 · La carabinera alta y atlética: pelo corto bajo el quepí, delineado, lentes de
+	#     sol; chaleco táctico.
+	{"name": "CarabineraAtletica", "scale": 0.79, "skin": "#d9a887", "build": {"girth": 0.92, "shoulders": 0.98, "hips": 0.98, "legs": 1.02},
+		"head": {"lid": 0.25, "brow": 4.0, "mouth": "flat", "liner": true, "glasses": "sun", "glasses_color": "#141416",
+			"blush": "#d98a7a", "hair": {"style": "long", "color": "#1c1412"}, "hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "vest", "color": "#1e2920", "pouches": "#2a382b", "closed": true, "inner": "#6d805c", "arm_color": "#6d805c", "collar": true},
+		"bottom": {"type": "pants", "color": "#384d30", "fit": "slim"},
+		"shoes": {"type": "combat", "color": "#141416", "sole": "#0c0c0e"},
+		"extras": [{"type": "belt", "color": "#17161a", "buckle": "#c9ccd2", "y": 0.98}]},
+	# 6 · La carabinera bajita y firme: pelo oscuro, concentrada; chaleco de tránsito.
+	{"name": "CarabineraBajita", "scale": 0.66, "skin": "#c99470", "build": {"girth": 0.96, "hips": 1.04, "shoulders": 0.9, "legs": 0.86},
+		"head": {"lid": 0.3, "brow": 8.0, "mouth": "flat", "liner": true, "earrings": true, "blush": "#d08470", "hair": {"style": "bob", "color": "#120e0c"},
+			"hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "vest", "color": "#d7e830", "hoops": "#e6eae8", "inner": "#6d805c", "arm_color": "#6d805c", "collar": true},
+		"bottom": {"type": "pants", "color": "#384d30"},
+		"shoes": {"type": "combat", "color": "#141416", "sole": "#0c0c0e"},
+		"extras": [{"type": "belt", "color": "#17161a", "buckle": "#c9ccd2", "y": 0.98}]},
+	# 7 · La suboficial corpulenta: edad media, lentes finos, sonrisa amable; chaqueta
+	#     institucional cerrada con corbata.
+	{"name": "SuboficialCorpulenta", "scale": 0.72, "skin": "#e2b08e", "build": {"girth": 1.18, "belly": 0.12, "hips": 1.18, "shoulders": 1.02},
+		"head": {"lid": 0.2, "brow": -6.0, "mouth": "smile", "age": 0.55, "glasses": "rect", "glasses_color": "#8a6a4a", "blush": "#e09a88", "earrings": true,
+			"hair": {"style": "bob", "color": "#4a2e1e"}, "hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "jacket", "color": "#2e4228", "inner": "#6d805c", "tie": "#22311e", "closed": true, "lapels": true},
+		"bottom": {"type": "pants", "color": "#384d30"},
+		"shoes": {"type": "dress", "color": "#141416", "sole": "#0c0c0e"}},
+	# 8 · El teniente mayor: canas en las sienes, bigote fino, arrugas; gorra de plato
+	#     y guerrera con botones dorados.
+	{"name": "TenienteMayor", "scale": 0.77, "skin": "#dcab89", "build": {"girth": 1.04, "belly": 0.06},
+		"head": {"lid": 0.32, "brow": 2.0, "mouth": "flat", "age": 0.82, "hair": {"style": "side", "color": "#2a2522", "temples": "#c9c4bc"},
+			"beard": {"style": "mustache", "color": "#8a847c"}, "hat": {"style": "peaked", "color": "#2e4228", "band": "#1a2516"}},
+		"top": {"type": "tunic", "color": "#2e4228", "buttons": "#c9a640"},
+		"bottom": {"type": "pants", "color": "#384d30"},
+		"shoes": {"type": "dress", "color": "#141416", "sole": "#0c0c0e"},
+		"extras": [{"type": "belt", "color": "#17161a", "buckle": "#c9a640", "y": 0.98}]},
+	# 9 · El grandote de patrulla: el más grande del grupo; chaleco táctico negro sobre
+	#     camisa verde, bototos pesados y luma.
+	{"name": "GrandotePatrulla", "scale": 0.88, "skin": "#c08a64", "build": {"girth": 1.24, "belly": 0.14, "shoulders": 1.22, "arms": 1.16},
+		"head": {"lid": 0.35, "brow": 8.0, "mouth": "flat", "hair": {"style": "side", "color": "#14110e"},
+			"hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "vest", "color": "#1b1d20", "pouches": "#26292d", "closed": true, "inner": "#6d805c", "arm_color": "#6d805c", "collar": true},
+		"bottom": {"type": "pants", "color": "#384d30", "fit": "wide"},
+		"shoes": {"type": "combat", "color": "#141416", "sole": "#0c0c0e"}, "props": ["baton"],
+		"extras": [{"type": "belt", "color": "#17161a", "buckle": "#c9ccd2", "y": 0.98}]},
+	# 10 · La carabinera joven de tránsito: chaleco lima, guantes blancos y libreta de partes.
+	{"name": "CarabineraTransito", "scale": 0.71, "skin": "#e8bc9c", "build": {"girth": 0.86, "hips": 0.96, "legs": 0.92},
+		"head": {"lid": 0.15, "brow": -2.0, "mouth": "smirk", "liner": true, "earrings": true, "blush": "#e89a8a",
+			"hair": {"style": "long", "color": "#6a3e26"},
+			"hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "vest", "color": "#d7e830", "hoops": "#e6eae8", "inner": "#6d805c", "arm_color": "#6d805c", "collar": true},
+		"bottom": {"type": "pants", "color": "#384d30", "fit": "slim"},
+		"shoes": {"type": "combat", "color": "#141416", "sole": "#0c0c0e"}, "gloves": "#f2f0ea", "props": [{"type": "notebook", "color": "#1e2230"}],
+		"extras": [{"type": "belt", "color": "#17161a", "buckle": "#c9ccd2", "y": 0.98}]},
+	# 11 · El flaco de mediana edad con lentes: gafas rectangulares, bigote corto;
+	#      camisa verde claro arremangada.
+	{"name": "FlacoLentes", "scale": 0.76, "skin": "#d6a682", "build": {"girth": 0.85, "shoulders": 0.92},
+		"head": {"lid": 0.3, "brow": 0.0, "mouth": "smirk", "age": 0.5, "glasses": "rect", "glasses_color": "#1d1d20",
+			"hair": {"style": "side", "color": "#2c241e"}, "beard": {"style": "mustache", "color": "#2c241e"},
+			"hat": {"style": "kepi", "color": "#2e4228", "band": "#1f2c1b"}},
+		"top": {"type": "shirt", "color": "#7d9068", "sleeve": "rolled"},
+		"bottom": {"type": "pants", "color": "#384d30", "belt": "#17161a"},
+		"shoes": {"type": "combat", "color": "#141416", "sole": "#0c0c0e"}, "props": ["radio"]},
+]
+
 # --- Ranas oficinistas: 0–4 hombres, 5–9 mujeres -------------------------------------
 
 const FROGS := [
@@ -184,6 +305,10 @@ const RATS := [
 
 static func frog(variant: int) -> Dictionary:
 	return FROGS[variant % FROGS.size()]
+
+
+static func carabinero(variant: int) -> Dictionary:
+	return CARABINEROS[variant % CARABINEROS.size()]
 
 
 static func rat(variant: int) -> Dictionary:

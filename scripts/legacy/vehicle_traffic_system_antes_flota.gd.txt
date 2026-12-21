@@ -1,0 +1,169 @@
+extends Node
+## VehicleTrafficSystem: conduce los vehículos de tráfico IA usando la física
+## real de VehicleController (scripts/vehicles/vehicle.gd), siguiendo pistas
+## de RoadSystem, respetando sentidos únicos, semáforos y distancia entre vehículos.
+
+var road_system: RefCounted
+var traffic_lights: Node3D
+var importer: RefCounted
+
+var _agents: Array = []
+var _rng := RandomNumberGenerator.new()
+
+
+func setup(p_road_system: RefCounted, p_traffic_lights: Node3D, p_importer: RefCounted) -> void:
+	name = "VehicleTrafficSystem"
+	road_system = p_road_system
+	traffic_lights = p_traffic_lights
+	importer = p_importer
+	_rng.seed = 20261221
+
+
+func register_vehicle(v: RigidBody3D, seg: Dictionary, forward: bool, cruise_kmh := 32.0) -> void:
+	var wps: PackedVector3Array = road_system.get_lane_centerline(seg, forward)
+	if wps.size() < 2:
+		return
+	v.ai_enabled = true
+	v.can_sleep = false
+	v.sleeping = false
+	_agents.append({
+		"vehicle": v,
+		"seg": seg,
+		"forward": forward,
+		"waypoints": wps,
+		"wp_idx": 1,
+		"cruise_kmh": cruise_kmh,
+	})
+
+
+func _physics_process(_delta: float) -> void:
+	for i in range(_agents.size() - 1, -1, -1):
+		var ag: Dictionary = _agents[i]
+		var v: RigidBody3D = ag.vehicle
+		if not is_instance_valid(v) or v.driver != null or not v.ai_enabled:
+			if is_instance_valid(v):
+				v.ai_enabled = false
+			_agents.remove_at(i)
+			continue
+		_update_agent(ag)
+
+
+func _update_agent(ag: Dictionary) -> void:
+	var v: RigidBody3D = ag.vehicle
+	var wps: PackedVector3Array = ag.waypoints
+	var idx: int = ag.wp_idx
+	if idx >= wps.size():
+		if not _advance_segment(ag):
+			v.ai_throttle = 0.0
+			v.ai_brake = 1.0
+			v.ai_handbrake = true
+			return
+		wps = ag.waypoints
+		idx = ag.wp_idx
+
+	var target := wps[idx]
+	var pos := v.global_position
+	var to_target := target - pos
+	to_target.y = 0.0
+	var dist := to_target.length()
+
+	if dist < 4.5:
+		ag.wp_idx += 1
+		if ag.wp_idx >= wps.size():
+			_advance_segment(ag)
+		return
+
+	var fwd := v.global_transform.basis.z
+	fwd.y = 0.0
+	fwd = fwd.normalized()
+	var right := v.global_transform.basis.x
+	right.y = 0.0
+	right = right.normalized()
+
+	var dir := to_target / dist
+	# En vehicle.gd: move_left positivo gira a la izquierda; right.dot(dir) > 0 significa objetivo a la derecha (+X es izquierda en vehículo mirando +Z? Verifiquemos: Basis.x es izquierda del vehículo cuando +Z es frente!)
+	var steer := clampf(right.dot(dir) * 2.2, -1.0, 1.0)
+
+	var must_stop := false
+	# Semáforo rojo al acercarse al final del segmento.
+	if idx >= wps.size() - 2 and dist < 20.0 and traffic_lights != null:
+		if traffic_lights.is_red_for(pos + fwd * 4.0, fwd):
+			must_stop = true
+
+	# Evitar colisión con otro vehículo adelante.
+	if not must_stop:
+		must_stop = _vehicle_ahead(v, pos, fwd)
+
+	var spd_kmh: float = v.speed_kmh()
+	var cruise: float = ag.cruise_kmh
+	if must_stop:
+		v.ai_throttle = 0.0
+		v.ai_brake = 1.0
+		v.ai_handbrake = spd_kmh < 2.0
+	elif spd_kmh > cruise:
+		v.ai_throttle = 0.0
+		v.ai_brake = 0.25
+		v.ai_handbrake = false
+	else:
+		var gain := clampf((cruise - spd_kmh) / cruise, 0.25, 0.85)
+		v.ai_throttle = gain
+		v.ai_brake = 0.0
+		v.ai_handbrake = false
+	v.ai_steer = steer
+	v.ai_reverse = false
+
+
+func _vehicle_ahead(self_v: RigidBody3D, pos: Vector3, fwd: Vector3) -> bool:
+	for other in get_tree().get_nodes_in_group("vehicles"):
+		if other == self_v:
+			continue
+		var dvec: Vector3 = (other as Node3D).global_position - pos
+		dvec.y = 0.0
+		var d := dvec.length()
+		if d < 11.5 and d > 0.5:
+			if fwd.dot(dvec / d) > 0.82:
+				return true
+	return false
+
+
+func _advance_segment(ag: Dictionary) -> bool:
+	var seg: Dictionary = ag.seg
+	var nids: Array = seg.node_ids
+	if nids.is_empty():
+		return false
+	var end_nid: int = int(nids[nids.size() - 1] if ag.forward else nids[0])
+	var candidates: Array = road_system.node_to_segments.get(end_nid, [])
+	var options: Array = []
+
+	for sid in candidates:
+		if sid == seg.id:
+			continue
+		var cseg: Dictionary = road_system.segments[sid]
+		if not cseg.is_driveable:
+			continue
+		var cnids: Array = cseg.node_ids
+		if cnids.size() < 2:
+			continue
+		var enter_from_start := int(cnids[0]) == end_nid
+		var enter_from_end := int(cnids[cnids.size() - 1]) == end_nid
+		if not enter_from_start and not enter_from_end:
+			continue
+		var ow: int = cseg.oneway
+		if enter_from_start and ow != -1:
+			var end_pt: Vector2 = cseg.points[cseg.points.size() - 1]
+			if importer.is_inside_sector(Vector3(end_pt.x, 0.0, end_pt.y), 25.0):
+				options.append([cseg, true])
+		elif enter_from_end and ow != 1:
+			var start_pt: Vector2 = cseg.points[0]
+			if importer.is_inside_sector(Vector3(start_pt.x, 0.0, start_pt.y), 25.0):
+				options.append([cseg, false])
+
+	if options.is_empty():
+		return false
+
+	var pick: Array = options[_rng.randi() % options.size()]
+	ag.seg = pick[0]
+	ag.forward = pick[1]
+	ag.waypoints = road_system.get_lane_centerline(ag.seg, ag.forward)
+	ag.wp_idx = 1
+	return ag.waypoints.size() >= 2

@@ -36,3 +36,8 @@ Estándar. El cielo no se exporta; su "preview" son las capturas del modo captur
 
 ## Documentación
 `docs/LIGHTING.md` (cielo y atmósfera), `asset.md` (vegetación).
+
+## Vegetación urbana con MultiMesh (`VegetationSystem`)
+- Modelar especies distintas (`palm`, `broadleaf`, `jacaranda`, `cypress`, `shrub`, `flowers`) pintadas por vértice desde `PrimitiveMesh.get_mesh_arrays()` -> `ArrayMesh` -> `MeshDataTool`.
+- Instanciar siempre con `MultiMeshInstance3D` (1 draw call por especie) y filtrar cada instancia con `not road_system.is_on_road(pos, 0.9)` para no invadir calzadas ni tapar fachadas cívicas.
+- Nubes (`CloudLayer`) escaladas al sector (`ring_radius = 680`, `height = 175..265 m`) y Cordillera de los Andes (`AndesCordillera`) al este (`+X`).

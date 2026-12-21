@@ -1,0 +1,48 @@
+{
+	"triangles": 3724,
+	"surfaces": 8,
+	"mesh_instances": 7,
+	"dimensions": [
+		2.09,
+		1.55,
+		4.29
+	],
+	"aabb_min": [
+		-1.04,
+		0,
+		-2.06
+	],
+	"aabb_max": [
+		1.05,
+		1.55,
+		2.23
+	],
+	"colors": [
+		"#ffffff",
+		"#293845",
+		"#fff6dc",
+		"#a3161a"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "veh-volkswagen-golf-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T17:01:27Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 7,
+		"materials": 1,
+		"dimensions": [
+			2.09,
+			1.55,
+			4.29
+		],
+		"bytes": 661336
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

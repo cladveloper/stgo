@@ -26,7 +26,7 @@
 	"collision_bodies": 0,
 	"id": "veh-bus-red-articulated-01",
 	"version": "0.1.0",
-	"exported_at": "2026-12-21T10:35:46Z",
+	"exported_at": "2026-12-21T17:01:21Z",
 	"exporter": "Godot 4.3-stable (official)",
 	"godot_import": {
 		"ok": true,
@@ -38,7 +38,7 @@
 			3.33,
 			18.37
 		],
-		"bytes": 984576
+		"bytes": 984572
 	},
 	"renders": [
 		"renders/three-quarter.png",

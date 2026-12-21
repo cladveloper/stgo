@@ -28,7 +28,7 @@
 	"collision_bodies": 0,
 	"id": "veh-carabineros-pickup-01",
 	"version": "0.1.0",
-	"exported_at": "2026-12-21T10:35:46Z",
+	"exported_at": "2026-12-21T17:01:23Z",
 	"exporter": "Godot 4.3-stable (official)",
 	"godot_import": {
 		"ok": true,
@@ -40,7 +40,7 @@
 			1.98,
 			5.52
 		],
-		"bytes": 805056
+		"bytes": 805052
 	},
 	"renders": [
 		"renders/three-quarter.png",

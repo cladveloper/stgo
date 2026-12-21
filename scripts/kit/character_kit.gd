@@ -16,9 +16,11 @@ extends RefCounted
 ##   build {girth, belly, shoulders, legs, arms, hips},
 ##   head {…según especie, ver character_heads.gd},
 ##   top {type, color, trim, inner, sleeve, hood, pocket, cords, tucked, hem, open,
-##        lapels, zipper, tie, collar, band, tails, midriff, pattern, closed},
+##        lapels, zipper, tie, collar, band, tails, midriff, pattern, closed, buttons, flaps,
+##        hoops (franjas reflectantes), pouches (bolsillos tácticos), arm_sleeve (manga bajo un chaleco)},
+##   gloves (color de guantes; vacío = manos desnudas),
 ##   bottom {type (pants|shorts|skirt|mini), color, fit, rips, cuffs, tights, belt},
-##   shoes {type (sneaker|dress|boot|combat|heel|flat), color, sole, accent},
+##   shoes {type (sneaker|dress|boot|combat|riding|heel|flat), color, sole, accent},
 ##   props [..], weapon, extras [..]  (ver character_props.gd)
 
 const Rig := preload("res://asset-library/characters/rig-humanoid-01/source/generator.gd")
@@ -61,12 +63,14 @@ const TOPS := {
 	"track": {"sleeve": "long", "zipper": true, "stand": true, "cuff": true, "band": true, "hem": 0.92, "loose": 0.014, "stripes": 2},
 	# Top strapless (sigue en falda si la ficha pone `bottom.type: mini` del mismo color).
 	"tube": {"sleeve": "none", "hem": 0.92, "strapless": 1.36, "loose": 0.004},
+	# Guerrera de uniforme: cerrada, cuello alto, botonadura al centro y bolsillos de pecho con tapa.
+	"tunic": {"sleeve": "long", "stand": true, "cuff": true, "hem": 0.8, "loose": 0.012, "buttons": "#c9a640", "flaps": true},
 }
 const TOP_BASE := {"type": "tee", "color": "#8a8f98", "trim": "", "inner": "#e9e6de", "sleeve": "short", "hood": "none",
 	"pocket": false, "cords": false, "tucked": false, "hem": 0.86, "open": false, "lapels": false, "zipper": false, "tie": "",
 	"collar": false, "band": false, "cuff": false, "shirt_cuff": false, "tails": 0.0, "midriff": false, "loose": 0.006,
 	"roll": false, "pattern": "", "pattern_color": "", "arm_color": "", "closed": false, "stand": false, "stripes": 0,
-	"stripe_color": "#ecebe4", "strapless": 0.0}
+	"stripe_color": "#ecebe4", "strapless": 0.0, "buttons": "", "flaps": false, "hoops": "", "pouches": "", "arm_sleeve": "long"}
 const FIT := {"slim": 0.88, "regular": 1.0, "wide": 1.14}
 
 
@@ -227,7 +231,7 @@ static func _shoe(c: Dictionary, side: String, x: float) -> void:
 	var z := {"axis": "z"}
 	# [largo adelante, ancho, alto empeine, alto suela, punta (ancho relativo)]
 	var m := {"sneaker": [0.26, 0.092, 0.125, 0.045, 0.74], "dress": [0.27, 0.08, 0.095, 0.024, 0.5],
-			"boot": [0.26, 0.096, 0.14, 0.05, 0.76], "combat": [0.27, 0.102, 0.15, 0.065, 0.8],
+			"boot": [0.26, 0.096, 0.14, 0.05, 0.76], "combat": [0.27, 0.102, 0.15, 0.065, 0.8], "riding": [0.27, 0.088, 0.12, 0.03, 0.56],
 			"heel": [0.22, 0.068, 0.08, 0.016, 0.45], "flat": [0.25, 0.076, 0.075, 0.02, 0.6]}
 	var d: Array = m.get(kind, m.sneaker)
 	var len: float = d[0]
@@ -257,6 +261,10 @@ static func _shoe(c: Dictionary, side: String, x: float) -> void:
 		var tall := 0.36 if kind == "combat" else 0.28
 		KC.loft(c, shin, [KC.r(Vector3(x, 0.1, 0.0), 0.094, 0.097, 0.094, 0.85), KC.r(Vector3(x, tall, 0.0), 0.1, 0.102, 0.1, 1.05)],
 				8, color, {"cap_shade": 0.25})
+	elif kind == "riding":
+		# Bota de montar: caña lisa y lustrada hasta bajo la rodilla, sin cordones.
+		KC.loft(c, shin, [KC.r(Vector3(x, 0.09, -0.004), 0.086, 0.094, 0.092, 0.85), KC.r(Vector3(x, 0.26, -0.004), 0.094, 0.098, 0.1, 1.0),
+				KC.r(Vector3(x, 0.44, -0.004), 0.102, 0.104, 0.108, 1.12)], 8, color, {"cap_shade": 0.3, "top_light": 0.3})
 	if kind in ["sneaker", "boot", "combat"]:
 		var lace := KC.col(sh.accent, sole)
 		for k in 3:
@@ -374,6 +382,22 @@ static func _torso(c: Dictionary) -> void:
 			zp.append(Vector3(0, y, zf.call(y, 0.006)))
 			zb.append("Hips" if y < 1.0 else ("Spine" if y < 1.2 else "Chest"))
 		KC.sweep(c, "Chest", zp, 0.006, 4, color.darkened(0.5), KC.FLAT, zb)
+	if String(top.buttons) != "" and not top.open:
+		# Botonadura al centro de una prenda cerrada (guerrera).
+		var bc := KC.col(top.buttons)
+		for k in 5:
+			var by := lerpf(1.4, hem + 0.07, k / 4.0)
+			KC.disc(c, "Chest" if by > 1.22 else ("Spine" if by > 1.0 else "Hips"), Vector3(0, by, zf.call(by, 0.004)), Vector3(0, 0, 1), 0.016, 1.0,
+					bc, 6, 0.01)
+	if top.flaps:
+		# Bolsillos de pecho: parche apenas más oscuro, tapa con punta y botón.
+		var bc := KC.col(top.buttons, color.darkened(0.5))
+		for sd in [1.0, -1.0]:
+			var px: float = 0.105 * sd
+			KC.box(c, "Chest", Vector3(px, 1.26, zf.call(1.26, -0.004)), Vector3(0.1, 0.11, 0.012), color.darkened(0.08), {"paint": 0.0})
+			KC.seg(c, "Chest", Vector3(px - 0.055, 1.325, zf.call(1.325, 0.006)), Vector3(px + 0.055, 1.325, zf.call(1.325, 0.006)),
+					[[0.0, 0.016], [0.5, 0.024], [1.0, 0.016]], 4, 0.4, color.darkened(0.2), {"paint": 0.0})
+			KC.disc(c, "Chest", Vector3(px, 1.305, zf.call(1.305, 0.016)), Vector3(0, 0, 1), 0.011, 1.0, bc, 6, 0.008)
 	if top.collar:
 		var cc := KC.col(top.inner) if top.open else color.lightened(0.06)
 		for sd in [1.0, -1.0]:
@@ -402,6 +426,25 @@ static func _torso(c: Dictionary) -> void:
 		for sd in [1.0, -1.0]:
 			KC.seg(c, "Spine", Vector3(0.11 * sd, hem + 0.235, zf.call(hem + 0.23, 0.014)), Vector3(0.15 * sd, hem + 0.07, zf.call(hem + 0.07, 0.022)),
 					[[0.0, 0.009], [1.0, 0.009]], 4, 0.6, color.darkened(0.6), KC.FLAT)
+	if String(top.hoops) != "":
+		# Chaleco reflectante: dos franjas horizontales alrededor del torso.
+		var hc := KC.col(top.hoops)
+		for hy in [1.08, 1.24]:
+			if hy < hem + 0.04:
+				continue
+			var t0 := _torso_at(c, hy - 0.025)
+			var t1 := _torso_at(c, hy + 0.025)
+			KC.loft(c, "Spine" if hy < 1.2 else "Chest", [KC.r(Vector3(0, hy - 0.025, 0.004), t0[0] + 0.006, t0[1] + 0.006, t0[2] + 0.006, 0.95),
+					KC.r(Vector3(0, hy + 0.025, 0.004), t1[0] + 0.006, t1[1] + 0.006, t1[2] + 0.006, 1.1)], 10, hc, {"paint": 0.0, "top_light": 0.3})
+	if String(top.pouches) != "":
+		# Chaleco táctico: fila de bolsillos al frente y porta-radio en el pecho.
+		var pc := KC.col(top.pouches)
+		for k in 3:
+			var px := (k - 1) * 0.085
+			KC.box(c, "Spine", Vector3(px, 1.07, zf.call(1.07, 0.012)), Vector3(0.07, 0.085, 0.035), pc, {"e": 5.0})
+		KC.box(c, "Chest", Vector3(-0.1, 1.34, zf.call(1.34, 0.01)), Vector3(0.06, 0.08, 0.03), pc, {"e": 5.0})
+		KC.seg(c, "Chest", Vector3(-0.115, 1.38, zf.call(1.38, 0.03)), Vector3(-0.115, 1.45, zf.call(1.38, 0.03)), [[0.0, 0.007], [1.0, 0.006]], 4,
+				1.0, Color("1a1a1c"), KC.FLAT)
 	if top.cords:
 		for sd in [1.0, -1.0]:
 			KC.seg(c, "Chest", Vector3(0.04 * sd, 1.46, zf.call(1.45, 0.0)), Vector3(0.046 * sd, 1.25, zf.call(1.25, 0.008)),
@@ -462,7 +505,7 @@ static func _arms(c: Dictionary) -> void:
 		# Prenda sin mangas sobre una camisa (chaleco de rombos, chaleco de terno).
 		color = KC.col(top.arm_color)
 		trim = color.darkened(0.12)
-		sleeve = "long"
+		sleeve = String(top.arm_sleeve)
 	var cover_to := {"long": 0.0, "rolled": 1.07, "short": 1.26, "none": 9.0}
 	var cut: float = cover_to.get(sleeve, 0.0)
 	var loose: float = top.loose

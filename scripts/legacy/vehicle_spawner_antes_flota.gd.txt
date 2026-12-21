@@ -1,0 +1,88 @@
+extends RefCounted
+## VehicleSpawner: instancia los vehículos existentes del proyecto (buses RED,
+## taxis santiaguinos, patrullas de Carabineros y sedanes civiles) tanto en
+## puntos estacionados accesibles para el jugador como en tráfico activo.
+
+const Vehicle := preload("res://scripts/vehicles/vehicle.gd")
+const VehiclePresets := preload("res://scripts/vehicles/vehicle_presets.gd")
+
+
+func spawn_all(parent: Node3D, road_system: RefCounted, traffic: Node, importer: RefCounted, player_spawn: Vector3) -> void:
+	var segs: Array = []
+	for s in road_system.driveable_segments:
+		var p0: Vector2 = s.points[0]
+		if importer.is_inside_sector(Vector3(p0.x, 0.0, p0.y), 5.0) and float(s.length) > 35.0:
+			segs.append(s)
+
+	if segs.is_empty():
+		return
+
+	# Ordenar por cercanía al spawn del jugador para colocar vehículos estacionados cerca.
+	segs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var pa: Vector2 = a.points[0]
+		var pb: Vector2 = b.points[0]
+		var p2 := Vector2(player_spawn.x, player_spawn.z)
+		return pa.distance_to(p2) < pb.distance_to(p2)
+	)
+
+	# Vehículos estacionados cerca del jugador (conducibles de inmediato con E).
+	var parked_configs := [
+		[VehiclePresets.sedan(), "Sedan"],
+		[VehiclePresets.taxi(), "Taxi"],
+		[VehiclePresets.taxi("taxi_midsize", "Taxi Mediano"), "TaxiMediano"],
+		[VehiclePresets.taxi("taxi_old", "Taxi Antiguo"), "TaxiAntiguo"],
+		[VehiclePresets.police("camaro"), "CarabinerosCamaro"],
+		[VehiclePresets.police("suv"), "CarabinerosSuv"],
+		[VehiclePresets.police("pickup"), "CarabinerosCamioneta"],
+		[VehiclePresets.police("sedan"), "CarabinerosSedan"],
+		[VehiclePresets.bus("rigid", 0), "BusRed506"],
+		[VehiclePresets.bus("electric", 3), "BusRedElectrico516"],
+		[VehiclePresets.bus("articulated", 1), "BusRedArticulado508"],
+	]
+
+	for i in parked_configs.size():
+		var seg: Dictionary = segs[(i * 2) % segs.size()]
+		var fwd: bool = seg.oneway != -1
+		var lane: PackedVector3Array = road_system.get_lane_centerline(seg, fwd)
+		if lane.size() < 2:
+			continue
+		var pos: Vector3 = lane[0].lerp(lane[1], 0.35)
+		pos.y = 0.75 if i < 8 else 1.0
+		var dir: Vector3 = (lane[1] - lane[0]).normalized()
+		var yaw := rad_to_deg(atan2(dir.x, dir.z))
+		spawn_vehicle(parent, parked_configs[i][0], pos, yaw, parked_configs[i][1])
+
+	# Vehículos en tráfico activo circulando por Santiago Centro.
+	var traffic_configs := [
+		[VehiclePresets.bus("rigid", 2), "TraficoBus507", 26.0],
+		[VehiclePresets.bus("electric", 4), "TraficoBus516", 28.0],
+		[VehiclePresets.taxi(), "TraficoTaxi1", 34.0],
+		[VehiclePresets.taxi("taxi_midsize", "Taxi Mediano"), "TraficoTaxi2", 34.0],
+		[VehiclePresets.sedan(), "TraficoSedan1", 36.0],
+		[VehiclePresets.sedan(), "TraficoSedan2", 35.0],
+		[VehiclePresets.police("sedan"), "TraficoCarabineros1", 36.0],
+		[VehiclePresets.police("suv"), "TraficoCarabineros2", 34.0],
+	]
+
+	for i in traffic_configs.size():
+		var seg_idx := mini(segs.size() - 1, 5 + i * 7)
+		var seg: Dictionary = segs[seg_idx]
+		var fwd: bool = seg.oneway != -1
+		var lane: PackedVector3Array = road_system.get_lane_centerline(seg, fwd)
+		if lane.size() < 2:
+			continue
+		var pos: Vector3 = lane[0].lerp(lane[1], 0.5)
+		pos.y = 0.85
+		var dir: Vector3 = (lane[1] - lane[0]).normalized()
+		var yaw := rad_to_deg(atan2(dir.x, dir.z))
+		var v := spawn_vehicle(parent, traffic_configs[i][0], pos, yaw, traffic_configs[i][1])
+		traffic.register_vehicle(v, seg, fwd, traffic_configs[i][2])
+
+
+static func spawn_vehicle(parent: Node3D, config: Resource, pos: Vector3, yaw_deg: float, vehicle_name: String) -> RigidBody3D:
+	var v: RigidBody3D = Vehicle.new()
+	v.name = vehicle_name
+	v.config = config
+	parent.add_child(v)
+	v.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(yaw_deg)), pos)
+	return v

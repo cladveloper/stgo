@@ -7,7 +7,7 @@ Cómo crear, variar y modificar vehículos. Estilo: [ART_DIRECTION.md](ART_DIREC
 | Archivo | Qué contiene |
 |---|---|
 | `scripts/kit/vehicle_kit.gd` (`VK`) | Carrocería, cabina, ruedas, luces, baliza, defensa, pickup, alerón, señalética, buses |
-| `scripts/kit/vehicle_catalog.gd` | **Las fichas**: `BASE` (carrocerías) + `spec(clave)` (taxi, patrulla, bus) |
+| `scripts/kit/vehicle_catalog.gd` | **Las fichas**: `BASE` (carrocerías: sedanes, SUV, camioneta, cupé, superdeportivo, hatchback, fastback, crossover, bus) + `spec(clave)` (taxi, patrulla, bus, superdeportivos, autos civiles, eléctricos) |
 | `scripts/vehicles/vehicle_presets.gd` | Física por modelo; **lee la geometría de la ficha** |
 | `asset-library/vehicles/veh-*/source/generator.gd` | `VK.build(Catalog.spec(clave))` + `key()` |
 
@@ -30,8 +30,9 @@ Modelo, colisiones y física salen de la **misma ficha**: ruedas, asiento y caja
 | Cabina (z) | `ws_base_z` (base del parabrisas), `roof_front_z`, `roof_rear_z`, `rw_base_z` (base de la luneta), `roof_width` |
 | Forma | `boxy` (4 = redondeado, 6 = cuadrado), `doors` (2 o 4) |
 | Ruedas | `wheel_radius`, `tire_width`, `rim` (`hubcap`, `steel`, `alloy`, `bus`), `rim_color`, `extra_axles` |
-| Pintura | `paint {body, roof, zones [[z0, z1, color]], stripe, trim, mirror}` |
-| Equipamiento | `features`: `taxi_sign`, `lightbar`, `bullbar`, `bed`, `rollbar`, `spoiler`, `hood_scoop`, `flares`, `steps`, `third_window` |
+| Pintura | `paint {body, roof, zones [[z0, z1, color]], stripe, trim, mirror, blade, wing}` (`blade`: panel lateral de contraste con `side_intakes`; `wing`: color del alerón GT) |
+| Equipamiento | `features`: `taxi_sign`, `lightbar`, `bullbar`, `bed`, `rollbar`, `spoiler`, `hood_scoop`, `flares`, `steps`, `third_window`; deportivos: `splitter` (labio delantero), `diffuser` (difusor con aletas; los escapes salen de él), `side_intakes` (tomas laterales tras las puertas), `gt_wing` (alerón alto sobre dos soportes); eléctricos: `ev_grille` (frente liso, sin parrilla, neblineros ni escape), `rear_lightbar` (barra trasera continua, dentro de `BrakeLights`: sigue siendo un draw call) |
+| Frente y escape | `grille`: `bars` (parrilla con barras, por defecto) o `intake` (toma ancha oscura); `exhausts`: x relativo al semiancho de cada tubo (por defecto `[-0.55]`) |
 | Interior | `seat [x, alto del cojín, z]` (x > 0: conductor a la izquierda) |
 | Señalética | `plate`, `labels [[texto, cara, [x, y, z], alto, color]]`, `shield` |
 | Luces | `headlight`, `taillight`: `[x relativo, y, ancho, alto]` |
@@ -85,6 +86,11 @@ Además: el **remolque del articulado** gira en su rótula como un acoplado (mod
 Detalle de serie de todos los autos (en `_car_details`): parrilla con barras y emblema, toma inferior, neblineros, marco de focos, limpiaparabrisas, moldura de cintura, labio de pasos de rueda, línea de maleta y escape.
 
 ## Pendiente
+
+- **Estilo 2026 experimental, apagado, pendiente de revisión con el usuario.** Clave `modern` de la ficha, por defecto `false`. Prototipo del Tesla Model 3: [screenshots/vehiculo_2026_antes_despues.png](../screenshots/vehiculo_2026_antes_despues.png).
+  - Qué hace: carrocería suave con barniz, cabina en cápsula negra, llantas de perfil bajo y LED finos. Incluye además `front_lightbar` y `smooth` en `MK.facet`, también apagados por defecto.
+  - Reparos ya anotados: la cabina se lee como un bloque negro, sin división entre parabrisas, ventanas y pilares, y el capó del Model 3 queda largo y plano.
+- `veh-carabineros-pickup-01`: 24 triángulos degenerados. Un borde de zona de pintura cae justo sobre una estación de la carrocería (`rw_base_z - 0.1`), lo que deja un anillo de largo cero. Se corrige al tocar ese vehículo.
 
 - Motos y bicicletas.
 - Interiores de bus (asientos, pasamanos): hoy los vidrios son opacos.

@@ -20,7 +20,7 @@ Un solo esqueleto y una sola biblioteca para todos los personajes. Cómo agregar
 | Ciclos | `idle` 3.0 s, `walk` 0.85 s (nativo 4 m/s), `run` 0.6 s (nativo 8 m/s), `fall` 0.6 s, `crouch_idle` 2.0 s, `crouch_walk` 0.9 s (nativo 2 m/s), `slide` 0.5 s |
 | Aire | `jump` 0.45 s (agacharse → extensión total → recoger), `double_jump_flip` 0.5 s (mortal: Hips 360° en X) |
 | Aterrizajes | `landing_light` 0.18 s, `landing` 0.3 s, `landing_heavy` 0.45 s (tres apoyos), `dodge_roll` 0.4 s (también rueda al aterrizar de un doble salto rápido) |
-| Mobs y contexto | `zombie_idle`, `zombie_walk`, `claw_swipe`, `death`, `drive_sit`, `interact`, `turn_180`, `wave` (los tres últimos aún sin disparador en el juego) |
+| Mobs y contexto | `zombie_idle`, `zombie_walk`, `claw_swipe`, `death`, `drive_sit`, `attention` (firme de guardia), `interact`, `turn_180`, `wave` (los tres últimos aún sin disparador en el juego) |
 | Combate | `punch_right`, `punch_left`, `kick`, `critical_strike` (giro 360° en Y), `hit_reaction`, `run_punch`, `air_punch`, `air_spin_kick`, `slide_kick`, `rising_uppercut` |
 
 ### Cómo se generan

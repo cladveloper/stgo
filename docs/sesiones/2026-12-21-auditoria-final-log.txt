@@ -1,0 +1,62 @@
+[audit] fps {"aerea_barrio_civico":{"draw_calls":3413,"fps":59.5,"primitivas":2376556},"alameda_peatonal":{"draw_calls":2141,"fps":60,"primitivas":2196260},"cenital_centro":{"draw_calls":2922,"fps":60,"primitivas":2275343},"plaza_armas_peatonal":{"draw_calls":1467,"fps":60,"primitivas":1901730}}
+[audit] dump /Users/claudio/Development/stgo/screenshots/audit_dump.json ground=382 volumes=1054
+[audit] saved screenshots/audit_pa_aerea.png
+[audit] saved screenshots/audit_pa_cenital.png
+[audit] saved screenshots/audit_pa_peatonal_sur.png
+[audit] saved screenshots/audit_pa_catedral.png
+[audit] saved screenshots/audit_pa_esquina_ne.png
+[audit] saved screenshots/audit_uchile_alameda.png
+[audit] saved screenshots/audit_uchile_aerea.png
+[audit] saved screenshots/audit_entel_aerea.png
+[audit] saved screenshots/audit_entel_peatonal.png
+[audit] saved screenshots/audit_cruce_bandera_huerfanos.png
+[audit] saved screenshots/audit_cruce_morande_agustinas.png
+[audit] saved screenshots/audit_cruce_monjitas_sanantonio.png
+[audit] saved screenshots/audit_calle_peatonal_huerfanos.png
+[audit] saved screenshots/audit_alameda_oriente.png
+[audit] saved screenshots/audit_alameda_bandejon.png
+[audit] saved screenshots/audit_muro_agustinas_poniente.png
+[audit] saved screenshots/audit_muro_huerfanos_oriente.png
+[audit] saved screenshots/audit_pa_arboleda_peatonal.png
+[audit] saved screenshots/audit_cenital_centro.png
+[audit] saved screenshots/audit_cenital_cuadras.png
+[audit] saved screenshots/audit_civ_moneda_norte_peatonal.png
+[audit] saved screenshots/audit_civ_moneda_norte_esquina.png
+[audit] saved screenshots/audit_civ_moneda_sur_peatonal.png
+[audit] saved screenshots/audit_civ_aerea_barrio.png
+[audit] saved screenshots/audit_civ_cenital.png
+[audit] saved screenshots/audit_civ_aerea_norte.png
+[audit] saved screenshots/audit_civ_cclm_pozo_poniente.png
+[audit] saved screenshots/audit_civ_cclm_pozo_oriente.png
+[audit] saved screenshots/audit_civ_alameda_bancoestado.png
+[audit] saved screenshots/audit_civ_hacienda_teatinos.png
+[audit] saved screenshots/audit_civ_morande_peatonal.png
+[audit] saved screenshots/luz_moneda_sur_sol.png
+[audit] saved screenshots/luz_moneda_norte_sombra.png
+[audit] saved screenshots/luz_calle_vereda.png
+[audit] saved screenshots/luz_cordillera.png
+[audit] saved screenshots/luz_alameda_oriente.png
+[audit] fin
+[audit] red vial: 215 tramos conducibles, 1 componentes; superpuestas=12
+[audit] z-fighting suelo: 0 pares (0 m²)
+[audit] superficies de suelo invisibles (caras invertidas): 
+[audit] edificios: 47, solapes=4, sobre calzada=0
+[audit] invasiones calzada: 
+[audit] informe  /Users/claudio/Development/stgo/screenshots/audit_dump_report.json
+[audit] fps: aerea_barrio_civico=59.5 (dc 3413, prim 2376556), alameda_peatonal=60.0 (dc 2141, prim 2196260), cenital_centro=60.0 (dc 2922, prim 2275343), plaza_armas_peatonal=60.0 (dc 1467, prim 1901730)
+[audit] ---- prueba de aceptación ----
+[audit] C1   PASA  superficies de suelo visibles desde arriba — 0 mallas, 0 m² invisibles
+[audit] C2   PASA  manzanas con suelo y polígonos válidos — 0/58 manzanas con problemas
+[audit] C3   PASA  sin z-fighting en la capa de suelo (Δy < 4 mm) — 0 pares, 0 m²
+[audit] C4   PASA  nada elevado sobre la calzada fuera de cruces — 0 casos, 0 m²
+[audit] A1a  PASA  sin túneles ni áreas dibujados como vías — 0 vías
+[audit] A1b  PASA  sin calzadas duplicadas en paralelo — 0 pares en el sector
+[audit] A1c  PASA  todo cruce de calzadas tiene nodo de intersección — 0 cruces sin nodo en el sector
+[audit] A1d  PASA  red vial conexa — 1 componentes
+[audit] A2   PASA  jerarquía de alturas Y — ok
+[audit] A3   FALLA edificios en su huella OSM (≤ 2 m, IoU ≥ 0.75, ≤ 3°, 0 % calzada) — 4 edificios fuera; 4 solapes. EdificiosOSM#11: desfase 2.2 m | EdificiosOSM#15: ángulo 3.3° | EdificiosOSM#22: IoU 0.74, ángulo 9.2° | EdificiosPatrimoniales#11: ángulo 5.7°
+[audit] A4   PASA  volúmenes, props, árboles y personas fuera de la calzada — 0
+[audit] A6   FALLA transitable: sin escalones de 0.16–0.6 m, sin colisión invisible, caminantes sin trabarse en bordes bajos — 6 bordes con escalón, 0 colisiones invisibles, 0 caminantes trabados en borde bajo (de 236)
+[audit] A5   FALLA vehículos y personajes bien ubicados — 1 de 90 actores con problemas
+[audit] RESULTADO: FALLA A3 A6 A5
+rc=1

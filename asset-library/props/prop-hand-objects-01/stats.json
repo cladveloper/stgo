@@ -1,0 +1,58 @@
+{
+	"triangles": 64,
+	"surfaces": 1,
+	"mesh_instances": 1,
+	"dimensions": [
+		0.11,
+		0.35,
+		0.38
+	],
+	"aabb_min": [
+		-0.05,
+		0,
+		-0.19
+	],
+	"aabb_max": [
+		0.05,
+		0.35,
+		0.19
+	],
+	"colors": [
+		"#ffffff"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "prop-hand-objects-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T16:51:59Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 1,
+		"dimensions": [
+			0.11,
+			0.35,
+			0.38
+		],
+		"bytes": 13244
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png",
+		"renders/v00-briefcase.png",
+		"renders/v01-handbag.png",
+		"renders/v02-lunchbox.png",
+		"renders/v03-coffee.png",
+		"renders/v04-folder.png",
+		"renders/v05-notebook.png",
+		"renders/v06-clipboard.png",
+		"renders/v07-papers.png",
+		"renders/v08-cane.png",
+		"renders/v09-radio.png",
+		"renders/v10-baton.png",
+		"renders/v11-rifle.png",
+		"renders/variants.png"
+	]
+}

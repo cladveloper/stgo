@@ -32,6 +32,9 @@ func setup(p_model: Node3D, height: float, radius: float) -> void:
 	col.shape = cap
 	col.position.y = height * 0.5
 	add_child(col)
+	# Subir la solera (lámina de colisión a 0.145 m): el borde toca la cápsula con
+	# una normal a acos((r − 0.145) / r) de la vertical; con 45° sería una pared.
+	floor_max_angle = clampf(acos(clampf((radius - 0.145) / radius, 0.0, 1.0)) + deg_to_rad(6.0), deg_to_rad(45.0), deg_to_rad(75.0))
 	hurtbox = Area3D.new()
 	hurtbox.collision_layer = AttackHitbox.HURTBOX_LAYER
 	hurtbox.collision_mask = 0
