@@ -51,15 +51,21 @@ Barrera del límite: los caminantes chocan contra la barrera visible; la cara vi
 | Ritmo | Pidió varias veces rapidez y, al final, **decisiones de cierre, no de mejora**: hacer lo imprescindible, anotar el resto. |
 | RAM | Le molesta que haya instancias de Godot abiertas mientras prueba el juego. Ver 2.2. |
 
+### Decisiones del usuario al cierre (2026-12-21; ya tomadas, ejecutar)
+
+| Tema | Decisión | Qué hacer |
+|---|---|---|
+| Empujar NPC | **Sí, el jugador puede empujar.** El usuario escribió "ranas"; la pregunta era por las ratas que lo rodean en las esquinas (`alley_corners`). Aplicarlo a ranas y ratas; confirmar con él si los carabineros también. | P1-11 |
+| Manzanas vacías (norte y franja hasta el límite) | **Sí, rellenar con edificios genéricos sobre huellas OSM**, excepto los edificios que el usuario pedirá hacer aparte. Preguntarle cuáles son antes de rellenar esas manzanas. | P1-6 |
+| Ferrari en el punto de inicio (`SuperdeportivoSpawn` en `vehicle_spawner.gd`) | **Lo puso el usuario; "funciona por mientras".** No tocar; es excepción aceptada de A5. | — |
+| Calle "Plaza de Armas" (way 149899922) | **Calzada de adoquín, "bien bonito".** Queda como calzada (no peatonal); cuidar que el adoquín se vea bien (hoy sin captura a nivel de calle). | P1-5 |
+| Sagrario delante de la Catedral | **Sí, recortarlo** para que no tape el frente de la Catedral. | P1-4 |
+
 ### Decisiones abiertas (preguntar al usuario; no decidir solo)
 
-1. (resuelta) Commit y push de la sesión: autorizados y hechos.
-2. Barrera del límite del mapa: se instaló por defecto (barrera de hormigón + cierre a franjas) porque no eligió entre barrera / mover el muro / aviso en pantalla. Falta su visto bueno.
-3. ¿El jugador debe poder empujar a los NPC? Las ratas lo rodean en las esquinas (`alley_corners`) y lo bloquean 1–2 s.
-4. Manzanas vacías del norte y franja entre el centro y el límite: ¿rellenar con edificios genéricos sobre huellas OSM?
-5. Bloque `SuperdeportivoSpawn` en `scripts/world/vehicle_spawner.gd` (Ferrari junto al punto de inicio, en la Plaza de la Constitución, a 19,5 m de la calzada): apareció a las 14:59 sin autor confirmado, junto con cambios en `add_indexed` de `road_network_generator.gd` y en `npc_spawner.gd`. ¿Lo puso el usuario? La auditoría lo trata como excepción de A5.
-6. Calle "Plaza de Armas" (way 149899922): hoy calzada de adoquín a nivel de calle; ¿peatonal a nivel de explanada?
-7. El Sagrario sobresale 4 m delante de la Catedral (así está en OSM): ¿recortarlo?
+1. Barrera del límite del mapa: se instaló por defecto (barrera de hormigón + cierre a franjas) porque no eligió entre barrera / mover el muro / aviso en pantalla. No respondió al cierre; falta su visto bueno.
+2. Los cambios de las 14:59 en `add_indexed` (`road_network_generator.gd`) y en `npc_spawner.gd` llegaron junto con el Ferrari; se asume que también son del usuario, sin confirmar.
+3. ¿Qué edificios pedirá hacer aparte? (para no rellenar esas manzanas con genéricos).
 
 ---
 
@@ -195,7 +201,7 @@ Jerarquía de alturas (A2; no cambiar sin revisar todo): base 0,00 · asfalto 0,
 
 ### P0 — Imprescindible (hacer primero)
 1. ~~Respaldo en git~~: hecho (commit `4893621`, con push autorizado por el usuario).
-2. **Confirmar con el usuario que ya no se queda trabado.** Su queja fue "de repente choco y no puedo seguir moviéndome". Causas tratadas: soleras (arreglado y verificado) y muros invisibles del límite (ahora con barrera visible). Causa conocida sin tratar: ratas que lo rodean (decisión abierta 3).
+2. **Confirmar con el usuario que ya no se queda trabado.** Su queja fue "de repente choco y no puedo seguir moviéndome". Causas tratadas: soleras (arreglado y verificado) y muros invisibles del límite (ahora con barrera visible). Causa conocida sin tratar: ratas que lo rodean (decidido: el jugador podrá empujarlas, P1-11).
 3. **Caída sin protección en los pozos del CCLM (A6 en FALLA).** En `scripts/world/civic_district_builder.gd`, `_cclm_pit`, se agregaron tramos de baranda de vidrio (`PIT_RAIL_STUB = 2.0` m) en las esquinas de la entrada, y se ven en la captura, pero la auditoría sigue midiendo escalones de hasta 0,48 m en el pozo oriente (x 0..4, z 322) y en el poniente (x −78..−80, z 332). Hipótesis del verificador: la baranda no tiene colisión o no cubre ese tramo; otra posibilidad es que el sondeo (rayos cada 1 m) caiga sobre los peldaños de 0,16 × 0,377 m junto al borde. Pasos: (a) leer `_cclm_pit` y confirmar que cada tramo de baranda crea `CollisionShape3D` y qué x cubre; (b) comparar el hueco del suelo (`DEFAULT_GROUND_HOLES` en la red vial, `CCLM_PITS` en el builder) con el borde de la escalera: el cuerpo alto que se reporta es `SidewalkCollisions`, es decir, la vereda llega hasta el borde del pozo sin baranda; (c) extender la baranda con colisión a todo borde con caída > 0,17 m, dejando libre solo el ancho de la escalera; (d) `tools/qa/audit_world.sh --no-shots` hasta que A6 pase; (e) agregar una captura en (4, 1.7, 326) mirando a (0, −1, 316) y abrirla.
 4. A3: los 4 solapes de cornisa y las 4 excepciones de huella (ver tabla de la sección 1). Las excepciones de huella se documentan en `docs/WORLD_DESIGN.md` con la causa (están en el reporte de edificios); los solapes se corrigen en `split_party` / `_place_singular`.
 
@@ -203,13 +209,15 @@ Jerarquía de alturas (A2; no cambiar sin revisar todo): base 0,00 · asfalto 0,
 1. **Buses doblando**: nunca se vio a un bus girar en un cruce real, y hubo vehículos "quietos" en corridas no válidas. Procedimiento en el reporte de vehículos (pendiente 2): `tools/qa/run_script.sh tools/godot/sesion-2026-12-21/fleet_fps.gd '<marca>' 200 --window` con la ventana visible.
 2. **Integración de la biblioteca** (no se hizo): `assetctl export` global (los previews mezclan la luz anterior y la nueva) → `qa` → `validate` → `regress` (lista ≈ 21 assets "nuevo, sin línea base" y cambios en `bld-entel-tower-01`, `bld-universidad-de-chile-01`, `bld-catedral-santiago-01`; revisar cada uno antes de `baseline`) → `assetctl catalog` → `tools/qa/contact_sheets.sh`. Es largo: correrlo sin otras sesiones usando Godot.
 3. **Mobiliario fase 2**: pasar al kit las piezas que hoy viven en los builders de edificios (farol ornamental, bancas, torre de focos, kiosco, boca de Metro, garita, estatuas, pileta, Odeón, Km Cero, lucarna y baranda del CCLM). Pasos exactos en el reporte de personajes (pendiente 1) y de edificios (pendiente 3).
-4. **Edificios**: cornisa Correo Central × Museo Histórico (10,2 m² según el validador); revisar capturas del Sagrario, Plaza de la Constitución y pozo del CCLM (cambiados sin mirar); `BUILDING_PIPELINE.md` línea 74 desactualizada. Detalle en el reporte de edificios.
-5. **Red vial**: dibujo de baldosas en el bandejón de la Alameda (pavimento crema liso); `fit_paseo_widths` (`--fit-paseos`, desactivada: con percentil 20 aborta); adoquín, achurados y líneas de borde sin captura a nivel de calle; asfalto moteado azul/oliva de cerca (`shaders/lowpoly.gdshader` sobre colores oscuros).
-6. **Límite del mapa**: la colisión sobre la barrera (de 0,85 a 16 m) es invisible: bajar el muro o probar el doble salto; borrar los 3 triángulos de `MarkingsWhite` en (386.7, 586–588); revisar los 23 cruces sin confirmar (lados norte y sur) con `tools/qa/border_shots.sh`; detrás de la barrera queda un plano gris vacío hasta el horizonte; las cuadras entre el centro y el borde no tienen edificios (decisión abierta 4).
+4. **Edificios**: **recortar el Sagrario** (decidido): sobresale 4 m al oriente del frente de la Catedral (x máx. 188,9 contra 184,9); en `plaza_de_armas_builder.gd`, `_buildings`, recortar su huella por el plano `x_local ≤ front_x` de la Catedral antes de `split_party`, registrar la huella recortada, y verificar con `world_precision.sh`, `audit_world.sh` (A3) y una captura a 1,7 m sin árboles delante. Además: cornisa Correo Central × Museo Histórico (10,2 m² según el validador); revisar capturas del Sagrario, Plaza de la Constitución y pozo del CCLM (cambiados sin mirar); `BUILDING_PIPELINE.md` línea 74 desactualizada. Detalle en el reporte de edificios.
+5. **Red vial**: la calle "Plaza de Armas" queda como **calzada de adoquín y debe verse bonita** (decidido): tomar captura a nivel de calle de `StoneCarriageways` frente al Portal Fernández Concha y mejorar el dibujo del adoquín si se ve plano. Además: dibujo de baldosas en el bandejón de la Alameda (pavimento crema liso); `fit_paseo_widths` (`--fit-paseos`, desactivada: con percentil 20 aborta); adoquín, achurados y líneas de borde sin captura a nivel de calle; asfalto moteado azul/oliva de cerca (`shaders/lowpoly.gdshader` sobre colores oscuros).
+6. **Rellenar manzanas vacías** (decidido): edificios genéricos sobre huellas OSM en la mitad norte y en la franja hasta el límite, reutilizando `bld-edificio-patrimonial-01` y el flujo de `EdificiosOSM` de `civic_district_builder.gd` (huella construida = huella registrada); preguntar antes al usuario qué edificios hará aparte y dejar esas manzanas libres; medir FPS después. **Límite del mapa**: la colisión sobre la barrera (de 0,85 a 16 m) es invisible: bajar el muro o probar el doble salto; borrar los 3 triángulos de `MarkingsWhite` en (386.7, 586–588); revisar los 23 cruces sin confirmar (lados norte y sur) con `tools/qa/border_shots.sh`; detrás de la barrera queda un plano gris vacío hasta el horizonte; las cuadras entre el centro y el borde no tienen edificios.
 7. **`tools/qa/capture.sh`**: migrar `scripts/tools/capture.gd` (busca `Iglesia`, `DummyA`; `LOCO_STATES` ganó el clip `attention`) y recién entonces correr las 87 pruebas.
 8. **Docs**: entrada de `_vehicle_ahead` en `docs/CHANGELOG.md`; lote de edificios en `CHANGELOG.md` y `BUILDING_PIPELINE.md`.
 9. **Candado**: `tools/qa/kit_zfight.sh` corre Godot en primer plano (el aborto no lo mata) y `check_scripts.sh` no toma candado. Bajo riesgo si se usan con un archivo a la vez.
 10. Sin verificar de personajes: rana agachada sin salida; golpe con el botón real del jugador; panel "Variantes" de `tools/asset-studio/studio.js` en un navegador. Decals viales (`dec-crosswalk-01`, `dec-road-arrow-01`, `dec-stop-line-01`) sin empezar.
+
+11. **Empujar NPC** (decidido): hoy los NPC son `CharacterBody3D` (`scripts/npc/npc_body.gd`) y bloquean al jugador. Opción simple: en `scripts/player.gd`, tras `move_and_slide()`, recorrer `get_slide_collision(i)` y, si el colisionador es un NPC, sumarle velocidad horizontal en la dirección del empuje (el NPC ya integra `velocity` en su `_physics_process`). Verificar con un script por `tools/qa/run_script.sh`: jugador rodeado por 3 ratas en una esquina sale en < 0,5 s; y que los NPC empujados no terminan en la calzada ni dentro de edificios.
 
 ### P2 — Otro día (solo cuando el usuario lo pida)
 1. **Reloj del juego con paso de cielos y luces, incluida la noche.**
