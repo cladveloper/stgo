@@ -1,0 +1,36 @@
+{
+	"schema": 1,
+	"id": "bld-arcade-gallery-01",
+	"name": "Edificio con galería de arcos",
+	"category": "buildings",
+	"description": "Edificio de dos aguas con portal de pilares y arcos abierto hacia el frente (+Z), como los portales de la Plaza de Armas.",
+	"status": "approved",
+	"version": "1.0.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-20",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01",
+		"arch-arched-opening-01"
+	],
+	"systems": [
+		"static-world",
+		"collision"
+	],
+	"tags": [
+		"portal",
+		"arcada",
+		"galería"
+	]
+}

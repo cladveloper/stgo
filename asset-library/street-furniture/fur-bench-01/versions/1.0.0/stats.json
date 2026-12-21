@@ -1,0 +1,45 @@
+{
+	"triangles": 12,
+	"surfaces": 1,
+	"mesh_instances": 1,
+	"dimensions": [
+		2.4,
+		0.5,
+		0.8
+	],
+	"aabb_min": [
+		-1.2,
+		0,
+		-0.4
+	],
+	"aabb_max": [
+		1.2,
+		0.5,
+		0.4
+	],
+	"colors": [
+		"#c06a34"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "fur-bench-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-20T22:34:45Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 1,
+		"dimensions": [
+			2.4,
+			0.5,
+			0.8
+		],
+		"bytes": 3048
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

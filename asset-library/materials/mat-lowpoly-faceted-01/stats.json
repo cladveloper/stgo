@@ -1,0 +1,35 @@
+{
+	"triangles": 116,
+	"surfaces": 3,
+	"mesh_instances": 3,
+	"dimensions": [
+		3.95,
+		1.2,
+		1.5
+	],
+	"aabb_min": [
+		-2,
+		0,
+		-0.75
+	],
+	"aabb_max": [
+		1.95,
+		1.2,
+		0.75
+	],
+	"colors": [
+		"#d6bd68",
+		"#b8603a",
+		"#4f7d2f"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "mat-lowpoly-faceted-01",
+	"version": "1.0.1",
+	"exported_at": "2026-12-21T10:35:44Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

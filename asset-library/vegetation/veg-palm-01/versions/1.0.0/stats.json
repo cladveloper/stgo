@@ -1,0 +1,47 @@
+{
+	"triangles": 304,
+	"surfaces": 22,
+	"mesh_instances": 22,
+	"dimensions": [
+		7.82,
+		11.47,
+		7.96
+	],
+	"aabb_min": [
+		-3.6,
+		0,
+		-3.93
+	],
+	"aabb_max": [
+		4.21,
+		11.47,
+		4.04
+	],
+	"colors": [
+		"#7a5c3c",
+		"#4e8a30",
+		"#2f6524"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "veg-palm-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-20T22:34:46Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 22,
+		"materials": 3,
+		"dimensions": [
+			7.82,
+			11.47,
+			7.96
+		],
+		"bytes": 61796
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

@@ -1,0 +1,68 @@
+{
+	"triangles": 1116,
+	"surfaces": 2,
+	"mesh_instances": 1,
+	"dimensions": [
+		0.65,
+		1.87,
+		0.34
+	],
+	"aabb_min": [
+		-0.32,
+		0,
+		-0.17
+	],
+	"aabb_max": [
+		0.32,
+		1.87,
+		0.17
+	],
+	"colors": [
+		"#e8b75c",
+		"#9aa1ad"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"bones": [
+		"Root",
+		"Hips",
+		"Spine",
+		"Chest",
+		"Neck",
+		"Head",
+		"LeftUpperArm",
+		"LeftLowerArm",
+		"LeftHand",
+		"RightUpperArm",
+		"RightLowerArm",
+		"RightHand",
+		"LeftUpperLeg",
+		"LeftLowerLeg",
+		"LeftFoot",
+		"RightUpperLeg",
+		"RightLowerLeg",
+		"RightFoot"
+	],
+	"id": "rig-humanoid-01",
+	"version": "0.2.0",
+	"exported_at": "2026-12-21T10:35:44Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 2,
+		"dimensions": [
+			0.65,
+			1.87,
+			0.34
+		],
+		"bytes": 108092
+	},
+	"renders": [
+		"renders/front.png",
+		"renders/side.png",
+		"renders/back.png",
+		"renders/three-quarter.png"
+	]
+}

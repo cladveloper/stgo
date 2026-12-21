@@ -1,0 +1,68 @@
+{
+	"triangles": 3850,
+	"surfaces": 2,
+	"mesh_instances": 2,
+	"dimensions": [
+		0.57,
+		1.86,
+		0.54
+	],
+	"aabb_min": [
+		-0.28,
+		0,
+		-0.26
+	],
+	"aabb_max": [
+		0.28,
+		1.86,
+		0.29
+	],
+	"colors": [
+		"#ffffff"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"bones": [
+		"Root",
+		"Hips",
+		"Spine",
+		"Chest",
+		"Neck",
+		"Head",
+		"LeftUpperArm",
+		"LeftLowerArm",
+		"LeftHand",
+		"RightUpperArm",
+		"RightLowerArm",
+		"RightHand",
+		"LeftUpperLeg",
+		"LeftLowerLeg",
+		"LeftFoot",
+		"RightUpperLeg",
+		"RightLowerLeg",
+		"RightFoot",
+		"Dyn_quiff"
+	],
+	"id": "chr-bernardo-01",
+	"version": "1.1.0",
+	"exported_at": "2026-12-21T10:35:41Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 1,
+		"dimensions": [
+			0.57,
+			1.86,
+			0.54
+		],
+		"bytes": 1015104
+	},
+	"renders": [
+		"renders/front.png",
+		"renders/side.png",
+		"renders/back.png",
+		"renders/three-quarter.png"
+	]
+}

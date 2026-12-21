@@ -1,0 +1,25 @@
+{
+	"checked_at": "2026-12-21T10:36:07Z",
+	"errors": [],
+	"id": "bld-entel-tower-01",
+	"metrics": {
+		"degenerate_triangles": 12,
+		"dimensions": [
+			21.2,
+			127.8,
+			21.2
+		],
+		"flipped_triangles": 0,
+		"labels": 2,
+		"materials": 10,
+		"max_texture": 0,
+		"mesh_nodes": 1,
+		"surfaces": 10,
+		"triangles": 2356
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": [
+		"12 triángulos degenerados"
+	]
+}

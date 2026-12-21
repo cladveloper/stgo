@@ -1,0 +1,49 @@
+{
+	"triangles": 552,
+	"surfaces": 23,
+	"mesh_instances": 23,
+	"dimensions": [
+		5.2,
+		26.84,
+		5.7
+	],
+	"aabb_min": [
+		-2.6,
+		0,
+		-2.85
+	],
+	"aabb_max": [
+		2.6,
+		26.84,
+		2.85
+	],
+	"colors": [
+		"#d6bd68",
+		"#e4d08a",
+		"#2f3b42",
+		"#4b4842",
+		"#3a3632"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "arch-bell-tower-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-20T22:34:44Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 23,
+		"materials": 5,
+		"dimensions": [
+			5.2,
+			26.84,
+			5.7
+		],
+		"bytes": 71292
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

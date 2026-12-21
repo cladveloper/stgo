@@ -1,0 +1,31 @@
+{
+	"checked_at": "2026-12-21T10:36:11Z",
+	"errors": [],
+	"id": "veh-carabineros-sedan-01",
+	"metrics": {
+		"collision_size": [
+			1.7,
+			1.3,
+			4.27
+		],
+		"degenerate_triangles": 0,
+		"dimensions": [
+			2,
+			1.77,
+			4.56
+		],
+		"flipped_triangles": 0,
+		"labels": 7,
+		"materials": 6,
+		"max_texture": 0,
+		"mesh_nodes": 10,
+		"seat_headroom": 1.47,
+		"surfaces": 11,
+		"track": 1.46,
+		"triangles": 4356,
+		"wheelbase": 2.57
+	},
+	"result": "pass",
+	"version": "0.1.0",
+	"warnings": []
+}

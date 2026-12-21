@@ -1,0 +1,12 @@
+# Godot: caché de importación (se regenera sola)
+.godot/
+# Capturas del modo de pruebas (se regeneran con tools/qa/capture.sh)
+screenshots/
+# Referencias del usuario: fotos e imágenes de terceros; no se publican
+referencias/
+art-direction/exploration-01/references/
+# Sistema
+.DS_Store
+*.swp
+art-direction/exploration-01/gallery/img/refs/
+.claude/settings.local.json

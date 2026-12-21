@@ -1,0 +1,45 @@
+{
+	"schema": 1,
+	"id": "chr-salvador-01",
+	"name": "Salvador",
+	"category": "characters",
+	"description": "Salvador: el compañero presidente, el mayor del grupo. Lentes gruesos de marco negro, bigote entrecano, pelo negro peinado hacia atrás con canas, arrugas, terno oscuro cerrado, corbata burdeo y banda presidencial tricolor. 1,70 m. Hecho con el kit de personajes.",
+	"status": "review",
+	"version": "0.2.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/character_kit.gd",
+			"res://scripts/kit/character_heads.gd",
+			"res://scripts/kit/character_props.gd",
+			"res://scripts/kit/character_catalog.gd",
+			"res://scripts/kit/kit_common.gd",
+			"res://scripts/mesh/loft_mesh.gd",
+			"res://scripts/mesh/mesh_kit.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"rig-humanoid-01",
+		"anim-humanoid-locomotion-01"
+	],
+	"systems": [
+		"character-animator",
+		"skeleton"
+	],
+	"tags": [
+		"humano",
+		"politico",
+		"presidente",
+		"banda-presidencial",
+		"lentes"
+	]
+}

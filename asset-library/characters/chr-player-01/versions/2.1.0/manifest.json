@@ -1,0 +1,37 @@
+{
+	"schema": 1,
+	"id": "chr-player-01",
+	"name": "Jugador",
+	"category": "characters",
+	"description": "Personaje del jugador: afro negro grande, ojos ovalados, nariz grande, barba de puntos, polerón gris con puños y capucha, jeans azules y zapatillas blancas con suela. v2: malla única con skinning sobre rig-humanoid-01 (10 superficies), animada con anim-humanoid-locomotion-01.",
+	"status": "deprecated",
+	"version": "2.1.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-20",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01",
+		"rig-humanoid-01"
+	],
+	"systems": [
+		"player-controller",
+		"character-animator",
+		"skeleton"
+	],
+	"tags": [
+		"jugador",
+		"protagonista"
+	],
+	"deprecated_reason": "Reemplazado por Bernardo y Eloísa (dirección de arte 1, Facetado Andino)."
+}

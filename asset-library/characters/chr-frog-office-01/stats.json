@@ -1,0 +1,67 @@
+{
+	"triangles": 2416,
+	"surfaces": 2,
+	"mesh_instances": 2,
+	"dimensions": [
+		0.62,
+		1.61,
+		0.5
+	],
+	"aabb_min": [
+		-0.31,
+		0,
+		-0.18
+	],
+	"aabb_max": [
+		0.31,
+		1.61,
+		0.32
+	],
+	"colors": [
+		"#ffffff"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"bones": [
+		"Root",
+		"Hips",
+		"Spine",
+		"Chest",
+		"Neck",
+		"Head",
+		"LeftUpperArm",
+		"LeftLowerArm",
+		"LeftHand",
+		"RightUpperArm",
+		"RightLowerArm",
+		"RightHand",
+		"LeftUpperLeg",
+		"LeftLowerLeg",
+		"LeftFoot",
+		"RightUpperLeg",
+		"RightLowerLeg",
+		"RightFoot"
+	],
+	"id": "chr-frog-office-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-21T10:35:42Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 1,
+		"dimensions": [
+			0.62,
+			1.61,
+			0.5
+		],
+		"bytes": 627816
+	},
+	"renders": [
+		"renders/front.png",
+		"renders/side.png",
+		"renders/back.png",
+		"renders/three-quarter.png"
+	]
+}

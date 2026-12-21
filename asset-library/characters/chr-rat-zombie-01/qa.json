@@ -1,0 +1,209 @@
+{
+	"checked_at": "2026-12-21T10:36:10Z",
+	"errors": [],
+	"id": "chr-rat-zombie-01",
+	"metrics": {
+		"variants": [
+			{
+				"clips_tested": 49,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.57,
+					1.74,
+					1.25
+				],
+				"flipped_triangles": 0,
+				"height": 1.74,
+				"labels": 0,
+				"materials": 2,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.36,
+				"surfaces": 3,
+				"triangles": 2620
+			},
+			{
+				"clips_tested": 49,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.52,
+					1.56,
+					1.12
+				],
+				"flipped_triangles": 0,
+				"height": 1.56,
+				"labels": 0,
+				"materials": 2,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.22,
+				"surfaces": 3,
+				"triangles": 3672
+			},
+			{
+				"clips_tested": 49,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.59,
+					1.78,
+					1.28
+				],
+				"flipped_triangles": 0,
+				"height": 1.78,
+				"labels": 0,
+				"materials": 2,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.4,
+				"surfaces": 3,
+				"triangles": 3192
+			},
+			{
+				"clips_tested": 49,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.67,
+					1.65,
+					1.18
+				],
+				"flipped_triangles": 0,
+				"height": 1.65,
+				"labels": 0,
+				"materials": 2,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.29,
+				"surfaces": 3,
+				"triangles": 4110
+			},
+			{
+				"clips_tested": 49,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.51,
+					1.56,
+					1.12
+				],
+				"flipped_triangles": 0,
+				"height": 1.56,
+				"labels": 0,
+				"materials": 2,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.22,
+				"surfaces": 3,
+				"triangles": 3412
+			},
+			{
+				"clips_tested": 49,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.58,
+					1.78,
+					1.28
+				],
+				"flipped_triangles": 0,
+				"height": 1.78,
+				"labels": 0,
+				"materials": 2,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.4,
+				"surfaces": 3,
+				"triangles": 2776
+			},
+			{
+				"clips_tested": 49,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.52,
+					1.6,
+					1.15
+				],
+				"flipped_triangles": 0,
+				"height": 1.6,
+				"labels": 0,
+				"materials": 2,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.26,
+				"surfaces": 3,
+				"triangles": 3408
+			},
+			{
+				"clips_tested": 49,
+				"deepest_below_floor": -0.07,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.61,
+					1.87,
+					1.34
+				],
+				"flipped_triangles": 0,
+				"height": 1.87,
+				"labels": 0,
+				"materials": 2,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.47,
+				"surfaces": 3,
+				"triangles": 2616
+			},
+			{
+				"clips_tested": 49,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.69,
+					1.74,
+					1.25
+				],
+				"flipped_triangles": 0,
+				"height": 1.74,
+				"labels": 0,
+				"materials": 2,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.36,
+				"surfaces": 3,
+				"triangles": 3650
+			},
+			{
+				"clips_tested": 49,
+				"deepest_below_floor": -0.06,
+				"degenerate_triangles": 0,
+				"dimensions": [
+					0.52,
+					1.6,
+					1.15
+				],
+				"flipped_triangles": 0,
+				"height": 1.6,
+				"labels": 0,
+				"materials": 2,
+				"max_texture": 0,
+				"mesh_nodes": 2,
+				"seated_height": 1.26,
+				"surfaces": 3,
+				"triangles": 2656
+			}
+		]
+	},
+	"result": "pass",
+	"version": "1.0.0",
+	"warnings": [
+		"variante 0: en run el cuerpo baja 0.06 m bajo el suelo",
+		"variante 2: en run el cuerpo baja 0.06 m bajo el suelo",
+		"variante 5: en run el cuerpo baja 0.06 m bajo el suelo",
+		"variante 7: en run el cuerpo baja 0.07 m bajo el suelo",
+		"variante 7: sentado mide 1.47 m: no cabe en un vehículo (máx. 1.45)",
+		"variante 8: en run el cuerpo baja 0.06 m bajo el suelo"
+	]
+}

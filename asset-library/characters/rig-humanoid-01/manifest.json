@@ -1,0 +1,36 @@
+{
+	"schema": 1,
+	"id": "rig-humanoid-01",
+	"name": "Rig humanoide low poly",
+	"category": "characters",
+	"description": "Esqueleto humanoide compartido (17 huesos con nombres de SkeletonProfileHumanoid), utilidades para fusionar piezas rígidas en una malla con skinning y un maniquí de preview. Mirando a +Z, izquierda = +X.",
+	"status": "review",
+	"version": "0.2.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-20",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [
+		"skeleton",
+		"character-animator"
+	],
+	"tags": [
+		"rig",
+		"esqueleto",
+		"humanoide",
+		"skinning"
+	]
+}

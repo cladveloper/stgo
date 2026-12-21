@@ -1,0 +1,67 @@
+{
+	"triangles": 2962,
+	"surfaces": 2,
+	"mesh_instances": 2,
+	"dimensions": [
+		0.54,
+		1.66,
+		0.49
+	],
+	"aabb_min": [
+		-0.27,
+		0,
+		-0.25
+	],
+	"aabb_max": [
+		0.27,
+		1.66,
+		0.24
+	],
+	"colors": [
+		"#ffffff"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"bones": [
+		"Root",
+		"Hips",
+		"Spine",
+		"Chest",
+		"Neck",
+		"Head",
+		"LeftUpperArm",
+		"LeftLowerArm",
+		"LeftHand",
+		"RightUpperArm",
+		"RightLowerArm",
+		"RightHand",
+		"LeftUpperLeg",
+		"LeftLowerLeg",
+		"LeftFoot",
+		"RightUpperLeg",
+		"RightLowerLeg",
+		"RightFoot"
+	],
+	"id": "chr-sebastian-01",
+	"version": "0.2.0",
+	"exported_at": "2026-12-21T10:35:44Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 1,
+		"dimensions": [
+			0.54,
+			1.66,
+			0.49
+		],
+		"bytes": 775156
+	},
+	"renders": [
+		"renders/front.png",
+		"renders/side.png",
+		"renders/back.png",
+		"renders/three-quarter.png"
+	]
+}

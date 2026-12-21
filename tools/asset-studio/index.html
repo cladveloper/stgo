@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santiago Asset Studio</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="top">
+	<a class="brand" href="#/">
+		<span class="logo">◭</span>
+		<span>Santiago Asset Studio</span>
+	</a>
+	<div class="meta" id="registry-meta"></div>
+</header>
+
+<div id="global-issues" class="global-issues" hidden></div>
+
+<main id="view-list" class="layout">
+	<aside class="filters">
+		<input id="search" type="search" placeholder="Buscar por nombre o ID…" autocomplete="off">
+		<h3>Categoría</h3>
+		<ul id="categories" class="facet"></ul>
+		<h3>Estado</h3>
+		<ul id="statuses" class="facet"></ul>
+		<label class="toggle"><input type="checkbox" id="only-issues"> Solo con problemas</label>
+	</aside>
+	<section>
+		<div class="list-head"><span id="result-count"></span></div>
+		<div id="grid" class="grid"></div>
+	</section>
+</main>
+
+<main id="view-detail" class="detail" hidden></main>
+
+<script src="../../asset-library/registry.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

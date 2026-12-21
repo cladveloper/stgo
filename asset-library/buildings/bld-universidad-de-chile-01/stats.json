@@ -1,0 +1,54 @@
+{
+	"triangles": 7272,
+	"surfaces": 422,
+	"mesh_instances": 422,
+	"dimensions": [
+		76.55,
+		26.6,
+		66.93
+	],
+	"aabb_min": [
+		-38.28,
+		0,
+		-28.65
+	],
+	"aabb_max": [
+		38.28,
+		26.6,
+		38.28
+	],
+	"colors": [
+		"#dcbc5c",
+		"#b39080",
+		"#bda24f",
+		"#ece6d4",
+		"#2f3b42",
+		"#cfb156",
+		"#7a4a2c",
+		"#b9c0c4",
+		"#26272b",
+		"#4b4a42"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 7,
+	"id": "bld-universidad-de-chile-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T10:35:40Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 422,
+		"materials": 10,
+		"dimensions": [
+			76.55,
+			26.6,
+			66.93
+		],
+		"bytes": 1206360
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

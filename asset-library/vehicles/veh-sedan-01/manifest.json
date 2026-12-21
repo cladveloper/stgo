@@ -1,0 +1,37 @@
+{
+	"schema": 1,
+	"id": "veh-sedan-01",
+	"name": "Sedán urbano",
+	"category": "vehicles",
+	"description": "Sedán compacto particular (≈ 4,4 × 1,7 × 1,47 m). Con `taxi` = true usa la ficha del taxi compacto.",
+	"status": "review",
+	"version": "1.0.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/vehicle_kit.gd",
+			"res://scripts/kit/vehicle_catalog.gd",
+			"res://scripts/kit/kit_common.gd",
+			"res://scripts/mesh/loft_mesh.gd",
+			"res://scripts/mesh/mesh_kit.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [],
+	"systems": [
+		"vehicle-controller",
+		"vehicle-physics"
+	],
+	"tags": [
+		"auto",
+		"sedan"
+	]
+}

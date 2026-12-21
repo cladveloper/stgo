@@ -1,0 +1,45 @@
+{
+	"triangles": 24,
+	"surfaces": 2,
+	"mesh_instances": 2,
+	"dimensions": [
+		0.8,
+		1.6,
+		0.14
+	],
+	"aabb_min": [
+		-0.4,
+		0,
+		-0.07
+	],
+	"aabb_max": [
+		0.4,
+		1.6,
+		0.07
+	],
+	"colors": [
+		"#3a3632"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "arch-cross-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-21T10:35:39Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 2,
+		"materials": 1,
+		"dimensions": [
+			0.8,
+			1.6,
+			0.14
+		],
+		"bytes": 5656
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

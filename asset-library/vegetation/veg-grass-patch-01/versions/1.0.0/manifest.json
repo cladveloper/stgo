@@ -1,0 +1,33 @@
+{
+	"schema": 1,
+	"id": "veg-grass-patch-01",
+	"name": "Jardinera de pasto",
+	"category": "vegetation",
+	"description": "Rectángulo bajo de pasto para jardineras de la plaza.",
+	"status": "approved",
+	"version": "1.0.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-20",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [
+		"static-world"
+	],
+	"tags": [
+		"pasto",
+		"jardinera"
+	]
+}

@@ -1,0 +1,33 @@
+{
+	"schema": 1,
+	"id": "chr-player-01",
+	"name": "Jugador",
+	"category": "characters",
+	"description": "Personaje del jugador: afro negro grande, ojos ovalados, nariz grande, barba de puntos, polerón gris, jeans azules y zapatillas blancas. v1: primitivas rígidas con pivotes para animación procedural.",
+	"status": "approved",
+	"version": "1.0.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-20",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [
+		"player-controller"
+	],
+	"tags": [
+		"jugador",
+		"protagonista"
+	]
+}

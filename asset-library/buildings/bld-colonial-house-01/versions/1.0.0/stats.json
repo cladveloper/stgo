@@ -1,0 +1,47 @@
+{
+	"triangles": 188,
+	"surfaces": 16,
+	"mesh_instances": 16,
+	"dimensions": [
+		11,
+		8.9,
+		15
+	],
+	"aabb_min": [
+		-5.5,
+		0,
+		-7.5
+	],
+	"aabb_max": [
+		5.5,
+		8.9,
+		7.5
+	],
+	"colors": [
+		"#de9a48",
+		"#b8603a",
+		"#5a4030"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "bld-colonial-house-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-20T22:34:45Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 16,
+		"materials": 3,
+		"dimensions": [
+			11,
+			8.9,
+			15
+		],
+		"bytes": 41804
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

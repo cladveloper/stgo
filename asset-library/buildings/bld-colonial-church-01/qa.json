@@ -1,0 +1,25 @@
+{
+	"checked_at": "2026-12-21T10:36:07Z",
+	"errors": [],
+	"id": "bld-colonial-church-01",
+	"metrics": {
+		"degenerate_triangles": 56,
+		"dimensions": [
+			26,
+			26.84,
+			34.2
+		],
+		"flipped_triangles": 0,
+		"labels": 0,
+		"materials": 8,
+		"max_texture": 0,
+		"mesh_nodes": 1,
+		"surfaces": 8,
+		"triangles": 2412
+	},
+	"result": "pass",
+	"version": "1.0.0",
+	"warnings": [
+		"56 triángulos degenerados"
+	]
+}

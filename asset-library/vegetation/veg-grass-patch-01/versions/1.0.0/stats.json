@@ -1,0 +1,45 @@
+{
+	"triangles": 12,
+	"surfaces": 1,
+	"mesh_instances": 1,
+	"dimensions": [
+		9,
+		0.12,
+		6
+	],
+	"aabb_min": [
+		-4.5,
+		0,
+		-3
+	],
+	"aabb_max": [
+		4.5,
+		0.12,
+		3
+	],
+	"colors": [
+		"#6e9038"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "veg-grass-patch-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-20T22:34:45Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 1,
+		"dimensions": [
+			9,
+			0.12,
+			6
+		],
+		"bytes": 3036
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

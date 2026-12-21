@@ -1,0 +1,54 @@
+{
+	"triangles": 2356,
+	"surfaces": 94,
+	"mesh_instances": 94,
+	"dimensions": [
+		21.2,
+		127.8,
+		21.2
+	],
+	"aabb_min": [
+		-10.6,
+		0,
+		-10.6
+	],
+	"aabb_max": [
+		10.6,
+		127.8,
+		10.6
+	],
+	"colors": [
+		"#d8d4c8",
+		"#2f3b42",
+		"#a8a194",
+		"#2f63ad",
+		"#ecebe6",
+		"#2b2e35",
+		"#1f5ccc",
+		"#3a5f8f",
+		"#8f9298",
+		"#e0242a"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 2,
+	"id": "bld-entel-tower-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T10:35:40Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 94,
+		"materials": 9,
+		"dimensions": [
+			21.2,
+			127.8,
+			21.2
+		],
+		"bytes": 303164
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

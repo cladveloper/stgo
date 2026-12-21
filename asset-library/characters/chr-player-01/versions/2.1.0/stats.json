@@ -1,0 +1,76 @@
+{
+	"triangles": 2320,
+	"surfaces": 10,
+	"mesh_instances": 1,
+	"dimensions": [
+		1.01,
+		2.43,
+		1.1
+	],
+	"aabb_min": [
+		-0.5,
+		0,
+		-0.63
+	],
+	"aabb_max": [
+		0.5,
+		2.43,
+		0.47
+	],
+	"colors": [
+		"#223085",
+		"#e4e4e0",
+		"#34353a",
+		"#45464b",
+		"#f0c49a",
+		"#e2a87e",
+		"#ffffff",
+		"#111111",
+		"#cf7338",
+		"#1d1c20"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"bones": [
+		"Root",
+		"Hips",
+		"Spine",
+		"Chest",
+		"Neck",
+		"Head",
+		"LeftUpperArm",
+		"LeftLowerArm",
+		"LeftHand",
+		"RightUpperArm",
+		"RightLowerArm",
+		"RightHand",
+		"LeftUpperLeg",
+		"LeftLowerLeg",
+		"LeftFoot",
+		"RightUpperLeg",
+		"RightLowerLeg",
+		"RightFoot"
+	],
+	"id": "chr-player-01",
+	"version": "2.1.0",
+	"exported_at": "2026-12-21T05:24:21Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 1,
+		"materials": 10,
+		"dimensions": [
+			1.01,
+			2.43,
+			1.1
+		],
+		"bytes": 223564
+	},
+	"renders": [
+		"renders/front.png",
+		"renders/side.png",
+		"renders/back.png",
+		"renders/three-quarter.png"
+	]
+}

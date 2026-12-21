@@ -1,0 +1,36 @@
+{
+	"schema": 1,
+	"id": "prop-training-dummy-01",
+	"name": "Muñeco de entrenamiento",
+	"category": "props",
+	"description": "Muñeco de entrenamiento con hurtbox (capa 4) y take_hit(): se balancea como resorte en la dirección del golpe. Objetivo de prueba del combate y referencia del contrato de objetivos.",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-20",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"source/dummy_behavior.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [
+		"combat-target",
+		"collision"
+	],
+	"tags": [
+		"combate",
+		"entrenamiento",
+		"objetivo"
+	]
+}

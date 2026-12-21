@@ -1,0 +1,48 @@
+{
+	"triangles": 3964,
+	"surfaces": 8,
+	"mesh_instances": 7,
+	"dimensions": [
+		1.95,
+		1.79,
+		4.4
+	],
+	"aabb_min": [
+		-0.97,
+		0,
+		-2.26
+	],
+	"aabb_max": [
+		0.98,
+		1.79,
+		2.14
+	],
+	"colors": [
+		"#ffffff",
+		"#293845",
+		"#fff6dc",
+		"#a3161a"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "veh-taxi-old-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T10:35:48Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 7,
+		"materials": 1,
+		"dimensions": [
+			1.95,
+			1.79,
+			4.4
+		],
+		"bytes": 703260
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

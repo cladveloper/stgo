@@ -1,0 +1,264 @@
+{
+	"generated_at": "2026-12-20T21:07:20",
+	"styles": [
+		{
+			"id": "facetado",
+			"name": "Facetado Andino",
+			"characters": {
+				"flaco": {
+					"triangles": 1150,
+					"parts": 28,
+					"materials": 10
+				},
+				"bajita": {
+					"triangles": 1102,
+					"parts": 31,
+					"materials": 11
+				},
+				"rana": {
+					"triangles": 994,
+					"parts": 26,
+					"materials": 9
+				},
+				"mago": {
+					"triangles": 918,
+					"parts": 25,
+					"materials": 10
+				},
+				"ciclope": {
+					"triangles": 1265,
+					"parts": 32,
+					"materials": 7
+				}
+			},
+			"crowd_25": {
+				"gpu_ms": 4.41,
+				"cpu_ms": 1.05,
+				"draw_calls": 711,
+				"primitives": 27147
+			}
+		},
+		{
+			"id": "vinilo",
+			"name": "Vinilo Coleccionable",
+			"characters": {
+				"flaco": {
+					"triangles": 33712,
+					"parts": 42,
+					"materials": 9
+				},
+				"bajita": {
+					"triangles": 31828,
+					"parts": 45,
+					"materials": 10
+				},
+				"rana": {
+					"triangles": 32636,
+					"parts": 42,
+					"materials": 9
+				},
+				"mago": {
+					"triangles": 20044,
+					"parts": 31,
+					"materials": 9
+				},
+				"ciclope": {
+					"triangles": 34920,
+					"parts": 46,
+					"materials": 6
+				}
+			},
+			"crowd_25": {
+				"gpu_ms": 7.97,
+				"cpu_ms": 1.34,
+				"draw_calls": 1031,
+				"primitives": 765702
+			}
+		},
+		{
+			"id": "plastilina",
+			"name": "Plastilina Stop-Motion",
+			"characters": {
+				"flaco": {
+					"triangles": 13368,
+					"parts": 49,
+					"materials": 10
+				},
+				"bajita": {
+					"triangles": 12684,
+					"parts": 52,
+					"materials": 11
+				},
+				"rana": {
+					"triangles": 12500,
+					"parts": 48,
+					"materials": 9
+				},
+				"mago": {
+					"triangles": 8652,
+					"parts": 38,
+					"materials": 10
+				},
+				"ciclope": {
+					"triangles": 14612,
+					"parts": 53,
+					"materials": 7
+				}
+			},
+			"crowd_25": {
+				"gpu_ms": 5.79,
+				"cpu_ms": 1.45,
+				"draw_calls": 1201,
+				"primitives": 309082
+			}
+		},
+		{
+			"id": "tinta",
+			"name": "Tinta Gráfica",
+			"characters": {
+				"flaco": {
+					"triangles": 2346,
+					"parts": 40,
+					"materials": 11
+				},
+				"bajita": {
+					"triangles": 2182,
+					"parts": 43,
+					"materials": 12
+				},
+				"rana": {
+					"triangles": 2108,
+					"parts": 37,
+					"materials": 10
+				},
+				"mago": {
+					"triangles": 1858,
+					"parts": 36,
+					"materials": 11
+				},
+				"ciclope": {
+					"triangles": 2528,
+					"parts": 43,
+					"materials": 8
+				}
+			},
+			"crowd_25": {
+				"gpu_ms": 1.48,
+				"cpu_ms": 1.12,
+				"draw_calls": 996,
+				"primitives": 102962
+			}
+		},
+		{
+			"id": "retablo",
+			"name": "Retablo de Madera",
+			"characters": {
+				"flaco": {
+					"triangles": 3420,
+					"parts": 42,
+					"materials": 12
+				},
+				"bajita": {
+					"triangles": 3216,
+					"parts": 45,
+					"materials": 13
+				},
+				"rana": {
+					"triangles": 3228,
+					"parts": 38,
+					"materials": 10
+				},
+				"mago": {
+					"triangles": 2016,
+					"parts": 30,
+					"materials": 11
+				},
+				"ciclope": {
+					"triangles": 3780,
+					"parts": 43,
+					"materials": 8
+				}
+			},
+			"crowd_25": {
+				"gpu_ms": 2.98,
+				"cpu_ms": 1.03,
+				"draw_calls": 991,
+				"primitives": 78302
+			}
+		},
+		{
+			"id": "sombra",
+			"name": "Sombra Lunar",
+			"characters": {
+				"flaco": {
+					"triangles": 6558,
+					"parts": 44,
+					"materials": 11
+				},
+				"bajita": {
+					"triangles": 6202,
+					"parts": 47,
+					"materials": 12
+				},
+				"rana": {
+					"triangles": 6220,
+					"parts": 42,
+					"materials": 10
+				},
+				"mago": {
+					"triangles": 3974,
+					"parts": 35,
+					"materials": 10
+				},
+				"ciclope": {
+					"triangles": 6876,
+					"parts": 48,
+					"materials": 8
+				}
+			},
+			"crowd_25": {
+				"gpu_ms": 6.6,
+				"cpu_ms": 1.55,
+				"draw_calls": 1081,
+				"primitives": 149152
+			}
+		},
+		{
+			"id": "pincelada",
+			"name": "Pincelada Facetada",
+			"characters": {
+				"flaco": {
+					"triangles": 1640,
+					"parts": 32,
+					"materials": 10
+				},
+				"bajita": {
+					"triangles": 1564,
+					"parts": 35,
+					"materials": 11
+				},
+				"rana": {
+					"triangles": 1456,
+					"parts": 30,
+					"materials": 9
+				},
+				"mago": {
+					"triangles": 825,
+					"parts": 22,
+					"materials": 9
+				},
+				"ciclope": {
+					"triangles": 1601,
+					"parts": 34,
+					"materials": 7
+				}
+			},
+			"crowd_25": {
+				"gpu_ms": 5,
+				"cpu_ms": 1.16,
+				"draw_calls": 766,
+				"primitives": 35432
+			}
+		}
+	]
+}

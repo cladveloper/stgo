@@ -1,0 +1,35 @@
+{
+	"schema": 1,
+	"id": "bld-colonial-house-01",
+	"name": "Casa colonial paramétrica",
+	"category": "buildings",
+	"description": "Volumen con techo de tejas a dos aguas y ventanas en las cuatro caras. Tamaño y color paramétricos; 6 instancias en la plaza.",
+	"status": "approved",
+	"version": "1.0.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-20",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01"
+	],
+	"systems": [
+		"static-world",
+		"collision"
+	],
+	"tags": [
+		"casa",
+		"colonial",
+		"paramétrico"
+	]
+}

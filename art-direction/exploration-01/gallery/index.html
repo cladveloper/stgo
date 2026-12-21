@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universo Visual 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Mesa de dirección de arte: las láminas mandan; el texto acompaña en columnas angostas. */
+:root {
+	--bg: #eceef2;
+	--panel: #f8f9fb;
+	--ink: #16181d;
+	--muted: #5d6472;
+	--line: #d3d7df;
+	--accent: #e09a2a;
+	--on-accent: #1b1406;
+	--display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+	--body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+	--mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+	color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+	:root { --bg: #121419; --panel: #1a1d24; --ink: #e9ebf0; --muted: #9aa1ae; --line: #2c313b; --accent: #f0b04a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.top { padding-block: 36px 18px; border-bottom: 1px solid var(--line); }
+.kicker { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 800 clamp(34px, 5vw, 60px)/1 var(--display); margin: 10px 0 12px; letter-spacing: -.02em; text-wrap: balance; }
+.lede { max-width: 70ch; color: var(--muted); margin: 0; }
+.lede strong { color: var(--ink); }
+
+nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; }
+nav.tabs a { flex: 0 0 auto; text-decoration: none; color: var(--muted); font: 600 14px var(--display); padding: 7px 12px; border-radius: 6px; }
+nav.tabs a:hover { color: var(--ink); }
+nav.tabs a.on { color: var(--on-accent); background: var(--accent); }
+nav.tabs a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.count { font-family: var(--mono); font-size: 12px; margin-left: 4px; }
+
+main { padding-block: 28px 80px; }
+section.view[hidden] { display: none; }
+
+/* Propuesta */
+.prop { padding-block: 26px 40px; border-bottom: 1px solid var(--line); }
+.prop-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+.num { font: 800 64px/0.8 var(--display); color: var(--swatch); -webkit-text-stroke: 1px var(--ink); }
+.prop-head h2 { font: 800 clamp(26px, 3.4vw, 40px)/1.05 var(--display); margin: 0; letter-spacing: -.01em; }
+.thesis { color: var(--muted); margin: 4px 0 0; max-width: 62ch; }
+.stage { position: relative; border-radius: 10px; overflow: hidden; background: var(--swatch); }
+.stage img { width: 100%; aspect-ratio: 1920 / 900; object-fit: cover; }
+.stage .sil { position: absolute; inset: 0; opacity: 0; transition: opacity .25s; }
+.stage.show-sil .sil { opacity: 1; }
+.stage-bar { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.legend { font: 12px var(--mono); color: var(--muted); }
+button { font: 600 13px var(--body); border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 12px; border-radius: 6px; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.faces { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+.faces figure { margin: 0; }
+.faces img { border-radius: 8px; aspect-ratio: 1; object-fit: cover; width: 100%; background: var(--swatch); }
+.faces figcaption, .cell figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 4px; }
+
+.detail { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; margin-top: 22px; }
+dl.spec { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 16px; margin: 0; }
+dl.spec dt { font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+dl.spec dd { margin: 0; max-width: 62ch; }
+.side { display: flex; flex-direction: column; gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card h3 { font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.score { display: grid; grid-template-columns: minmax(0, 1fr) 100px 18px; align-items: center; gap: 10px; font-size: 14px; padding: 3px 0; }
+.pips { display: flex; gap: 3px; }
+.pips i { flex: 1; height: 8px; border-radius: 2px; background: var(--line); }
+.pips i.f { background: var(--ink); }
+.score b { font: 600 13px var(--mono); text-align: right; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.metrics div { font: 12px var(--mono); color: var(--muted); }
+.metrics strong { display: block; font: 600 18px var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.far img { border-radius: 8px; width: 100%; }
+
+.likes { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.likes .label { font: 600 13px var(--display); margin-right: 4px; }
+.likes button.pick { border-color: var(--accent); }
+.likes button.pick.on { background: var(--accent); color: var(--on-accent); }
+
+/* Comparar */
+.arch-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.mode { margin-left: auto; display: flex; gap: 6px; }
+.grid6 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.cell { margin: 0; }
+.cell img { border-radius: 8px; width: 100%; }
+.cell figcaption strong { color: var(--ink); font-family: var(--display); font-size: 14px; }
+.sil-row { margin-bottom: 26px; }
+.sil-row h3 { font: 800 20px var(--display); margin: 0 0 8px; }
+.sil-row img { border-radius: 8px; width: 100%; aspect-ratio: 1920 / 900; object-fit: cover; }
+
+/* Técnica */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+td .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--swatch); margin-right: 8px; border: 1px solid var(--ink); }
+.note { color: var(--muted); max-width: 80ch; font-size: 14px; margin-top: 14px; }
+
+/* Selección */
+.refs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ref { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.ref img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #fff; }
+.ref figcaption { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.ref figcaption strong { font: 600 16px var(--display); }
+.ref .maps { font: 12px var(--mono); color: var(--muted); }
+.choose { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+.choose button { text-align: left; padding: 12px; display: flex; gap: 10px; align-items: center; }
+.choose .sw { width: 22px; height: 22px; border-radius: 4px; background: var(--swatch); border: 1px solid var(--ink); flex: 0 0 auto; }
+textarea { width: 100%; min-height: 150px; font: 15px/1.5 var(--body); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+	.detail { grid-template-columns: 1fr; }
+	.grid6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.choose { grid-template-columns: 1fr; }
+	.refs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	dl.spec { grid-template-columns: 1fr; gap: 2px 0; }
+	dl.spec dd { margin-bottom: 10px; }
+}
+@media (max-width: 520px) {
+	.faces { grid-template-columns: repeat(3, 1fr); }
+	.grid6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .stage .sil { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<div class="kicker">Fase 1 · Exploración de dirección de arte · personajes de prueba</div>
+		<h1>Universo Visual 01</h1>
+		<p class="lede">Siete lenguajes visuales interpretan <strong>los mismos cinco arquetipos</strong>: el hombre alto y flaco, la mujer bajita de cuero y bototos, la rana oficinista, el mago de un ojo y el cíclope gigante. Todo está renderizado en tiempo real en Godot, con el mismo motor del juego. Son estudios de estilo hechos con formas primitivas y shaders, no modelos finales: muestran el lenguaje de cada propuesta, no el acabado de un personaje. La propuesta 7 nace de tus referencias.</p>
+	</div>
+</header>
+
+<nav class="tabs" aria-label="Vistas">
+	<div class="wrap">
+		<a href="#propuestas">Propuestas</a>
+		<a href="#comparar">Mismo personaje, siete estilos</a>
+		<a href="#siluetas">Siluetas</a>
+		<a href="#tecnica">Evaluación técnica</a>
+		<a href="#referencias">Tus referencias</a>
+		<a href="#seleccion">Tu selección <span class="count" id="sel-count"></span></a>
+	</div>
+</nav>
+
+<main class="wrap">
+	<section class="view" id="v-propuestas"></section>
+
+	<section class="view" id="v-comparar" hidden>
+		<div class="arch-picker" id="arch-picker"></div>
+		<div class="grid6" id="compare-grid"></div>
+		<p class="note">Cada retrato usa la cámara, el encuadre y la luz del estilo. Las alturas no son comparables entre retratos; para eso están la alineación de cada propuesta y las siluetas.</p>
+	</section>
+
+	<section class="view" id="v-siluetas" hidden>
+		<p class="note" style="margin-top:0">Silueta frontal de los cinco arquetipos, en la misma cámara ortográfica de la alineación. Si un personaje se reconoce en negro, se va a reconocer en el juego.</p>
+		<div id="sil-list"></div>
+	</section>
+
+	<section class="view" id="v-tecnica" hidden>
+		<div class="table-wrap"><table id="tech-table"></table></div>
+		<p class="note"><strong>Medición:</strong> prueba de multitud con 25 personajes (5 de cada arquetipo) a 1280×720 en una MacBook Air M1, renderer Mobile. Los personajes de prueba no están fusionados (unos 1.000 draw calls por multitud); en producción se fusionan por material, como el jugador actual, así que el CPU baja mucho. El costo de GPU sí refleja cada estilo: la cantidad de polígonos, el shader y los efectos de escena (niebla, glow, sombras).</p>
+		<p class="note"><strong>Puntajes (1–5):</strong> son mi evaluación, apoyada en lo medido y en lo que ya funciona en el proyecto (rig humanoide compartido, skinning rígido, pipeline procedural). No son una recomendación: la decisión es tuya.</p>
+	</section>
+
+	<section class="view" id="v-referencias" hidden>
+		<p class="note" style="margin-top:0">Lo que leo en tus nueve imágenes y con qué propuesta conversa cada una. El hilo común (superficie facetada pintada, ojos gráficos protagonistas, proporciones que cambian según el personaje, paleta terrosa con un acento) dio origen a la propuesta 7.</p>
+		<div class="refs" id="refs"></div>
+		<p class="note"><strong>Lo que tus referencias piden y ninguna propuesta cubre todavía:</strong> el vóxel de la referencia 2 y el realismo estilizado de las referencias 6 a 8 (anatomía casi realista, cuello largo, rostros esculpidos o pintados con planos). Si te interesan, los exploro como propuestas 8 y 9.</p>
+	</section>
+
+	<section class="view" id="v-seleccion" hidden>
+		<p class="note" style="margin-top:0">Elige una propuesta completa, o marca en cada propuesta lo que te gusta («Me gusta…»). El texto de abajo se arma solo: cópialo y pégamelo en el chat, editándolo si quieres.</p>
+		<div class="choose" id="choose"></div>
+		<label for="sel-text" class="kicker">Mensaje para enviar</label>
+		<textarea id="sel-text" spellcheck="false"></textarea>
+		<div class="row">
+			<button id="copy">Copiar texto</button>
+			<button id="clear">Borrar selección</button>
+			<span id="copy-status" class="legend" role="status"></span>
+		</div>
+	</section>
+</main>
+
+<script>
+"use strict";
+const ARCHETYPES = [
+	{ id: "flaco", name: "Hombre alto y flaco" },
+	{ id: "bajita", name: "Mujer bajita, cuero y bototos" },
+	{ id: "rana", name: "Rana oficinista" },
+	{ id: "mago", name: "Mago de un ojo" },
+	{ id: "ciclope", name: "Cíclope gigante" },
+];
+const CRITERIA = ["Facilidad de modelado", "Rendimiento en tiempo real", "Animaciones complejas", "Nuevas especies", "Coherencia visual", "Reutilizar esqueletos", "Lectura a distancia"];
+const ASPECTS = ["anatomía", "proporciones", "materiales", "rostros", "silueta", "iluminación"];
+
+const STYLES = [
+	{
+		id: "facetado", n: 1, name: "Facetado Andino", swatch: "#e2c27a",
+		thesis: "Lo que ya existe en el juego, llevado a los personajes: geometría facetada y color pintado en triángulos, como la ilustración de referencia de la plaza.",
+		direction: "Low poly pintado. Cada cara es plana y el material varía el tono en pinceladas triangulares. Los personajes se leen por bloques de color y por una silueta simple.",
+		influences: "Ilustración low poly de plazas latinoamericanas, Monument Valley, A Short Hike, el propio prototipo actual.",
+		materials: "Un solo shader facetado para todo (piel, ropa, pelo). Sin texturas. La variación de tono por triángulo hace de textura.",
+		proportions: "Cercanas a lo humano con cabeza algo grande (≈ 1/4 de la altura). Piernas largas, extremidades cilíndricas de 6–7 lados.",
+		faces: "Ojos ovalados grandes con pupila, nariz redonda. Expresividad media: legibles, pero con pocas expresiones posibles sin geometría extra.",
+		lighting: "Golden hour del juego: sol cálido bajo, sombras azuladas, ACES. Es la iluminación actual.",
+		pros: "Coherencia total con el mundo existente. Pipeline, rig y animaciones ya funcionan. Muy barato. Cualquier especie se arma con las mismas piezas.",
+		cons: "Es la propuesta menos sorprendente. Los rostros son genéricos y la expresividad tiene techo. Con muchos personajes, el facetado puede volverse monótono.",
+		scores: [5, 4, 4, 4, 5, 5, 4],
+	},
+	{
+		id: "vinilo", n: 2, name: "Vinilo Coleccionable", swatch: "#cdb6ea",
+		thesis: "Figuras de juguete de diseñador: cabezas enormes, cuerpos rechonchos, plástico brillante y colores saturados.",
+		direction: "Graphic 3D blando. Formas redondas y lisas, sin aristas, con proporción chibi de 2,5 cabezas. La personalidad está en la silueta de la cabeza y en el color.",
+		influences: "Designer toys (Kidrobot, Pop Mart), Animal Crossing, Fall Guys, figuras de vinilo japonesas.",
+		materials: "Plástico con clearcoat y rim light: reflejos suaves y bordes iluminados. Colores saturados y aclarados.",
+		proportions: "Cabeza ≈ 40 % de la altura, sin cuello, extremidades cortas y gruesas, manos de mitón, pies de bola. Las alturas se comprimen (el cíclope es enorme igual).",
+		faces: "Ojos de punto negro brillante con un reflejo blanco, sin nariz, boca mínima. Muy tiernos y legibles, pero con un rango emocional acotado.",
+		lighting: "Estudio luminoso: luz principal suave, contraluz frío, fondo pastel claro. Look de catálogo de juguetes.",
+		pros: "Lectura perfecta a cualquier distancia. Inventar especies es trivial (una forma y rasgos). Muy carismático y comercial.",
+		cons: "Choca con el mundo facetado actual: habría que rehacer el entorno. Las extremidades cortas limitan poses (no alcanzan la cabeza, cuesta sostener objetos). Formas lisas necesitan muchos polígonos (el más pesado medido).",
+		scores: [4, 3, 3, 5, 4, 3, 5],
+	},
+	{
+		id: "plastilina", n: 3, name: "Plastilina Stop-Motion", swatch: "#a9c26a",
+		thesis: "Personajes modelados a mano: superficies abolladas, huellas, asimetrías y un set de maqueta.",
+		direction: "Artesanal e imperfecto. Cada pieza tiene un leve giro aleatorio y la superficie se deforma con ruido, como plastilina amasada. Formas de frijol, manos con dedos gordos.",
+		influences: "Aardman (Wallace & Gromit), Laika en clave luminosa, Harold Halibut, Clay Fighter.",
+		materials: "Shader de plastilina: desplazamiento por ruido, moteado de color y huellas finas. Mate, sin brillo.",
+		proportions: "Chatos y robustos: cabeza ≈ 30 %, piernas cortas, torsos de huevo, manos y pies grandes.",
+		faces: "Ojos de botón (disco blanco y pupila), uno un poco más grande que el otro. Nariz de bolita. Expresivos y cálidos; invitan a deformar la boca.",
+		lighting: "Luz cálida de estudio de animación con relleno frío, sobre un tapete verde de fieltro y fondo de cartón.",
+		pros: "Personalidad inmediata y una identidad muy reconocible. La imperfección disimula los límites del modelado. Squash & stretch natural.",
+		cons: "El ruido y la superficie piden muchos polígonos y desplazamiento por vértice. El detalle se pierde a distancia. La animación “a 12 cuadros” es parte del look, y puede chocar con un control de movimiento fluido.",
+		scores: [3, 3, 3, 4, 4, 4, 3],
+	},
+	{
+		id: "tinta", n: 4, name: "Tinta Gráfica", swatch: "#efe4c8",
+		thesis: "Cómic en 3D: contorno de tinta, color plano en tres bandas y achurado en la sombra. Anatomías exageradas y angulosas.",
+		direction: "Graphic 3D + diseño exagerado. Torsos en cuña, hombros anchos, extremidades cónicas, manos y pies grandes, cabezas pequeñas con mentón en punta.",
+		influences: "Ilustración de cómic europeo, Hi-Fi Rush, Borderlands, Genndy Tartakovsky (Primal, Samurai Jack).",
+		materials: "Sin iluminación del motor: color plano con 3 tonos según una luz fija y achurado diagonal en sombra. Contorno por casco invertido.",
+		proportions: "Cabeza ≈ 17 % (pequeña), piernas largas (50 %), hombros 1,5× la cintura, manos y pies 1,5× más grandes.",
+		faces: "Ojos de almendra con pupila vertical y cejas gruesas en ángulo. Nariz triangular. Muy expresivos con poco: la ceja cambia toda la emoción.",
+		lighting: "Papel crema, sombra de contacto plana y tinta violeta. La luz es parte del dibujo, no de la escena.",
+		pros: "El más barato medido (1,5 ms de GPU con 25 personajes). Siluetas fuertes y la mejor variedad anatómica. El contorno unifica especies muy distintas.",
+		cons: "Exige rehacer el mundo en el mismo lenguaje de tinta. El achurado en pantalla puede “nadar” en movimiento. Las extremidades finas y cónicas complican la deformación en codos y rodillas.",
+		scores: [4, 5, 4, 5, 4, 4, 4],
+	},
+	{
+		id: "retablo", n: 5, name: "Retablo de Madera", swatch: "#8a5a36",
+		thesis: "Marionetas talladas y pintadas a mano, articuladas con bolas de madera, sobre un escenario iluminado por un foco.",
+		direction: "Artesanía popular latinoamericana. Piezas talladas separadas, articulaciones visibles, cabezas de bloque, caras pintadas con mejillas sonrosadas.",
+		influences: "Retablos ayacuchanos, juguetes de madera de Talagante, Pinocho de Guillermo del Toro, marionetas checas.",
+		materials: "Shader de madera: la veta sigue el eje de cada pieza. La pintura deja ver la veta y las partes sin pintar la muestran completa.",
+		proportions: "Casi humanas (cabeza ≈ 24 %), cuerpos de bloque, extremidades segmentadas con bolas en hombros, codos, caderas y rodillas.",
+		faces: "Pintadas sobre una superficie plana: ojos de disco, cejas de una línea, mejillas rosadas. Para cambiar la expresión se cambia la pintura (texturas o calcomanías intercambiables).",
+		lighting: "Teatro: foco cálido cenital, fondo oscuro y una luz de recorte anaranjada. Muy cinematográfico.",
+		pros: "Encaja perfecto con el skinning rígido y el rig actuales (cada pieza = un hueso). Identidad cultural propia, muy ligada a Santiago. Barato (3 ms).",
+		cons: "Expresiones limitadas por la cara pintada. La paleta de maderas tiende a lo monocromo y a distancia los personajes se confunden. La rigidez de marioneta puede sentirse torpe si la animación no la aprovecha.",
+		scores: [5, 4, 5, 4, 5, 5, 3],
+	},
+	{
+		id: "sombra", n: 6, name: "Sombra Lunar", swatch: "#3a4670",
+		thesis: "Universo extraño y nocturno: cuerpos espigados, manos enormes de dedos largos, pies diminutos y ojos que brillan.",
+		direction: "Dark whimsical. Anatomías alargadas al extremo, articulaciones nudosas, torsos jorobados, cabezas ovaladas. Humor inquietante.",
+		influences: "Tim Burton, Laika (Coraline), Little Nightmares, Don't Starve, ilustración de Edward Gorey.",
+		materials: "Superficies mate y desaturadas con fuerte luz de borde fría; los ojos y los acentos emiten luz.",
+		proportions: "Piernas ≈ 54 % y brazos larguísimos, extremidades muy finas, manos 1,7× y pies 0,6×. Más altos que el resto.",
+		faces: "Cuencas oscuras con una pupila luminosa (de tamaño distinto en cada ojo) y nariz larga en punta. Muy atmosféricos; la expresión vive en la pose y en la luz.",
+		lighting: "Noche de luna: luz azul, contraluz frío, niebla de profundidad y glow en los ojos.",
+		pros: "La propuesta con más carácter y la que más invita a inventar especies raras. Los ojos luminosos se leen muy bien de noche.",
+		cons: "Depende de la noche: choca con el golden hour de Santiago. Niebla y glow la vuelven cara (6,7 ms). Las proporciones extremas no calzan con el rig humanoide actual (requieren otro perfil de esqueleto).",
+		scores: [4, 3, 4, 5, 4, 3, 4],
+	},
+	{
+		id: "pincelada", n: 7, name: "Pincelada Facetada", swatch: "#b98b5e",
+		thesis: "Nace de tus referencias: el facetado del mundo, pero pintado con pinceladas chicas, con ojos grandes de anillo de tinta y proporciones que cambian según el personaje.",
+		direction: "Low poly pictórico. Los planos se rompen en pinceladas de tono, como en Sard.mov y la chica monstruo. Los humanos son esbeltos y de cuello largo, y las criaturas, rechonchas. Los ojos son el foco: grandes, con anillo de tinta y brillo.",
+		influences: "Tus referencias: chica monstruo oficinista, rana caballero, chica con laptop, criatura encapuchada, mago de sombrero, retratos de Sard.mov.",
+		materials: "El mismo shader facetado del juego con celdas 4 veces más chicas y más variación: se lee como pincelada. Mate. Solo los ojos mágicos emiten luz.",
+		proportions: "Cabeza grande (≈ 30 %), cuello largo en los humanos, extremidades finas, manos y botas grandes. Las criaturas ganan volumen y bajan el centro de gravedad.",
+		faces: "Ojos grandes con anillo de tinta, pupila y brillo. El mago no tiene rostro: una sombra bajo el sombrero con un ojo de gato luminoso. Expresividad alta concentrada en los ojos.",
+		lighting: "Estudio pizarra: luz cálida principal, contraluz frío y pedestal claro, como el mago de sombrero. En el juego, convive con el golden hour.",
+		pros: "Coherente con el mundo facetado actual sin rehacerlo, pero con mucha más personalidad. Usa el pipeline, el shader y el rig que ya existen. Los ojos con anillo se leen muy bien a distancia.",
+		cons: "La pincelada fina puede vibrar en movimiento o a baja resolución (hay que ajustar el tamaño de celda por distancia). Exige más diseño por personaje. Los rostros sin boca dibujada tienen un rango de emociones acotado.",
+		scores: [4, 4, 4, 5, 5, 4, 5],
+	},
+];
+
+const REFS = [
+	{ t: "Criatura encapuchada", d: "Low poly plano, capucha que oculta el rostro, un ojo de gato gigante y luminoso, garras enormes y tela rasgada.", m: "→ 6 (ojo luminoso), 7 (mago sin rostro)" },
+	{ t: "Chica vóxel", d: "Vóxel o pixel art en 3D, vista isométrica, colores planos con sombra dura.", m: "→ ninguna (dirección aparte)" },
+	{ t: "Rana caballero", d: "Cabeza ancha y chata, ojos saltones amarillos, cuerpo rechoncho y textura pintada a mano.", m: "→ 2 y 3 (proporción), 7 (superficie)" },
+	{ t: "Chica monstruo oficinista", d: "Facetado con sombreado pintado, línea de tinta en ojos y cejas, ojos grandes con pupila de cruz, cuernos, camisa y corbata.", m: "→ 1 + 4, 7" },
+	{ t: "Chica con laptop", d: "Chibi facetado, textura pixelada, anteojos gigantes con contorno, cuello de tortuga.", m: "→ 2 (proporción), 7" },
+	{ t: "Retrato de rizos", d: "Realismo estilizado tipo escultura: cuello muy largo, mandíbula angulosa, rizos esculpidos y piel mate.", m: "→ 3 (material), 4 (anatomía alargada); realismo estilizado sin cubrir" },
+	{ t: "Sard.mov · espejo", d: "Pintura en planos de color, proporciones casi realistas, luz cinematográfica y tono melancólico.", m: "→ 1 llevado a lo pictórico, 7" },
+	{ t: "Sard.mov · metro", d: "Los mismos planos pintados, con un acento de color fuerte (la capucha roja) sobre un entorno frío.", m: "→ 7 (acento sobre paleta contenida)" },
+	{ t: "Mago de sombrero", d: "Low poly plano, rostro en sombra con ojos verdes luminosos, sombrero de ala enorme, piernas largas y capa angulosa.", m: "→ 6 + 7 (mago sin rostro)" },
+];
+
+const METRICS = {
+	facetado: { tris: 1086, gpu: 4.41 },
+	vinilo: { tris: 30628, gpu: 7.97 },
+	plastilina: { tris: 12363, gpu: 5.79 },
+	tinta: { tris: 2204, gpu: 1.48 },
+	retablo: { tris: 3132, gpu: 2.98 },
+	sombra: { tris: 5966, gpu: 6.6 },
+	pincelada: { tris: 1417, gpu: 5 },
+};
+
+// --- Estado de la selección (solo en este navegador) ---------------------------
+const KEY = "universo-visual-01";
+let state = { chosen: null, likes: {} };
+try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) state = saved; } catch (e) { /* sin almacenamiento */ }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* sin almacenamiento */ } }
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const img = (st, file) => `img/${st}/${file}`;
+
+// --- Propuestas ------------------------------------------------------------------
+function renderProposals() {
+	$("#v-propuestas").innerHTML = STYLES.map((s) => {
+		const m = METRICS[s.id];
+		const scores = CRITERIA.map((c, i) => `<div class="score"><span>${c}</span>
+			<span class="pips">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= s.scores[i] ? "f" : ""}"></i>`).join("")}</span><b>${s.scores[i]}</b></div>`).join("");
+		const likes = ASPECTS.map((a) => `<button class="pick" data-style="${s.id}" data-aspect="${a}" aria-pressed="false">${a}</button>`).join("");
+		return `<article class="prop" style="--swatch:${s.swatch}" id="p-${s.id}">
+			<div class="prop-head"><span class="num">${s.n}</span><div><h2>${esc(s.name)}</h2><p class="thesis">${esc(s.thesis)}</p></div></div>
+			<div class="stage" id="stage-${s.id}">
+				<img loading="lazy" src="${img(s.id, "lineup.jpg")}" alt="Los cinco arquetipos en el estilo ${esc(s.name)}">
+				<img class="sil" loading="lazy" src="${img(s.id, "silhouettes.jpg")}" alt="Siluetas de los cinco arquetipos en el estilo ${esc(s.name)}">
+			</div>
+			<div class="stage-bar"><span class="legend">Alineación ortográfica · flaco · bajita · rana · mago · cíclope</span>
+				<button data-toggle="${s.id}" aria-pressed="false">Ver silueta</button></div>
+			<div class="faces">${ARCHETYPES.map((a) => `<figure><img loading="lazy" src="${img(s.id, "f-" + a.id + ".jpg")}" alt="Rostro: ${esc(a.name)}"><figcaption>${esc(a.name)}</figcaption></figure>`).join("")}</div>
+			<div class="detail">
+				<dl class="spec">
+					<dt>Dirección</dt><dd>${esc(s.direction)}</dd>
+					<dt>Influencias</dt><dd>${esc(s.influences)}</dd>
+					<dt>Materiales</dt><dd>${esc(s.materials)}</dd>
+					<dt>Proporciones</dt><dd>${esc(s.proportions)}</dd>
+					<dt>Rostros</dt><dd>${esc(s.faces)}</dd>
+					<dt>Luz y render</dt><dd>${esc(s.lighting)}</dd>
+					<dt>Ventajas</dt><dd>${esc(s.pros)}</dd>
+					<dt>Limitaciones</dt><dd>${esc(s.cons)}</dd>
+				</dl>
+				<div class="side">
+					<div class="card"><h3>Evaluación técnica</h3>${scores}
+						<div class="metrics">
+							<div><strong>${m.tris.toLocaleString("es-CL")}</strong>triáng./personaje</div>
+							<div><strong>${m.gpu.toFixed(1)} ms</strong>GPU · 25 personajes</div>
+							<div><strong>${(s.scores.reduce((a, b) => a + b, 0) / s.scores.length).toFixed(1)}</strong>promedio</div>
+						</div></div>
+					<figure class="card far" style="margin:0"><h3>A distancia de juego (~11 m)</h3><img loading="lazy" src="${img(s.id, "far.jpg")}" alt="Vista a distancia de juego"></figure>
+				</div>
+			</div>
+			<div class="likes"><span class="label">Me gusta de esta propuesta:</span>${likes}</div>
+		</article>`;
+	}).join("");
+	document.querySelectorAll("[data-toggle]").forEach((b) => b.addEventListener("click", () => {
+		const st = $("#stage-" + b.dataset.toggle);
+		const on = st.classList.toggle("show-sil");
+		b.classList.toggle("on", on);
+		b.setAttribute("aria-pressed", on);
+		b.textContent = on ? "Ver color" : "Ver silueta";
+	}));
+	document.querySelectorAll(".pick").forEach((b) => b.addEventListener("click", () => {
+		const list = state.likes[b.dataset.style] || [];
+		const i = list.indexOf(b.dataset.aspect);
+		if (i >= 0) list.splice(i, 1); else list.push(b.dataset.aspect);
+		state.likes[b.dataset.style] = list;
+		save();
+		syncSelection();
+	}));
+}
+
+// --- Comparar ---------------------------------------------------------------------
+let currentArch = "rana";
+let compareMode = "p";
+function renderCompare() {
+	$("#arch-picker").innerHTML = ARCHETYPES.map((a) => `<button data-arch="${a.id}" class="${a.id === currentArch ? "on" : ""}">${esc(a.name)}</button>`).join("")
+		+ `<span class="mode"><button data-mode="p" class="${compareMode === "p" ? "on" : ""}">Cuerpo</button><button data-mode="f" class="${compareMode === "f" ? "on" : ""}">Rostro</button></span>`;
+	$("#compare-grid").innerHTML = STYLES.map((s) => `<figure class="cell" style="--swatch:${s.swatch}">
+		<img loading="lazy" src="${img(s.id, compareMode + "-" + currentArch + ".jpg")}" alt="${esc(s.name)}">
+		<figcaption><strong>${s.n} · ${esc(s.name)}</strong></figcaption></figure>`).join("");
+	document.querySelectorAll("[data-arch]").forEach((b) => b.addEventListener("click", () => { currentArch = b.dataset.arch; renderCompare(); }));
+	document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { compareMode = b.dataset.mode; renderCompare(); }));
+}
+
+function renderSilhouettes() {
+	$("#sil-list").innerHTML = STYLES.map((s) => `<div class="sil-row"><h3>${s.n} · ${esc(s.name)}</h3>
+		<img loading="lazy" src="${img(s.id, "silhouettes.jpg")}" alt="Siluetas ${esc(s.name)}"></div>`).join("");
+}
+
+function renderTech() {
+	const head = `<tr><th>Propuesta</th>${CRITERIA.map((c) => `<th>${c}</th>`).join("")}<th>Prom.</th><th>Triáng./pj</th><th>GPU 25 pj</th></tr>`;
+	const rows = STYLES.map((s) => `<tr style="--swatch:${s.swatch}"><td><span class="dot"></span>${s.n} · ${esc(s.name)}</td>
+		${s.scores.map((v) => `<td class="n">${v}</td>`).join("")}
+		<td class="n"><strong>${(s.scores.reduce((a, b) => a + b, 0) / s.scores.length).toFixed(1)}</strong></td>
+		<td class="n">${METRICS[s.id].tris.toLocaleString("es-CL")}</td><td class="n">${METRICS[s.id].gpu.toFixed(2)} ms</td></tr>`).join("");
+	$("#tech-table").innerHTML = `<thead>${head}</thead><tbody>${rows}</tbody>`;
+}
+
+function renderRefs() {
+	$("#refs").innerHTML = REFS.map((r, i) => `<figure class="ref"><img loading="lazy" src="img/refs/ref-0${i + 1}.jpg" alt="Referencia ${i + 1}: ${esc(r.t)}">
+		<figcaption><strong>${i + 1} · ${esc(r.t)}</strong><span>${esc(r.d)}</span><span class="maps">${esc(r.m)}</span></figcaption></figure>`).join("");
+}
+
+// --- Selección ------------------------------------------------------------------------
+function renderChoose() {
+	$("#choose").innerHTML = STYLES.map((s) => `<button data-choose="${s.id}" style="--swatch:${s.swatch}" aria-pressed="false"><span class="sw"></span>${s.n} · ${esc(s.name)}</button>`).join("");
+	document.querySelectorAll("[data-choose]").forEach((b) => b.addEventListener("click", () => {
+		state.chosen = state.chosen === b.dataset.choose ? null : b.dataset.choose;
+		save();
+		syncSelection();
+	}));
+}
+
+function message() {
+	const lines = [];
+	const byId = Object.fromEntries(STYLES.map((s) => [s.id, s]));
+	if (state.chosen) lines.push(`Elijo la propuesta ${byId[state.chosen].n} (${byId[state.chosen].name}) como base.`);
+	for (const s of STYLES) {
+		const list = state.likes[s.id] || [];
+		if (list.length) lines.push(`Me gusta ${list.map((a) => "la " + a).join(", ").replace(/la (materiales|rostros)/g, "los $1")} de la propuesta ${s.n} (${s.name}).`);
+	}
+	return lines.join("\n");
+}
+
+function syncSelection() {
+	document.querySelectorAll(".pick").forEach((b) => {
+		const on = (state.likes[b.dataset.style] || []).includes(b.dataset.aspect);
+		b.classList.toggle("on", on);
+		b.setAttribute("aria-pressed", on);
+	});
+	document.querySelectorAll("[data-choose]").forEach((b) => {
+		const on = state.chosen === b.dataset.choose;
+		b.classList.toggle("on", on);
+		b.setAttribute("aria-pressed", on);
+	});
+	const n = (state.chosen ? 1 : 0) + Object.values(state.likes).reduce((a, l) => a + l.length, 0);
+	$("#sel-count").textContent = n ? `(${n})` : "";
+	$("#sel-text").value = message() || "Todavía no marcaste nada. Usa «Me gusta…» en cada propuesta o elige una arriba.";
+}
+
+$("#copy").addEventListener("click", () => {
+	const text = $("#sel-text").value;
+	const done = () => { $("#copy-status").textContent = "Copiado. Pégalo en el chat."; };
+	if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { $("#sel-text").select(); $("#copy-status").textContent = "Selecciona y copia con Cmd+C."; });
+	else { $("#sel-text").select(); $("#copy-status").textContent = "Selecciona y copia con Cmd+C."; }
+});
+$("#clear").addEventListener("click", () => { state = { chosen: null, likes: {} }; save(); syncSelection(); });
+
+// --- Vistas ----------------------------------------------------------------------------
+const VIEWS = ["propuestas", "comparar", "siluetas", "tecnica", "referencias", "seleccion"];
+function route() {
+	const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "propuestas";
+	VIEWS.forEach((id) => { $("#v-" + id).hidden = id !== v; });
+	document.querySelectorAll("nav.tabs a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + v));
+}
+
+renderProposals();
+renderCompare();
+renderSilhouettes();
+renderTech();
+renderRefs();
+renderChoose();
+syncSelection();
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

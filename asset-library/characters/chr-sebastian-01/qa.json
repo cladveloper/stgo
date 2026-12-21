@@ -1,0 +1,29 @@
+{
+	"checked_at": "2026-12-21T10:36:10Z",
+	"errors": [],
+	"id": "chr-sebastian-01",
+	"metrics": {
+		"clips_tested": 49,
+		"deepest_below_floor": -0.06,
+		"degenerate_triangles": 0,
+		"dimensions": [
+			0.54,
+			1.66,
+			0.49
+		],
+		"flipped_triangles": 0,
+		"height": 1.66,
+		"labels": 0,
+		"materials": 1,
+		"max_texture": 0,
+		"mesh_nodes": 2,
+		"seated_height": 1.31,
+		"surfaces": 2,
+		"triangles": 2962
+	},
+	"result": "pass",
+	"version": "0.2.0",
+	"warnings": [
+		"en run el cuerpo baja 0.06 m bajo el suelo"
+	]
+}

@@ -1,0 +1,23 @@
+{
+	"checked_at": "2026-12-21T10:36:10Z",
+	"errors": [],
+	"id": "veg-palm-01",
+	"metrics": {
+		"degenerate_triangles": 0,
+		"dimensions": [
+			7.66,
+			11.47,
+			7.91
+		],
+		"flipped_triangles": 0,
+		"labels": 0,
+		"materials": 3,
+		"max_texture": 0,
+		"mesh_nodes": 1,
+		"surfaces": 3,
+		"triangles": 304
+	},
+	"result": "pass",
+	"version": "1.0.0",
+	"warnings": []
+}

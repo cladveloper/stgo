@@ -1,0 +1,29 @@
+{
+	"checked_at": "2026-12-21T10:36:10Z",
+	"errors": [],
+	"id": "chr-salvador-01",
+	"metrics": {
+		"clips_tested": 49,
+		"deepest_below_floor": -0.06,
+		"degenerate_triangles": 0,
+		"dimensions": [
+			0.54,
+			1.71,
+			0.48
+		],
+		"flipped_triangles": 0,
+		"height": 1.71,
+		"labels": 0,
+		"materials": 1,
+		"max_texture": 0,
+		"mesh_nodes": 2,
+		"seated_height": 1.35,
+		"surfaces": 2,
+		"triangles": 3918
+	},
+	"result": "pass",
+	"version": "0.2.0",
+	"warnings": [
+		"en run el cuerpo baja 0.06 m bajo el suelo"
+	]
+}

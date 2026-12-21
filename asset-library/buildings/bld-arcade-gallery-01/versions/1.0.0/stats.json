@@ -1,0 +1,47 @@
+{
+	"triangles": 684,
+	"surfaces": 34,
+	"mesh_instances": 34,
+	"dimensions": [
+		29,
+		8.6,
+		11
+	],
+	"aabb_min": [
+		-14.5,
+		0,
+		-5
+	],
+	"aabb_max": [
+		14.5,
+		8.6,
+		6
+	],
+	"colors": [
+		"#e9dcbc",
+		"#b8603a",
+		"#8a5a3a"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 12,
+	"id": "bld-arcade-gallery-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-20T22:34:44Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 34,
+		"materials": 3,
+		"dimensions": [
+			29,
+			8.6,
+			11
+		],
+		"bytes": 102636
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

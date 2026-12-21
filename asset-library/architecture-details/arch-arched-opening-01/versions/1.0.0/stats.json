@@ -1,0 +1,45 @@
+{
+	"triangles": 52,
+	"surfaces": 2,
+	"mesh_instances": 2,
+	"dimensions": [
+		1.4,
+		3.6,
+		0.25
+	],
+	"aabb_min": [
+		-0.7,
+		0,
+		-0.13
+	],
+	"aabb_max": [
+		0.7,
+		3.6,
+		0.13
+	],
+	"colors": [
+		"#2f3b42"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "arch-arched-opening-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-20T22:34:44Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 2,
+		"materials": 1,
+		"dimensions": [
+			1.4,
+			3.6,
+			0.25
+		],
+		"bytes": 6948
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

@@ -1,0 +1,2 @@
+Listo para revisar: frente, perfil y caminando (animación Walking_A de KayKit).
+9 draw calls, 4.394 triángulos, ~1,6 m. No está integrado al juego todavía.

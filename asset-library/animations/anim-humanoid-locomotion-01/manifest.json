@@ -1,0 +1,35 @@
+{
+	"schema": 1,
+	"id": "anim-humanoid-locomotion-01",
+	"name": "Locomoción y combate humanoide",
+	"category": "animations",
+	"description": "Set de locomoción y combate para rig-humanoid-01 (23 clips): locomoción, agachado, deslizamiento, esquiva, tres aterrizajes contextuales, doble salto con mortal y diez ataques/reacciones. Poses por hueso con interpolación cúbica; se exporta como AnimationLibrary (animations.tres).",
+	"status": "review",
+	"version": "0.2.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-20",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/character/character_animator.gd"
+		]
+	},
+	"export": {
+		"model": "",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"rig-humanoid-01"
+	],
+	"systems": [
+		"character-animator",
+		"animation-player"
+	],
+	"tags": [
+		"animación",
+		"locomoción"
+	]
+}

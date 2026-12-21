@@ -1,0 +1,47 @@
+{
+	"triangles": 138,
+	"surfaces": 3,
+	"mesh_instances": 3,
+	"dimensions": [
+		4.15,
+		6.8,
+		3.98
+	],
+	"aabb_min": [
+		-2.04,
+		0,
+		-1.89
+	],
+	"aabb_max": [
+		2.11,
+		6.8,
+		2.09
+	],
+	"colors": [
+		"#6e5236",
+		"#4f7d2f",
+		"#3f6a26"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 1,
+	"id": "veg-tree-round-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-20T22:34:46Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 3,
+		"materials": 3,
+		"dimensions": [
+			4.15,
+			6.8,
+			3.98
+		],
+		"bytes": 11324
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

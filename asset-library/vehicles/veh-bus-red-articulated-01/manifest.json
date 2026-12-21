@@ -1,0 +1,39 @@
+{
+	"schema": 1,
+	"id": "veh-bus-red-articulated-01",
+	"name": "Bus Red articulado",
+	"category": "vehicles",
+	"description": "Bus Red articulado de 18 m: dos cuerpos unidos por fuelle, tres ejes, cuatro puertas, letrero de recorrido (`route` 0–5).",
+	"status": "review",
+	"version": "0.1.0",
+	"created": "2026-12-21",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/vehicle_kit.gd",
+			"res://scripts/kit/vehicle_catalog.gd",
+			"res://scripts/kit/kit_common.gd",
+			"res://scripts/mesh/loft_mesh.gd",
+			"res://scripts/mesh/mesh_kit.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [],
+	"systems": [
+		"vehicle-controller",
+		"vehicle-physics"
+	],
+	"tags": [
+		"bus",
+		"red",
+		"articulado",
+		"transporte-publico"
+	]
+}

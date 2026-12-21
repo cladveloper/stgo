@@ -1,0 +1,37 @@
+{
+	"schema": 1,
+	"id": "arch-bell-tower-01",
+	"name": "Torre campanario colonial",
+	"category": "architecture-details",
+	"description": "Torre de 16 m con campanario de cuatro arcos, tambor, cúpula, linterna y cruz (~26 m en total). Incluye colisión del cuerpo.",
+	"status": "approved",
+	"version": "1.0.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-20",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"mat-lowpoly-faceted-01",
+		"arch-arched-opening-01",
+		"arch-cross-01"
+	],
+	"systems": [
+		"static-world",
+		"collision"
+	],
+	"tags": [
+		"torre",
+		"campanario",
+		"cúpula"
+	]
+}

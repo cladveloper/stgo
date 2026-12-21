@@ -1,0 +1,44 @@
+{
+	"schema": 1,
+	"id": "chr-bernardo-01",
+	"name": "Bernardo",
+	"category": "characters",
+	"description": "Bernardo (protagonista jugable): polerón rojo oscuro con la capucha puesta, bolsillo canguro y cordones, pantalón negro ajustado, zapatillas oscuras, pelo castaño desordenado, párpados caídos y media sonrisa. Hecho con el kit de personajes.",
+	"status": "review",
+	"version": "1.1.0",
+	"created": "2026-12-20",
+	"modified": "2026-12-21",
+	"source": {
+		"type": "procedural-gdscript",
+		"entry": "source/generator.gd",
+		"files": [
+			"source/generator.gd",
+			"res://scripts/kit/character_kit.gd",
+			"res://scripts/kit/character_heads.gd",
+			"res://scripts/kit/character_props.gd",
+			"res://scripts/kit/character_catalog.gd",
+			"res://scripts/kit/kit_common.gd",
+			"res://scripts/mesh/loft_mesh.gd",
+			"res://scripts/mesh/mesh_kit.gd"
+		]
+	},
+	"export": {
+		"model": "model.glb",
+		"preview": "preview.png",
+		"params": {}
+	},
+	"dependencies": [
+		"rig-humanoid-01",
+		"anim-humanoid-locomotion-01"
+	],
+	"systems": [
+		"player-controller",
+		"character-animator",
+		"skeleton"
+	],
+	"tags": [
+		"jugable",
+		"protagonista",
+		"humano"
+	]
+}

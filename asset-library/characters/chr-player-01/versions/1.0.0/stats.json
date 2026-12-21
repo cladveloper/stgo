@@ -1,0 +1,56 @@
+{
+	"triangles": 1250,
+	"surfaces": 33,
+	"mesh_instances": 33,
+	"dimensions": [
+		1.01,
+		2.42,
+		1.07
+	],
+	"aabb_min": [
+		-0.5,
+		0.01,
+		-0.6
+	],
+	"aabb_max": [
+		0.5,
+		2.43,
+		0.47
+	],
+	"colors": [
+		"#223085",
+		"#e4e4e0",
+		"#45464b",
+		"#f0c49a",
+		"#e2a87e",
+		"#ffffff",
+		"#111111",
+		"#6a3020",
+		"#cf7338",
+		"#1d1c20"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 0,
+	"id": "chr-player-01",
+	"version": "1.0.0",
+	"exported_at": "2026-12-20T22:34:45Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 33,
+		"materials": 10,
+		"dimensions": [
+			1.01,
+			2.42,
+			1.07
+		],
+		"bytes": 112604
+	},
+	"renders": [
+		"renders/front.png",
+		"renders/side.png",
+		"renders/back.png",
+		"renders/three-quarter.png"
+	]
+}

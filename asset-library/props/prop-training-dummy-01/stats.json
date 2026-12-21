@@ -1,0 +1,48 @@
+{
+	"triangles": 342,
+	"surfaces": 9,
+	"mesh_instances": 9,
+	"dimensions": [
+		1.2,
+		1.88,
+		0.96
+	],
+	"aabb_min": [
+		-0.6,
+		0,
+		-0.48
+	],
+	"aabb_max": [
+		0.6,
+		1.88,
+		0.48
+	],
+	"colors": [
+		"#7a5c3c",
+		"#a8473a",
+		"#5b3824",
+		"#d9b77a"
+	],
+	"material": "mat-lowpoly-faceted-01",
+	"collision_bodies": 2,
+	"id": "prop-training-dummy-01",
+	"version": "0.1.0",
+	"exported_at": "2026-12-21T10:35:44Z",
+	"exporter": "Godot 4.3-stable (official)",
+	"godot_import": {
+		"ok": true,
+		"size_matches_source": true,
+		"meshes": 9,
+		"materials": 4,
+		"dimensions": [
+			1.2,
+			1.88,
+			0.96
+		],
+		"bytes": 31756
+	},
+	"renders": [
+		"renders/three-quarter.png",
+		"renders/front.png"
+	]
+}

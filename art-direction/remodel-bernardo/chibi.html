@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bernardo chibi</title>
+<style>
+:root { --bg: #f4f2ee; --panel: #ffffff; --ink: #1d1c20; --muted: #6b6870; --line: #e2ded6; --accent: #8e2128; }
+@media (prefers-color-scheme: dark) {
+	:root { --bg: #141317; --panel: #1d1c21; --ink: #ecebe8; --muted: #9a97a0; --line: #2c2a31; --accent: #e0545a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 40px 16px 64px; }
+h1 { font-size: 30px; margin: 0; letter-spacing: -0.01em; }
+h1 span { color: var(--accent); }
+header p { color: var(--muted); max-width: 78ch; margin: 6px 0 0; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 44px 0 14px; font-weight: 600; }
+figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; background: #1c1e22; }
+figcaption { padding: 9px 12px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.face { max-width: 560px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 13px; }
+ul { padding-left: 20px; margin: 0; max-width: 80ch; }
+li { margin: 4px 0; }
+@media (max-width: 760px) { .g3 { grid-template-columns: 1fr; } .g4, .stats { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+	<h1>Bernardo <span>chibi</span> · chr-bernardo-chibi-01</h1>
+	<p>Low poly de juguete (~2,5 cabezas), hecho en Godot de forma procedural, sin servicios externos. Pose A, colores planos y facetas grandes; riggeado al esqueleto compartido con las animaciones actuales.</p>
+</header>
+
+<h2>Vistas</h2>
+<div class="g3">
+	<figure><img src="img/chibi_frente.png" alt="Frente"><figcaption>Frente</figcaption></figure>
+	<figure><img src="img/chibi_perfil.png" alt="Perfil"><figcaption>Perfil</figcaption></figure>
+	<figure><img src="img/chibi_espalda.png" alt="Espalda"><figcaption>Espalda (capucha abajo)</figcaption></figure>
+</div>
+
+<h2>Cara</h2>
+<figure class="face"><img src="img/chibi_cara.png" alt="Acercamiento de la cara"><figcaption>Ojos ovalados a medio cerrar, cejas gruesas, media sonrisa ladeada, nariz mínima, orejas simples</figcaption></figure>
+
+<h2>Animaciones</h2>
+<div class="g4">
+	<figure><img src="img/chibi_caminar1.png" alt="Caminar 1"><figcaption>Caminar</figcaption></figure>
+	<figure><img src="img/chibi_caminar2.png" alt="Caminar 2"><figcaption>Caminar (otra fase)</figcaption></figure>
+	<figure><img src="img/chibi_pegar.png" alt="Pegar"><figcaption>Golpe derecho</figcaption></figure>
+	<figure><img src="img/chibi_conducir.png" alt="Conducir"><figcaption>Conducir (drive_sit)</figcaption></figure>
+</div>
+
+<h2>Recursos</h2>
+<div class="stats">
+	<div class="stat"><b>2 686</b><span>triángulos (máx. 3 000)</span></div>
+	<div class="stat"><b>1</b><span>material · 1 draw call</span></div>
+	<div class="stat"><b>1,52 m</b><span>de pie · ~1,33 m sentado</span></div>
+	<div class="stat"><b>0</b><span>texturas</span></div>
+</div>
+
+<h2>Corregido antes de mostrar</h2>
+<ul>
+	<li>Párpados como discos claros pegados → ojo como medio óvalo con línea de pestañas.</li>
+	<li>Capucha casi invisible de frente → rollo del cuello más bajo y adelantado.</li>
+	<li>Línea en las rodillas → muslo y canilla comparten el anillo exacto.</li>
+	<li>Orejas que atravesaban el pelo de la nuca → nuca abierta a los costados y orejas hacia afuera; grietas del casquete cerradas.</li>
+</ul>
+
+<h2>Qué queda</h2>
+<ul>
+	<li>Sentado, el ruedo del polerón se cruza un poco con los muslos (se ve poco dentro del auto).</li>
+	<li>En pose A los golpes y el balanceo de brazos se ven más abiertos que en los otros personajes.</li>
+</ul>
+</main>
+</body>
+</html>
